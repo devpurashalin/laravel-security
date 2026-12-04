@@ -18,7 +18,7 @@ final class Firewall
             $ip = inet_ntop(inet_pton($ip));
         }
 
-        return IpUtils::checkIp($ip, config('security.firewall.trusted', [])) || $this->state->cache()->get($this->state->key('trust:'.$ip), false);
+        return IpUtils::checkIp($ip, config('security.firewall.trusted', [])) || $this->state->read($this->state->key('trust:'.$ip), false);
     }
 
     public function restricted(string $type, string $identity, ?string $tenant = null): bool
@@ -27,7 +27,7 @@ final class Firewall
             return true;
         }
 
-        return $this->state->cache()->has($this->restrictionKey($type, $identity, $tenant));
+        return (bool) $this->state->read($this->restrictionKey($type, $identity, $tenant), false);
     }
 
     public function block(string $type, string $identity, int $seconds, ?string $tenant = null): void
@@ -65,7 +65,7 @@ final class Firewall
 
     public function entries(): array
     {
-        return array_values(array_filter($this->state->cache()->get($this->state->key('firewall:index'), []), fn ($entry) => $entry['expires'] === 0 || $entry['expires'] > time()));
+        return array_values(array_filter($this->state->read($this->state->key('firewall:index'), []), fn ($entry) => $entry['expires'] === 0 || $entry['expires'] > time()));
     }
 
     private function restrictionKey(string $type, string $identity, ?string $tenant): string

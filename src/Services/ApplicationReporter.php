@@ -15,12 +15,12 @@ final class ApplicationReporter
     /** For authorization, OTP, token revocation and business-rule integrations. Evidence is not persisted. */
     public function report(Request $request, Finding $finding): void
     {
-        if (! config('security.enabled') || config('security.emergency_disable')) {
+        if (! config('security.enabled')) {
             return;
         }
         $context = RequestContext::from($request, app(TenantResolver::class), app(Redactor::class));
         $state = app(State::class);
-        $mode = $state->mode();
+        $mode = config('security.emergency_disable') ? 'monitor' : $state->mode();
         if ($mode === 'disabled') {
             return;
         }

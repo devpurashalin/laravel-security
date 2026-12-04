@@ -11,9 +11,13 @@ use DevpuraShalin\Security\Contracts\TenantResolver;
 use DevpuraShalin\Security\Data\Decision;
 use DevpuraShalin\Security\Data\Finding;
 use DevpuraShalin\Security\Data\RequestContext;
+use DevpuraShalin\Security\Detectors\SensitiveResourceDetector;
 use DevpuraShalin\Security\Engine\Registry;
+use DevpuraShalin\Security\Exceptions\ControlUnavailable;
 use DevpuraShalin\Security\Firewall\Firewall;
+use DevpuraShalin\Security\Services\DefaultRequestPolicyResolver;
 use DevpuraShalin\Security\Services\IncidentRecorder;
+use DevpuraShalin\Security\Services\PolicyBoundary;
 use DevpuraShalin\Security\Services\Redactor;
 use DevpuraShalin\Security\Services\State;
 use Illuminate\Http\Request;
@@ -28,7 +32,7 @@ final class InspectRequest
 
     public function handle(Request $request, Closure $next): Response
     {
-        if (! config('security.enabled') || config('security.emergency_disable') || $request->attributes->get('_shield_inspected')) {
+        if (! config('security.enabled') || $request->attributes->get('_shield_inspected')) {
             return $next($request);
         }
         $request->attributes->set('_shield_inspected', true);
@@ -37,7 +41,11 @@ final class InspectRequest
             $inspection = $this->inspect($request);
         } catch (\Throwable $e) {
             Log::error('Security Shield inspection failed', ['exception' => $e::class]);
-            if (config('security.failure') === 'closed') {
+            $fallback = $this->fallback($request, $e);
+            if ($fallback !== null) {
+                return $fallback;
+            }
+            if (config('security.failure') === 'closed' && ! config('security.emergency_disable')) {
                 return new Response('Security service unavailable.', 503, ['Retry-After' => '60']);
             }
         }
@@ -75,7 +83,7 @@ final class InspectRequest
 
     private function inspect(Request $request): array|Response|null
     {
-        $mode = $this->state->mode();
+        $mode = config('security.emergency_disable') ? 'monitor' : $this->state->mode();
         if ($mode === 'disabled') {
             return null;
         }
@@ -85,8 +93,8 @@ final class InspectRequest
                 return null;
             }
         }
-        $settings = app(RequestPolicyResolver::class)->resolve($c);
-        $mode = $settings['mode'] ?? $mode;
+        $settings = app(PolicyBoundary::class)->constrain($c, app(RequestPolicyResolver::class)->resolve($c), $mode);
+        $mode = config('security.emergency_disable') ? 'monitor' : ($settings['mode'] ?? $mode);
         if ($mode === 'disabled') {
             return null;
         }
@@ -141,6 +149,36 @@ final class InspectRequest
         }
 
         return [$c, $findings, $mode];
+    }
+
+    private function fallback(Request $request, \Throwable $error): ?Response
+    {
+        try {
+            $context = RequestContext::from($request, $this->tenants, $this->redactor);
+            $global = (new DefaultRequestPolicyResolver)->resolve($context);
+            $mode = config('security.emergency_disable') ? 'monitor' : ($global['mode'] ?? config('security.mode'));
+            foreach (config('security.except', []) as $pattern) {
+                if (fnmatch($pattern, $context->path)) {
+                    return null;
+                }
+            }
+            $findings = iterator_to_array((new SensitiveResourceDetector)->inspect($context));
+            $decision = $this->policy->decide($findings, $mode);
+            $this->safeRecord($context, $decision);
+            if (in_array($decision->action, ['block', 'limit'])) {
+                return $this->headers(new Response('Request rejected by security policy.', 403));
+            }
+            if ($error instanceof ControlUnavailable && in_array($mode, ['protect', 'strict'])) {
+                return new Response('Security service unavailable.', 503, ['Retry-After' => '60']);
+            }
+        } catch (\Throwable $fallbackError) {
+            Log::error('Security Shield mandatory inspection unavailable', ['exception' => $fallbackError::class]);
+            if (! config('security.emergency_disable') && in_array(config('security.mode'), ['protect', 'strict'])) {
+                return new Response('Security service unavailable.', 503, ['Retry-After' => '60']);
+            }
+        }
+
+        return null;
     }
 
     private function safeRecord(RequestContext $c, Decision $d): void

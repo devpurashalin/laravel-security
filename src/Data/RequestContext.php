@@ -35,10 +35,16 @@ final readonly class RequestContext
         $sample = substr((string) $request->server('QUERY_STRING', ''), 0, $limit).' '.substr((string) $body, 0, $limit);
         $ip = (string) $request->ip(); // Symfony/Laravel's configured trusted proxy handling only.
         $tenant = $tenants->resolve($request);
+        if ($tenant !== null && (strlen($tenant) > 255 || preg_match('/[\x00-\x1f\x7f]/', $tenant))) {
+            throw new \InvalidArgumentException('Invalid trusted tenant identifier.');
+        }
+        if (filter_var($ip, FILTER_VALIDATE_IP)) {
+            $ip = inet_ntop(inet_pton($ip));
+        }
         $user = $request->user();
         $credential = $request->bearerToken();
         $identity = $user ? 'user:'.$user->getAuthIdentifier() : ($credential ? 'token:'.$redactor->fingerprint($credential) : 'ip:'.$ip);
 
-        return new self($request, $path, substr($sample, 0, $limit), $ip, $tenant, $redactor->fingerprint(($tenant ?? '').'|'.$identity), bin2hex(random_bytes(16)), $ambiguous, (string) $body);
+        return new self($request, $path, substr($sample, 0, $limit), $ip, $tenant, $redactor->fingerprint(json_encode([$tenant, $identity], JSON_THROW_ON_ERROR)), bin2hex(random_bytes(16)), $ambiguous, (string) $body);
     }
 }

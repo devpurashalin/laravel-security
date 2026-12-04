@@ -6,6 +6,7 @@ namespace DevpuraShalin\Security\Services;
 
 use DevpuraShalin\Security\Contracts\IncidentStore;
 use DevpuraShalin\Security\Events\IncidentRecorded;
+use DevpuraShalin\Security\Exceptions\DuplicateOccurrence;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
@@ -16,9 +17,21 @@ final class ConfiguredIncidentStore implements IncidentStore
         if (config('security.incidents.driver') === 'database') {
             $bucket = substr($incident['occurred_at'], 0, 13);
             $key = hash('sha256', json_encode([$incident['tenant'], $incident['identity'], $incident['path_hash'], $incident['action'], $incident['score'], array_column($incident['rules'], 'rule'), $bucket], JSON_THROW_ON_ERROR));
-            $now = now();
-            DB::table('security_incidents')->insertOrIgnore(['id' => $key, 'tenant' => $incident['tenant'], 'score' => $incident['score'], 'action' => $incident['action'], 'payload' => json_encode($incident, JSON_THROW_ON_ERROR), 'occurrences' => 0, 'status' => 'open', 'first_seen' => $now, 'last_seen' => $now]);
-            DB::table('security_incidents')->where('id', $key)->update(['occurrences' => DB::raw('occurrences + 1'), 'last_seen' => $now]);
+            try {
+                DB::transaction(function () use ($incident, $key) {
+                    $now = now();
+                    DB::table('security_incidents')->insertOrIgnore(['id' => $key, 'tenant' => $incident['tenant'], 'score' => $incident['score'], 'action' => $incident['action'], 'payload' => json_encode($incident, JSON_THROW_ON_ERROR), 'occurrences' => 0, 'status' => 'open', 'first_seen' => $now, 'last_seen' => $now]);
+                    $occurrenceId = hash('sha256', json_encode([$incident['tenant'], $incident['id']], JSON_THROW_ON_ERROR));
+                    $added = DB::table('security_incident_occurrences')->insertOrIgnore(['id' => $occurrenceId, 'incident_id' => $key, 'tenant' => $incident['tenant'], 'correlation' => $incident['correlation'] ?? null, 'score' => $incident['score'], 'action' => $incident['action'], 'payload' => json_encode($incident, JSON_THROW_ON_ERROR), 'occurred_at' => $now]);
+                    if ($added !== 1) {
+                        throw new DuplicateOccurrence;
+                    }
+                    DB::table('security_incidents')->where('id', $key)->update(['occurrences' => DB::raw('occurrences + 1'), 'last_seen' => $now]);
+
+                });
+            } catch (DuplicateOccurrence) {
+                return;
+            }
         } else {
             Log::channel(config('security.incidents.channel'))->warning('Security Shield incident', $incident);
         }
