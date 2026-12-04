@@ -1,0 +1,74 @@
+<?php
+
+declare(strict_types=1);
+
+namespace DevpuraShalin\Security;
+
+use DevpuraShalin\Security\Commands\SecurityCommand;
+use DevpuraShalin\Security\Contracts\DecisionPolicy;
+use DevpuraShalin\Security\Contracts\DnsResolver;
+use DevpuraShalin\Security\Contracts\IncidentStore;
+use DevpuraShalin\Security\Contracts\ProcessRunner;
+use DevpuraShalin\Security\Contracts\RequestPolicyResolver;
+use DevpuraShalin\Security\Contracts\TenantResolver;
+use DevpuraShalin\Security\Detectors\InputDetector;
+use DevpuraShalin\Security\Detectors\ProtocolDetector;
+use DevpuraShalin\Security\Detectors\SensitiveResourceDetector;
+use DevpuraShalin\Security\Detectors\UploadDetector;
+use DevpuraShalin\Security\Engine\Registry;
+use DevpuraShalin\Security\Engine\Scorer;
+use DevpuraShalin\Security\Events\IncidentRecorded;
+use DevpuraShalin\Security\Middleware\InspectRequest;
+use DevpuraShalin\Security\Services\AuthenticationListener;
+use DevpuraShalin\Security\Services\ConfiguredIncidentStore;
+use DevpuraShalin\Security\Services\DefaultRequestPolicyResolver;
+use DevpuraShalin\Security\Services\DefaultTenantResolver;
+use DevpuraShalin\Security\Services\NotifyIncident;
+use DevpuraShalin\Security\Services\SymfonyProcessRunner;
+use DevpuraShalin\Security\Services\SystemDnsResolver;
+use Illuminate\Auth\Events\Failed;
+use Illuminate\Contracts\Http\Kernel;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\ServiceProvider;
+
+final class SecurityServiceProvider extends ServiceProvider
+{
+    public function register(): void
+    {
+        $this->mergeConfigFrom(__DIR__.'/../config/security.php', 'security');
+        $this->app->bind(DnsResolver::class, SystemDnsResolver::class);
+        $this->app->bind(RequestPolicyResolver::class, DefaultRequestPolicyResolver::class);
+        $this->app->bind(ProcessRunner::class, SymfonyProcessRunner::class);
+        $this->app->bind(TenantResolver::class, DefaultTenantResolver::class);
+        $this->app->bind(IncidentStore::class, ConfiguredIncidentStore::class);
+        $this->app->bind(DecisionPolicy::class, Scorer::class);
+        $this->app->singleton(Registry::class, function ($app) {
+            $registry = new Registry;
+            foreach (array_merge([SensitiveResourceDetector::class, InputDetector::class, ProtocolDetector::class, UploadDetector::class], config('security.detectors', [])) as $class) {
+                $registry->register($app->make($class));
+            }
+
+            return $registry;
+        });
+    }
+
+    public function boot(): void
+    {
+        $this->publishes([__DIR__.'/../config/security.php' => config_path('security.php')], 'security-config');
+        $this->publishes([__DIR__.'/../database/migrations' => database_path('migrations')], 'security-migrations');
+        $this->loadViewsFrom(__DIR__.'/../resources/views', 'security');
+        if (config('security.middleware')) {
+            $this->callAfterResolving(Kernel::class, function ($kernel) {
+                $kernel->pushMiddleware(InspectRequest::class);
+            });
+        }
+        Event::listen(Failed::class, [AuthenticationListener::class, 'handle']);
+        Event::listen(IncidentRecorded::class, [NotifyIncident::class, 'handle']);
+        if (config('security.dashboard.enabled')) {
+            $this->loadRoutesFrom(__DIR__.'/../routes/dashboard.php');
+        }
+        if ($this->app->runningInConsole()) {
+            $this->commands(SecurityCommand::commands());
+        }
+    }
+}

@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-04",
+  "timezone": "Asia/Kolkata",
+  "php": "8.5.13",
+  "laravel13": "13.45.0",
+  "laravel12": "12.75.0",
+  "suite_with_redis": {
+    "tests": 100,
+    "passed": 99,
+    "skipped": 1,
+    "assertions": 351,
+    "skipped_test": "BenchmarkTest, run separately"
+  },
+  "benchmark_test": {
+    "passed": 1,
+    "assertions": 5101
+  },
+  "laravel12_suite": {
+    "tests": 100,
+    "passed": 98,
+    "skipped": 2,
+    "assertions": 245
+  },
+  "postgres_suite": {
+    "tests": 100,
+    "passed": 98,
+    "skipped": 2,
+    "assertions": 243
+  },
+  "mysql_suite": {
+    "tests": 100,
+    "passed": 98,
+    "skipped": 2,
+    "assertions": 243
+  },
+  "coverage": {
+    "covered_lines": 646,
+    "executable_lines": 705,
+    "line_percent": 91.63,
+    "method_percent": 79.27
+  },
+  "pint": "passed",
+  "larastan": {
+    "level": 5,
+    "errors": 0
+  },
+  "composer_validate": "passed",
+  "composer_audit": {
+    "advisories": 0,
+    "abandoned": 0
+  },
+  "fresh_installs": [
+    "Laravel 12",
+    "Laravel 13"
+  ],
+  "github_actions": "configured; not executed on GitHub",
+  "benchmark": {
+    "php": "8.5.13",
+    "framework": "13.45.0",
+    "iterations": 5000,
+    "concurrency": 1,
+    "cache": "array",
+    "median_ms": 0.119625,
+    "p95_ms": 0.147333,
+    "p99_ms": 0.211458,
+    "requests_per_second": 8128.727213468568,
+    "memory_growth_bytes": 4194304,
+    "peak_memory_bytes": 46661632,
+    "scope": "In-process middleware only; request construction, network, database persistence, Redis and real application work excluded."
+  },
+  "release": "unreleased; full master-brief acceptance incomplete"
+}

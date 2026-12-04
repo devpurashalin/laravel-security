@@ -1,0 +1,34 @@
+<?php
+
+return [
+    'enabled' => env('SECURITY_ENABLED', true),
+    'mode' => env('SECURITY_MODE', 'monitor'),
+    'emergency_disable' => env('SECURITY_EMERGENCY_DISABLE', false),
+    'middleware' => true,
+    'cache_store' => env('SECURITY_CACHE_STORE', 'file'),
+    'prefix' => 'shield:v1:',
+    'failure' => 'open', // 'closed' returns 503 on inspection infrastructure failures.
+    'application' => env('APP_NAME', 'laravel'),
+    'except' => [],
+    'limits' => ['body_bytes' => 1048576, 'inspect_bytes' => 32768, 'path_bytes' => 4096, 'parameters' => 200, 'json_depth' => 32, 'headers' => 100, 'header_bytes' => 16384],
+    'methods' => ['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    'content_types' => ['application/json', 'application/x-www-form-urlencoded', 'multipart/form-data', 'text/plain', 'application/graphql'],
+    'detectors' => [], // Additional Detector class names; built-ins always registered unless disabled below.
+    'disabled_rules' => [],
+    'weights' => [],
+    'thresholds' => ['monitor' => 25, 'limit' => 50, 'block' => 75],
+    'policies' => [], // fnmatch path => ['mode'=>'protect', 'rate'=>60, 'window'=>60, 'methods'=>[...] ]
+    'protected' => ['exceptions' => ['/.well-known/acme-challenge/*', '/.well-known/security.txt'], 'paths' => [], 'extensions' => ['sql', 'sqlite', 'sqlite3', 'pem', 'key', 'bak', 'backup', 'old', 'swp', 'log']],
+    'firewall' => ['trusted' => [], 'blocked' => [], 'auto_block' => false, 'violations' => 5, 'duration' => 900],
+    'rate' => ['enabled' => true, 'ip_attempts' => 300, 'attempts' => 120, 'window' => 60],
+    'behaviour' => ['window' => 300, 'failures' => 15, 'not_found' => 30],
+    'uploads' => ['enabled' => true, 'max_files' => 10, 'max_bytes' => 10485760, 'allowed' => ['jpg' => ['image/jpeg'], 'jpeg' => ['image/jpeg'], 'png' => ['image/png'], 'pdf' => ['application/pdf']], 'archive_entries' => 1000, 'archive_bytes' => 104857600],
+    'response' => ['headers' => ['X-Content-Type-Options' => 'nosniff', 'Referrer-Policy' => 'strict-origin-when-cross-origin', 'X-Frame-Options' => 'SAMEORIGIN'], 'overwrite' => false, 'inspect' => false, 'max_bytes' => 32768],
+    'incidents' => ['driver' => 'log', 'queue' => false, 'connection' => null, 'queue_name' => 'security', 'retention_days' => 30],
+    'privacy' => ['ip' => 'hash', 'key' => env('APP_KEY'), 'redact' => ['password', 'secret', 'token', 'authorization', 'cookie', 'otp', 'credit', 'card', 'session', 'api_key', 'private_key']],
+    'notifications' => ['enabled' => false, 'mail' => [], 'webhooks' => [], 'cooldown' => 300, 'minimum_score' => 75],
+    'dashboard' => ['enabled' => false, 'prefix' => 'security-shield', 'middleware' => ['web', 'auth'], 'gate' => 'viewSecurityShield'],
+    'integrity' => ['paths' => ['app', 'config', 'routes'], 'exclude' => ['vendor', 'storage', 'bootstrap/cache', '.git'], 'max_files' => 20000, 'max_bytes' => 20971520],
+    'outgoing' => ['enabled' => false, 'allow' => [], 'deny' => [], 'timeout' => 10, 'max_bytes' => 2097152],
+    'central' => ['enabled' => false, 'url' => null, 'token' => null, 'public_key' => null],
+];

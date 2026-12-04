@@ -1,0 +1,81 @@
+{
+    "name": "devpurashalin/laravel-security",
+    "description": "Laravel Security Shield: configurable application security monitoring and enforcement",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Shalin Devpura"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "illuminate/support": "^12.0 || ^13.0",
+        "illuminate/http": "^12.0 || ^13.0",
+        "illuminate/cache": "^12.0 || ^13.0",
+        "illuminate/database": "^12.0 || ^13.0",
+        "illuminate/notifications": "^12.0 || ^13.0",
+        "illuminate/queue": "^12.0 || ^13.0",
+        "symfony/http-foundation": "^7.2 || ^8.0",
+        "symfony/process": "^7.2 || ^8.0",
+        "ext-fileinfo": "*"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0 || ^11.0",
+        "phpunit/phpunit": "^11.5 || ^12.0",
+        "laravel/pint": "^1.20",
+        "larastan/larastan": "^3.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "DevpuraShalin\\Security\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "DevpuraShalin\\Security\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "DevpuraShalin\\Security\\SecurityServiceProvider"
+            ],
+            "aliases": {
+                "SecurityShield": "DevpuraShalin\\Security\\Facades\\SecurityShield"
+            }
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse --memory-limit=1G",
+        "format": "pint",
+        "check": [
+            "@test",
+            "@analyse",
+            "pint --test"
+        ]
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": false
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "archive": {
+        "exclude": [
+            "/vendor",
+            "/tests",
+            "/.github",
+            "/.git",
+            "/.env",
+            "/.phpunit.cache",
+            "/.phpstan-cache",
+            "/coverage",
+            "/composer.lock",
+            "/phpunit.xml",
+            "/phpstan.neon",
+            "/testbench.yaml"
+        ]
+    }
+}

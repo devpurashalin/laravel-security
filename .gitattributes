@@ -1,0 +1,11 @@
+/tests export-ignore
+/.github export-ignore
+/.gitignore export-ignore
+/.gitattributes export-ignore
+/phpunit.xml export-ignore
+/phpstan.neon export-ignore
+/testbench.yaml export-ignore
+/composer.lock export-ignore
+/coverage export-ignore
+/.phpunit.cache export-ignore
+/.phpstan-cache export-ignore

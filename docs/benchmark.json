@@ -1,0 +1,14 @@
+{
+    "php": "8.5.13",
+    "framework": "13.45.0",
+    "iterations": 5000,
+    "concurrency": 1,
+    "cache": "array",
+    "median_ms": 0.119625,
+    "p95_ms": 0.147333,
+    "p99_ms": 0.211458,
+    "requests_per_second": 8128.727213468568,
+    "memory_growth_bytes": 4194304,
+    "peak_memory_bytes": 46661632,
+    "scope": "In-process middleware only; request construction, network, database persistence, Redis and real application work excluded."
+}

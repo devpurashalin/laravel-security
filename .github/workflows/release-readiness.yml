@@ -1,0 +1,25 @@
+name: Release readiness
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  review-archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: pdo_sqlite, fileinfo, sodium, zip, gd
+          coverage: xdebug
+      - run: composer install --no-interaction --prefer-dist
+      - run: composer validate --strict
+      - run: composer audit --locked
+      - run: composer check
+      - run: vendor/bin/phpunit --coverage-clover=coverage/clover.xml
+      - run: php tests/coverage.php coverage/clover.xml 90
+      - run: composer archive --format=zip --dir=/tmp/shield-release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: review-only-composer-archive
+          path: /tmp/shield-release/*.zip

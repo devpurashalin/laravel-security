@@ -1,0 +1,165 @@
+<?php
+
+declare(strict_types=1);
+
+namespace DevpuraShalin\Security\Middleware;
+
+use Closure;
+use DevpuraShalin\Security\Contracts\DecisionPolicy;
+use DevpuraShalin\Security\Contracts\RequestPolicyResolver;
+use DevpuraShalin\Security\Contracts\TenantResolver;
+use DevpuraShalin\Security\Data\Decision;
+use DevpuraShalin\Security\Data\Finding;
+use DevpuraShalin\Security\Data\RequestContext;
+use DevpuraShalin\Security\Engine\Registry;
+use DevpuraShalin\Security\Firewall\Firewall;
+use DevpuraShalin\Security\Services\IncidentRecorder;
+use DevpuraShalin\Security\Services\Redactor;
+use DevpuraShalin\Security\Services\State;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\StreamedResponse;
+
+final class InspectRequest
+{
+    public function __construct(private Registry $registry, private DecisionPolicy $policy, private State $state, private Firewall $firewall, private Redactor $redactor, private TenantResolver $tenants, private IncidentRecorder $recorder) {}
+
+    public function handle(Request $request, Closure $next): Response
+    {
+        if (! config('security.enabled') || config('security.emergency_disable') || $request->attributes->get('_shield_inspected')) {
+            return $next($request);
+        }
+        $request->attributes->set('_shield_inspected', true);
+        $inspection = null;
+        try {
+            $inspection = $this->inspect($request);
+        } catch (\Throwable $e) {
+            Log::error('Security Shield inspection failed', ['exception' => $e::class]);
+            if (config('security.failure') === 'closed') {
+                return new Response('Security service unavailable.', 503, ['Retry-After' => '60']);
+            }
+        }
+        if ($inspection instanceof Response) {
+            return $inspection;
+        }
+        // Never call the host application inside a package exception handler.
+        $response = $next($request);
+        if ($inspection === null) {
+            return $response;
+        }
+        [$c,$findings,$mode] = $inspection;
+        try {
+            $status = $response->getStatusCode();
+            $window = (int) config('security.behaviour.window');
+            if (in_array($status, [401, 403, 404, 419])) {
+                $n = $this->state->hit('response:'.$c->identity.':'.$status, $window);
+                $threshold = $status === 404 ? config('security.behaviour.not_found') : config('security.behaviour.failures');
+                if ($n >= $threshold) {
+                    $findings[] = new Finding('behaviour.'.$status, $status === 404 ? 'enumeration' : 'authentication_failure', 60, .9, 'response');
+                }
+            }
+            if (config('security.response.inspect') && ! $response instanceof StreamedResponse && ! $response instanceof BinaryFileResponse && str_contains((string) $response->headers->get('Content-Type'), 'text/') && strlen((string) $response->getContent()) <= config('security.response.max_bytes')) {
+                if (preg_match('/(?:APP_KEY=|-----BEGIN (?:RSA )?PRIVATE KEY-----|SQLSTATE\[)/', (string) $response->getContent())) {
+                    $findings[] = new Finding('response.disclosure', 'information_disclosure', 90, .9, 'response');
+                }
+            }
+            $this->safeRecord($c, $this->policy->decide($findings, $mode));
+        } catch (\Throwable $e) {
+            Log::error('Security Shield response inspection failed', ['exception' => $e::class]);
+        }
+
+        return $this->headers($response);
+    }
+
+    private function inspect(Request $request): array|Response|null
+    {
+        $mode = $this->state->mode();
+        if ($mode === 'disabled') {
+            return null;
+        }
+        $c = RequestContext::from($request, $this->tenants, $this->redactor);
+        foreach (config('security.except', []) as $pattern) {
+            if (fnmatch($pattern, $c->path)) {
+                return null;
+            }
+        }
+        $settings = app(RequestPolicyResolver::class)->resolve($c);
+        $mode = $settings['mode'] ?? $mode;
+        if ($mode === 'disabled') {
+            return null;
+        }
+        $this->state->hit('metric:inspected', 86400);
+        $findings = $this->registry->inspect($c);
+        if (! $this->firewall->trusted($c->ip)) {
+            if ($this->firewall->restricted('ip', $c->ip) || $this->firewall->restricted('token', $c->identity, $c->tenant) || ($request->user() && $this->firewall->restricted('user', (string) $request->user()->getAuthIdentifier(), $c->tenant))) {
+                $findings[] = new Finding('firewall.restricted', 'firewall', 100, 1, 'identity', true);
+            }
+            $limited = false;
+            if (config('security.rate.enabled')) {
+                $limited = $this->state->hit('ip:'.$c->ip, (int) config('security.rate.window')) > config('security.rate.ip_attempts', 300);
+                $limited = $limited || $this->state->hit('request:'.$c->identity, (int) config('security.rate.window')) > config('security.rate.attempts');
+                if (! $limited && isset($settings['rate'])) {
+                    $limited = $this->state->hit('endpoint:'.$c->identity.':'.hash('sha256', json_encode($settings)), (int) ($settings['window'] ?? 60)) > $settings['rate'];
+                }
+            }
+            if ($limited) {
+                $findings[] = new Finding('rate.frequency', 'rate_limit', 60, 1, 'identity');
+            }
+        }
+        if (isset($settings['methods']) && ! in_array($request->method(), $settings['methods'])) {
+            $findings[] = new Finding('policy.method', 'protocol', 100, 1, 'method', true);
+        }
+        if (isset($settings['pagination_max']) && (int) $request->query('per_page', 0) > $settings['pagination_max']) {
+            $findings[] = new Finding('api.pagination', 'resource_usage', 80, 1, 'query', true);
+        }
+        if (isset($settings['content_types']) && ! in_array(strtolower(explode(';', (string) $request->header('Content-Type'))[0]), $settings['content_types'])) {
+            $findings[] = new Finding('api.content_type', 'protocol', 80, 1, 'headers', true);
+        }
+        if (isset($settings['required_json']) && strlen($c->body) <= config('security.limits.inspect_bytes')) {
+            $json = json_decode($c->body, true, (int) config('security.limits.json_depth'));
+            foreach ($settings['required_json'] as $key) {
+                if (! is_array($json) || ! array_key_exists($key, $json)) {
+                    $findings[] = new Finding('api.json_policy', 'structure', 80, 1, 'body', true);
+                    break;
+                }
+            }
+        }
+        $decision = $this->policy->decide($findings, $mode);
+        if ($findings) {
+            $this->state->hit('metric:threats', 86400);
+        }
+        if (in_array($decision->action, ['block', 'limit'])) {
+            $this->state->hit('metric:'.$decision->action, 86400);
+            $this->safeRecord($c, $decision);
+            if (config('security.firewall.auto_block') && $decision->score >= 75 && ! $this->firewall->trusted($c->ip) && $this->state->hit('violations:'.$c->identity, 300) >= config('security.firewall.violations')) {
+                $this->firewall->block('ip', $c->ip, max(1, (int) config('security.firewall.duration')));
+            }
+
+            return $this->headers(new Response('Request rejected by security policy.', $decision->action === 'limit' ? 429 : 403, ['Content-Type' => 'text/plain', 'Retry-After' => (string) config('security.rate.window')]));
+        }
+
+        return [$c, $findings, $mode];
+    }
+
+    private function safeRecord(RequestContext $c, Decision $d): void
+    {
+        try {
+            $this->recorder->record($c, $d);
+        } catch (\Throwable $e) {
+            Log::error('Security Shield incident persistence failed', ['exception' => $e::class]);
+        }
+    }
+
+    private function headers(Response $response): Response
+    {
+        foreach (config('security.response.headers', []) as $name => $value) {
+            if (config('security.response.overwrite') || ! $response->headers->has($name)) {
+                $response->headers->set($name, $value);
+            }
+        }
+
+        return $response;
+    }
+}

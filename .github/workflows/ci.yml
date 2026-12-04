@@ -1,0 +1,122 @@
+name: CI
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  compatibility:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.3', '8.4', '8.5']
+        laravel: ['12', '13']
+    services:
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mbstring, fileinfo, pdo_sqlite, redis, sodium, zip, curl, gd
+          coverage: xdebug
+          tools: composer:v2
+      - name: Resolve framework dependencies
+        env:
+          LARAVEL: ${{ matrix.laravel }}
+        run: |
+          if [ "$LARAVEL" = "12" ]; then
+            composer require --dev 'orchestra/testbench:^10.0' 'phpunit/phpunit:^11.5' --no-update
+          else
+            composer require --dev 'orchestra/testbench:^11.0' 'phpunit/phpunit:^12.0' --no-update
+          fi
+          composer update --no-interaction --prefer-dist
+      - run: composer validate --strict
+      - run: composer audit --locked
+      - run: vendor/bin/pint --test
+      - run: composer analyse
+      - run: vendor/bin/phpunit --coverage-clover=coverage/clover.xml
+        env:
+          SHIELD_REDIS_HOST: 127.0.0.1
+      - run: php tests/coverage.php coverage/clover.xml 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage-php${{ matrix.php }}-laravel${{ matrix.laravel }}
+          path: coverage/clover.xml
+  databases:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        driver: [mysql, pgsql]
+        laravel: ['12', '13']
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: shield_test_password
+          MYSQL_DATABASE: shield_test
+        ports: ['3306:3306']
+        options: --health-cmd="mysqladmin ping -pshield_test_password" --health-interval=10s --health-timeout=5s --health-retries=10
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: shield_test_password
+          POSTGRES_DB: shield_test
+        ports: ['5432:5432']
+        options: --health-cmd="pg_isready" --health-interval=5s --health-timeout=5s --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: pdo_mysql, pdo_pgsql, pdo_sqlite, fileinfo, sodium, zip, gd, curl
+          coverage: none
+      - name: Install framework
+        env:
+          LARAVEL: ${{ matrix.laravel }}
+        run: |
+          if [ "$LARAVEL" = "12" ]; then
+            composer require --dev 'orchestra/testbench:^10.0' 'phpunit/phpunit:^11.5' --no-update
+          else
+            composer require --dev 'orchestra/testbench:^11.0' --no-update
+          fi
+          composer update --no-interaction --prefer-dist
+      - name: Database integration suite
+        env:
+          SHIELD_DB_DRIVER: ${{ matrix.driver }}
+          SHIELD_DB_HOST: 127.0.0.1
+          SHIELD_DB_DATABASE: shield_test
+          SHIELD_DB_USERNAME: ${{ matrix.driver == 'mysql' && 'root' || 'postgres' }}
+          SHIELD_DB_PASSWORD: shield_test_password
+        run: vendor/bin/phpunit
+  installation:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        laravel: ['12', '13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: pdo_sqlite, fileinfo, curl
+          coverage: none
+      - run: php tests/install-host.php "$GITHUB_WORKSPACE" "${{ matrix.laravel }}"
+  benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: pdo_sqlite, fileinfo, sodium, zip, gd
+          coverage: none
+      - run: composer install --no-interaction --prefer-dist
+      - run: SHIELD_BENCHMARK=1 vendor/bin/phpunit --filter BenchmarkTest
+      - uses: actions/upload-artifact@v4
+        with:
+          name: serial-middleware-benchmark
+          path: docs/benchmark.json
