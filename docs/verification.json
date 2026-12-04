@@ -53,7 +53,7 @@
     "Laravel 12",
     "Laravel 13"
   ],
-  "github_actions": "original run failed formatting; repaired run pending",
+  "github_actions": "CI run 47382706218: all 28 jobs succeeded",
   "benchmark": {
     "php": "8.5.13",
     "framework": "13.45.0",
@@ -86,6 +86,103 @@
       "assertions": 245,
       "skipped": 0
     },
-    "github_repaired_workflow": "pending push and execution"
+    "github_repaired_workflow": {
+      "run_id": 47382706218,
+      "url": "https://github.com/devpurashalin/laravel-security/actions/runs/47382706218",
+      "commit": "8072e499c250229f016b11571f3ab992029737c8",
+      "conclusion": "success",
+      "jobs": 28,
+      "artifacts": 26,
+      "coverage_percent": 91.63,
+      "coverage_tests": 99,
+      "coverage_assertions": 351,
+      "coverage_skipped": 0
+    },
+    "github_matrix": [
+      {
+        "php": "8.3.37",
+        "laravel": 12,
+        "framework": "12.75.0",
+        "testbench": "10.13.0",
+        "phpunit": "11.5.58",
+        "symfony_http": "7.4.25",
+        "symfony_process": "7.4.24",
+        "larastan": "3.16.0",
+        "pint": "1.32.3",
+        "tests": 98,
+        "assertions": 245,
+        "result": "success"
+      },
+      {
+        "php": "8.3.37",
+        "laravel": 13,
+        "framework": "13.45.0",
+        "testbench": "11.3.1",
+        "phpunit": "12.5.47",
+        "symfony_http": "7.4.25",
+        "symfony_process": "7.4.24",
+        "larastan": "3.16.0",
+        "pint": "1.32.3",
+        "tests": 98,
+        "assertions": 243,
+        "result": "success"
+      },
+      {
+        "php": "8.4.28",
+        "laravel": 12,
+        "framework": "12.75.0",
+        "testbench": "10.13.0",
+        "phpunit": "11.5.58",
+        "symfony_http": "7.4.25",
+        "symfony_process": "7.4.24",
+        "larastan": "3.16.0",
+        "pint": "1.32.3",
+        "tests": 98,
+        "assertions": 245,
+        "result": "success"
+      },
+      {
+        "php": "8.4.28",
+        "laravel": 13,
+        "framework": "13.45.0",
+        "testbench": "11.3.1",
+        "phpunit": "12.5.47",
+        "symfony_http": "8.2.0",
+        "symfony_process": "8.2.0",
+        "larastan": "3.16.0",
+        "pint": "1.32.3",
+        "tests": 98,
+        "assertions": 243,
+        "result": "success"
+      },
+      {
+        "php": "8.5.13",
+        "laravel": 12,
+        "framework": "12.75.0",
+        "testbench": "10.13.0",
+        "phpunit": "11.5.58",
+        "symfony_http": "7.4.25",
+        "symfony_process": "7.4.24",
+        "larastan": "3.16.0",
+        "pint": "1.32.3",
+        "tests": 98,
+        "assertions": 245,
+        "result": "success"
+      },
+      {
+        "php": "8.5.13",
+        "laravel": 13,
+        "framework": "13.45.0",
+        "testbench": "11.3.1",
+        "phpunit": "12.5.47",
+        "symfony_http": "8.2.0",
+        "symfony_process": "8.2.0",
+        "larastan": "3.16.0",
+        "pint": "1.32.3",
+        "tests": 98,
+        "assertions": 243,
+        "result": "success"
+      }
+    ]
   }
 }

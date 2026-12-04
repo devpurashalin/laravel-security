@@ -48,8 +48,57 @@ PHP 8.3 and 8.4 are not installed locally. Their actual execution evidence must 
 
 ## GitHub Actions verification
 
-The repaired workflow has not yet been pushed at the time of this commit. Results will be recorded after the requested push and run inspection. This is an explicit separation between completed local verification and pending remote execution.
+**Passed:** [CI run 47382706218](https://github.com/devpurashalin/laravel-security/actions/runs/47382706218), code/workflow commit `8072e499c250229f016b11571f3ab992029737c8`. All **28 jobs succeeded**, including the required-check aggregator. The six compatibility jobs each ran 98 ordinary tests with no skips; Laravel 12 had 245 assertions and Laravel 13 had 243. Both Redis jobs passed one test/108 assertions; all four MySQL/PostgreSQL jobs passed the corresponding 98-test suite. Both fresh-host installation jobs passed. Both Larastan jobs reported zero errors. The pinned full-scan Pint job checked 76 PHP files successfully.
+
+The dedicated coverage job passed **99 tests / 351 assertions with no skips**, measured **91.63% (646/705)**, and passed the unchanged 90% gate. The benchmark separately passed one test / 5,101 assertions. Seven explicit audit jobs (committed lock plus all six actual matrix resolutions) passed. All 28 completed job logs were inspected; there were no Actions warning/error annotations or Node 20 deprecation messages. Redis's infrastructure startup log remains distinct from test/deprecation results; no logs were suppressed.
+
+**26 evidence artifacts** were uploaded, including JUnit, coverage, audit JSON, dependency requirements/locks, installation logs and the benchmark. Artifact IDs/digests and job IDs are preserved in [machine-readable GitHub evidence](github-verification.json). Upload-on-failure is configured with always(); this successful run does not itself exercise a deliberately failed-job upload scenario.
+
+| Actual GitHub PHP | Laravel | Testbench | PHPUnit | Symfony HTTP / Process | Regression result |
+|---|---|---|---|---|---|
+| 8.3.37 | 12.75.0 | 10.13.0 | 11.5.58 | 7.4.25 / 7.4.24 | 98 passed |
+| 8.4.28 | 12.75.0 | 10.13.0 | 11.5.58 | 7.4.25 / 7.4.24 | 98 passed |
+| 8.5.13 | 12.75.0 | 10.13.0 | 11.5.58 | 7.4.25 / 7.4.24 | 98 passed |
+| 8.3.37 | 13.45.0 | 11.3.1 | 12.5.47 | 7.4.25 / 7.4.24 | 98 passed |
+| 8.4.28 | 13.45.0 | 11.3.1 | 12.5.47 | 8.2.0 / 8.2.0 | 98 passed |
+| 8.5.13 | 13.45.0 | 11.3.1 | 12.5.47 | 8.2.0 / 8.2.0 | 98 passed |
+
+Larastan 3.16.0 and pinned Pint 1.32.3 resolved across the matrix. Composer platform checks passed on the actual runtimes. PHP 8.3/8.4 verification is remote, not claimed as local. The evidence documentation commit may trigger another unchanged-code CI run; the final chat report identifies that final-head result separately.
+
+Commits: formatting `275b5ba9618e713e443e0d221913d7a9204e146e`; CI/tooling/documentation `8072e499c250229f016b11571f3ab992029737c8`. No security thresholds or test assertions were reduced.
 
 ## Remaining production-readiness gaps
 
 CI checks do not implement missing security features or qualify a production deployment. The advanced dashboard, threat/risk/rule management, durable firewall/audit history, complete authentication/GraphQL/idempotency integrations, live provider/network verification, notification batching, central incident/metric synchronization and independent security/load review remain as recorded in requirements.md and limitations.md. No public release is authorized by this task.
+
+## Files modified
+
+- `.gitattributes`
+- `.github/actions/setup/action.yml`
+- `.github/workflows/ci.yml`
+- `.github/workflows/release-readiness.yml`
+- `.gitignore`
+- `CHANGELOG.md`
+- `CONTRIBUTING.md`
+- `README.md`
+- `composer.json`
+- `composer.lock`
+- `docs/benchmark.json`
+- `docs/ci-verification.md`
+- `docs/delivery-report.md`
+- `docs/github-verification.json`
+- `docs/limitations.md`
+- `docs/requirements.md`
+- `docs/security-review.md`
+- `docs/verification.json`
+- `pint.json`
+- `src/Detectors/ProtocolDetector.php`
+- `src/Services/ConfigurationAuditor.php`
+- `src/Services/DefaultRequestPolicyResolver.php`
+- `src/Services/SystemDnsResolver.php`
+- `tests/Feature/MonitoringTest.php`
+- `tests/Integration/RedisTest.php`
+- `tests/Performance/BenchmarkTest.php`
+- `tests/Unit/EngineTest.php`
+- `tests/dependency-report.php`
+- `tests/resolve-framework.php`

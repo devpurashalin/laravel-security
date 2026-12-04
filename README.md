@@ -63,4 +63,4 @@ SHIELD_REDIS_HOST=127.0.0.1 vendor/bin/phpunit --filter RedisTest
 XDEBUG_MODE=off SHIELD_BENCHMARK=1 vendor/bin/phpunit --filter BenchmarkTest
 ```
 
-The Redis integration and benchmark intentionally require explicit environment opt-in. [CI](.github/workflows/ci.yml) covers framework/PHP and database combinations, with a disposable installation check. Configured workflows have not been executed on GitHub in this environment.
+The Redis integration and benchmark intentionally require explicit environment opt-in. [CI](.github/workflows/ci.yml) covers framework/PHP and database combinations, with a disposable installation check. [The repaired CI run](https://github.com/devpurashalin/laravel-security/actions/runs/47382706218) passed all 28 jobs; [verification details](docs/ci-verification.md) distinguish local and GitHub results.

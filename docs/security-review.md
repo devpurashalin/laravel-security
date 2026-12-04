@@ -18,7 +18,7 @@ This is a developer self-review, not an independent audit. Tests provide regress
 | Upload abuse | Actual finfo, size/count/extensions/signatures, bounded ZIP metadata and symlink/traversal rejection, optional scanner. | No claim of malware-free documents or safe application extraction. |
 | Notification abuse | Queued minimal payloads, cooldown, retries and isolated failures. | Provider credentials/live delivery/batching not qualified. |
 | Remote policy | Ed25519, size/schema/expiry checks, durable conditional monotonic version, no executable policy. | Pending only; database rollback/high-water backup procedure remains operational. |
-| Supply chain | Composer audit, platform constraints, CI matrix and review-only archive workflow. | GitHub jobs and independent review have not run. |
+| Supply chain | Composer audit, platform constraints, CI matrix and review-only archive workflow. | The repaired GitHub CI passed all 28 jobs; independent security review remains outstanding. |
 
 ## Defects found and fixed during implementation
 

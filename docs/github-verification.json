@@ -1,0 +1,375 @@
+{
+  "run_id": 47382706218,
+  "url": "https://github.com/devpurashalin/laravel-security/actions/runs/47382706218",
+  "commit": "8072e499c250229f016b11571f3ab992029737c8",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "name": "Redis (Laravel 13)",
+      "conclusion": "success",
+      "id": 145214766563
+    },
+    {
+      "name": "Fresh installation (Laravel 12)",
+      "conclusion": "success",
+      "id": 145214766885
+    },
+    {
+      "name": "Database (pgsql, Laravel 12)",
+      "conclusion": "success",
+      "id": 145214766887
+    },
+    {
+      "name": "Larastan (Laravel 13)",
+      "conclusion": "success",
+      "id": 145214766963
+    },
+    {
+      "name": "Fresh installation (Laravel 13)",
+      "conclusion": "success",
+      "id": 145214766998
+    },
+    {
+      "name": "Database (pgsql, Laravel 13)",
+      "conclusion": "success",
+      "id": 145214767043
+    },
+    {
+      "name": "Pint formatting",
+      "conclusion": "success",
+      "id": 145214767049
+    },
+    {
+      "name": "Compatibility (PHP 8.4, Laravel 12)",
+      "conclusion": "success",
+      "id": 145214767077
+    },
+    {
+      "name": "Serial performance benchmark",
+      "conclusion": "success",
+      "id": 145214767128
+    },
+    {
+      "name": "Larastan (Laravel 12)",
+      "conclusion": "success",
+      "id": 145214767138
+    },
+    {
+      "name": "Database (mysql, Laravel 12)",
+      "conclusion": "success",
+      "id": 145214767153
+    },
+    {
+      "name": "Compatibility (PHP 8.5, Laravel 13)",
+      "conclusion": "success",
+      "id": 145214767197
+    },
+    {
+      "name": "Code coverage (minimum 90%)",
+      "conclusion": "success",
+      "id": 145214767207
+    },
+    {
+      "name": "Redis (Laravel 12)",
+      "conclusion": "success",
+      "id": 145214767223
+    },
+    {
+      "name": "Compatibility (PHP 8.3, Laravel 12)",
+      "conclusion": "success",
+      "id": 145214767291
+    },
+    {
+      "name": "Composer validation",
+      "conclusion": "success",
+      "id": 145214767297
+    },
+    {
+      "name": "Dependency audit (PHP 8.5, 12)",
+      "conclusion": "success",
+      "id": 145214767306
+    },
+    {
+      "name": "Dependency audit (PHP 8.4, 13)",
+      "conclusion": "success",
+      "id": 145214767311
+    },
+    {
+      "name": "Dependency audit (PHP 8.3, 13)",
+      "conclusion": "success",
+      "id": 145214767325
+    },
+    {
+      "name": "Compatibility (PHP 8.3, Laravel 13)",
+      "conclusion": "success",
+      "id": 145214767334
+    },
+    {
+      "name": "Dependency audit (PHP 8.3, 12)",
+      "conclusion": "success",
+      "id": 145214767373
+    },
+    {
+      "name": "Compatibility (PHP 8.5, Laravel 12)",
+      "conclusion": "success",
+      "id": 145214767381
+    },
+    {
+      "name": "Database (mysql, Laravel 13)",
+      "conclusion": "success",
+      "id": 145214767398
+    },
+    {
+      "name": "Dependency audit (PHP 8.5, locked)",
+      "conclusion": "success",
+      "id": 145214767455
+    },
+    {
+      "name": "Dependency audit (PHP 8.5, 13)",
+      "conclusion": "success",
+      "id": 145214767497
+    },
+    {
+      "name": "Compatibility (PHP 8.4, Laravel 13)",
+      "conclusion": "success",
+      "id": 145214767611
+    },
+    {
+      "name": "Dependency audit (PHP 8.4, 12)",
+      "conclusion": "success",
+      "id": 145214767615
+    },
+    {
+      "name": "All required checks",
+      "conclusion": "success",
+      "id": 145215454571
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15865730233,
+      "name": "compatibility-php8.5-laravel13",
+      "digest": "sha256:77cd61de2b66789e69bbb8e29036a2f93ef7d54b9f1d36d44c80293397d57d9c"
+    },
+    {
+      "id": 15865580529,
+      "name": "dependency-audit-php8.5-13",
+      "digest": "sha256:0d8013f1df519b71fac0ad637f464da7d7333363a9130951ddfd9a453c47f645"
+    },
+    {
+      "id": 15865420948,
+      "name": "compatibility-php8.3-laravel13",
+      "digest": "sha256:50a4fdeaeaa6246a73c1fb9a8029f8cd2150b0b32f21652403eb25ad4c77ece6"
+    },
+    {
+      "id": 15865316550,
+      "name": "dependency-audit-php8.5-12",
+      "digest": "sha256:986144269a8bb879d3f7b4f4d577d9385504cc255c2d5a420b55afe04fd7ece9"
+    },
+    {
+      "id": 15865306589,
+      "name": "dependency-audit-php8.4-12",
+      "digest": "sha256:54fff56d4e6cc9e41c8b026e956bb028ee67ca5fd5cb6a41d53fba589f6c6390"
+    },
+    {
+      "id": 15865205823,
+      "name": "coverage-and-tests",
+      "digest": "sha256:23abb21df77959ff04ebc195a301291d4410979a9e5f0367027b6386e3442b96"
+    },
+    {
+      "id": 15865201843,
+      "name": "analysis-laravel13",
+      "digest": "sha256:24451afaabe1e17c662cce835965af3284bfa921620f2711b02738bd89ad98b9"
+    },
+    {
+      "id": 15865171924,
+      "name": "installation-laravel12",
+      "digest": "sha256:d8b3085652aee16c69dbc8d973c405a6935ee6033c58f4f3fa79d0dc29681f23"
+    },
+    {
+      "id": 15865127040,
+      "name": "serial-middleware-benchmark",
+      "digest": "sha256:bcaf37c797eb35ca3f349595f3188c2f74d724d3229584c2cacafecffeb8d524"
+    },
+    {
+      "id": 15865082367,
+      "name": "analysis-laravel12",
+      "digest": "sha256:3478417fcd048a990f6419652f1b317d7ce4b14c37e118211b372e2ffbb1bb83"
+    },
+    {
+      "id": 15865077292,
+      "name": "compatibility-php8.5-laravel12",
+      "digest": "sha256:a2c82b95f369fe1092f92c526037f4ba3f88aa2c6556e51ab5cae584bfd2642a"
+    },
+    {
+      "id": 15864916120,
+      "name": "database-pgsql-laravel12",
+      "digest": "sha256:bcc841d9681b29dd492fee731e8ac7343085ba0bbfe41ad07c649c7aa285dfb0"
+    },
+    {
+      "id": 15864867685,
+      "name": "compatibility-php8.4-laravel13",
+      "digest": "sha256:89042ce3d32a6e2b342d635ec3df16ebe9b90e3f8ab5f2332ef6f8f6c49fb288"
+    },
+    {
+      "id": 15864867672,
+      "name": "dependency-audit-php8.5-locked",
+      "digest": "sha256:9e7353141da7c67983bfc524ec7ac9e65867d38b4d70f136050a3c35e5324683"
+    },
+    {
+      "id": 15864766262,
+      "name": "dependency-audit-php8.4-13",
+      "digest": "sha256:4bfccd6a38d1fb2ec1c898c4866c5bf44eb7ccfb2be019823011ca53e12a3a01"
+    },
+    {
+      "id": 15864346734,
+      "name": "installation-laravel13",
+      "digest": "sha256:1917624190f15fae90a151e637a10bfb73ca53ea8f8221bcea8df6276cbc166d"
+    },
+    {
+      "id": 15864034901,
+      "name": "dependency-audit-php8.3-13",
+      "digest": "sha256:c34615972ff88f54a771b0c436e07926d5da8f8f2792f8a61ae7d1f919cfdc5b"
+    },
+    {
+      "id": 15864029721,
+      "name": "dependency-audit-php8.3-12",
+      "digest": "sha256:fb2c89515a6f6ad9e33f13815eaab8aa0e645491d3dafec5a8c581ecf47ee46c"
+    },
+    {
+      "id": 15863982804,
+      "name": "compatibility-php8.3-laravel12",
+      "digest": "sha256:5efe475b9f69fed0700c01f8d2781d01fb282b40ce8d03c71f07dd91d745d280"
+    },
+    {
+      "id": 15863953243,
+      "name": "database-mysql-laravel13",
+      "digest": "sha256:dc1b2d9fb3ac297f3242453c7e5c59896a9ad3aa5421e887798081dda65473e6"
+    },
+    {
+      "id": 15863903436,
+      "name": "database-mysql-laravel12",
+      "digest": "sha256:85058be5ce99240d677fc446f29ec6a5e9d7fe508e6c527f77aacfcde4596b3e"
+    },
+    {
+      "id": 15863499157,
+      "name": "database-pgsql-laravel13",
+      "digest": "sha256:131b8d74109fe4c0a7793a37cc137a9a5c62da970d1fe00d6b567bece10199ca"
+    },
+    {
+      "id": 15863164275,
+      "name": "compatibility-php8.4-laravel12",
+      "digest": "sha256:9360dc4c9fd8bb62c4750f760aab8760fda16d1c77f2f6bf935f0aa926db9cd6"
+    },
+    {
+      "id": 15862974503,
+      "name": "redis-laravel13",
+      "digest": "sha256:ea80ff478c355defe3f7f78f2c5fe00cc26e3cc4023f9815e561b0359f5ac1fd"
+    },
+    {
+      "id": 15862699996,
+      "name": "formatting-dependencies",
+      "digest": "sha256:5a9a52b8d25952d897786898c5adc5ce2b3e8efe68c560961b7195d45b22d82c"
+    },
+    {
+      "id": 15862434651,
+      "name": "redis-laravel12",
+      "digest": "sha256:fb7c397ea8c309206e6c3ff27ce59b4acc598e543bbf5989d3f9d7807a715352"
+    }
+  ],
+  "coverage": {
+    "percent": 91.63,
+    "covered": 646,
+    "total": 705,
+    "tests": 99,
+    "assertions": 351,
+    "skipped": 0
+  },
+  "matrix": [
+    {
+      "php": "8.3.37",
+      "laravel": 12,
+      "framework": "12.75.0",
+      "testbench": "10.13.0",
+      "phpunit": "11.5.58",
+      "symfony_http": "7.4.25",
+      "symfony_process": "7.4.24",
+      "larastan": "3.16.0",
+      "pint": "1.32.3",
+      "tests": 98,
+      "assertions": 245,
+      "result": "success"
+    },
+    {
+      "php": "8.3.37",
+      "laravel": 13,
+      "framework": "13.45.0",
+      "testbench": "11.3.1",
+      "phpunit": "12.5.47",
+      "symfony_http": "7.4.25",
+      "symfony_process": "7.4.24",
+      "larastan": "3.16.0",
+      "pint": "1.32.3",
+      "tests": 98,
+      "assertions": 243,
+      "result": "success"
+    },
+    {
+      "php": "8.4.28",
+      "laravel": 12,
+      "framework": "12.75.0",
+      "testbench": "10.13.0",
+      "phpunit": "11.5.58",
+      "symfony_http": "7.4.25",
+      "symfony_process": "7.4.24",
+      "larastan": "3.16.0",
+      "pint": "1.32.3",
+      "tests": 98,
+      "assertions": 245,
+      "result": "success"
+    },
+    {
+      "php": "8.4.28",
+      "laravel": 13,
+      "framework": "13.45.0",
+      "testbench": "11.3.1",
+      "phpunit": "12.5.47",
+      "symfony_http": "8.2.0",
+      "symfony_process": "8.2.0",
+      "larastan": "3.16.0",
+      "pint": "1.32.3",
+      "tests": 98,
+      "assertions": 243,
+      "result": "success"
+    },
+    {
+      "php": "8.5.13",
+      "laravel": 12,
+      "framework": "12.75.0",
+      "testbench": "10.13.0",
+      "phpunit": "11.5.58",
+      "symfony_http": "7.4.25",
+      "symfony_process": "7.4.24",
+      "larastan": "3.16.0",
+      "pint": "1.32.3",
+      "tests": 98,
+      "assertions": 245,
+      "result": "success"
+    },
+    {
+      "php": "8.5.13",
+      "laravel": 13,
+      "framework": "13.45.0",
+      "testbench": "11.3.1",
+      "phpunit": "12.5.47",
+      "symfony_http": "8.2.0",
+      "symfony_process": "8.2.0",
+      "larastan": "3.16.0",
+      "pint": "1.32.3",
+      "tests": 98,
+      "assertions": 243,
+      "result": "success"
+    }
+  ]
+}

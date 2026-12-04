@@ -18,6 +18,6 @@ Repeated incidents can still consume logs/database/queue capacity. Notification 
 
 ## Verification boundary
 
-Local testing uses PHP 8.5 only. CI defines additional versions but has not run on GitHub. Live notification providers, real protected egress/TLS/DNS-rebinding scenarios, Octane/Horizon/Sanctum/Passport, Redis Cluster/failover and a real 5,000-concurrent-user workload are unverified. The serial benchmark must not be presented as concurrent server throughput. Coverage percentage does not prove security correctness or feature completeness.
+Local testing uses PHP 8.5 only. GitHub run 47382706218 verifies PHP 8.3/8.4/8.5 with Laravel 12/13. Live notification providers, real protected egress/TLS/DNS-rebinding scenarios, Octane/Horizon/Sanctum/Passport, Redis Cluster/failover and a real 5,000-concurrent-user workload are unverified. The serial benchmark must not be presented as concurrent server throughput. Coverage percentage does not prove security correctness or feature completeness.
 
 The dashboard and central client implement only the documented subset. Central policies are authenticated and staged; they never automatically change rules. Optional integrations remain off. An independent security review and full release acceptance are required before a production-ready claim.
