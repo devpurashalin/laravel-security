@@ -23,7 +23,7 @@
     "require-dev": {
         "orchestra/testbench": "^10.0 || ^11.0",
         "phpunit/phpunit": "^11.5 || ^12.0",
-        "laravel/pint": "^1.20",
+        "laravel/pint": "1.32.3",
         "larastan/larastan": "^3.0"
     },
     "autoload": {
@@ -53,6 +53,10 @@
         "check": [
             "@test",
             "@analyse",
+            "@lint"
+        ],
+        "lint": [
+            "@php -r \"if (is_file('.pint.cache') && !unlink('.pint.cache')) { exit(1); }\"",
             "pint --test"
         ]
     },
@@ -75,7 +79,10 @@
             "/composer.lock",
             "/phpunit.xml",
             "/phpstan.neon",
-            "/testbench.yaml"
+            "/testbench.yaml",
+            "/.pint.cache",
+            "/pint.json",
+            "/artifacts"
         ]
     }
 }

@@ -2,51 +2,119 @@ name: CI
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
+defaults:
+  run:
+    shell: bash
 jobs:
-  compatibility:
+  validation:
+    name: Composer validation
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, Node 24
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          tools: composer:v2
+          coverage: none
+      - run: composer validate --strict
+
+  audit:
+    name: Dependency audit (PHP ${{ matrix.php }}, ${{ matrix.framework }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {php: '8.5', framework: locked}
+          - {php: '8.3', framework: '12'}
+          - {php: '8.3', framework: '13'}
+          - {php: '8.4', framework: '12'}
+          - {php: '8.4', framework: '13'}
+          - {php: '8.5', framework: '12'}
+          - {php: '8.5', framework: '13'}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+        with:
+          php: ${{ matrix.php }}
+          framework: ${{ matrix.framework }}
+      - name: Audit actual resolved dependencies
+        run: composer audit --locked --format=json > artifacts/audit.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2, Node 24
+        if: ${{ always() && hashFiles('artifacts/**') != '' }}
+        with:
+          name: dependency-audit-php${{ matrix.php }}-${{ matrix.framework }}
+          path: artifacts/
+          if-no-files-found: error
+
+  formatting:
+    name: Pint formatting
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+      - run: vendor/bin/pint --version
+      - name: Check every PHP file with a fresh formatter cache
+        run: composer lint
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ always() && hashFiles('artifacts/**') != '' }}
+        with:
+          name: formatting-dependencies
+          path: artifacts/
+          if-no-files-found: error
+
+  analysis:
+    name: Larastan (Laravel ${{ matrix.laravel }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        laravel: ['12', '13']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+        with:
+          framework: ${{ matrix.laravel }}
+      - run: composer analyse
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ always() && hashFiles('artifacts/**') != '' }}
+        with:
+          name: analysis-laravel${{ matrix.laravel }}
+          path: artifacts/
+          if-no-files-found: error
+
+  compatibility:
+    name: Compatibility (PHP ${{ matrix.php }}, Laravel ${{ matrix.laravel }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
         php: ['8.3', '8.4', '8.5']
         laravel: ['12', '13']
-    services:
-      redis:
-        image: redis:7-alpine
-        ports: ['6379:6379']
-        options: --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: shivammathur/setup-php@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
         with:
-          php-version: ${{ matrix.php }}
-          extensions: mbstring, fileinfo, pdo_sqlite, redis, sodium, zip, curl, gd
-          coverage: xdebug
-          tools: composer:v2
-      - name: Resolve framework dependencies
-        env:
-          LARAVEL: ${{ matrix.laravel }}
-        run: |
-          if [ "$LARAVEL" = "12" ]; then
-            composer require --dev 'orchestra/testbench:^10.0' 'phpunit/phpunit:^11.5' --no-update
-          else
-            composer require --dev 'orchestra/testbench:^11.0' 'phpunit/phpunit:^12.0' --no-update
-          fi
-          composer update --no-interaction --prefer-dist
-      - run: composer validate --strict
-      - run: composer audit --locked
-      - run: vendor/bin/pint --test
-      - run: composer analyse
-      - run: vendor/bin/phpunit --coverage-clover=coverage/clover.xml
-        env:
-          SHIELD_REDIS_HOST: 127.0.0.1
-      - run: php tests/coverage.php coverage/clover.xml 90
-      - uses: actions/upload-artifact@v4
+          php: ${{ matrix.php }}
+          framework: ${{ matrix.laravel }}
+      - name: Unit, feature and security regression suite
+        run: vendor/bin/phpunit --exclude-group integration --exclude-group performance --fail-on-skipped --log-junit artifacts/junit.xml
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ always() && hashFiles('artifacts/**') != '' }}
         with:
-          name: coverage-php${{ matrix.php }}-laravel${{ matrix.laravel }}
-          path: coverage/clover.xml
+          name: compatibility-php${{ matrix.php }}-laravel${{ matrix.laravel }}
+          path: artifacts/
+          if-no-files-found: error
+
   databases:
+    name: Database (${{ matrix.driver }}, Laravel ${{ matrix.laravel }})
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
@@ -56,67 +124,167 @@ jobs:
       mysql:
         image: mysql:8.4
         env:
-          MYSQL_ROOT_PASSWORD: shield_test_password
+          MYSQL_ROOT_PASSWORD: shield_root_test_password
           MYSQL_DATABASE: shield_test
+          MYSQL_USER: shield
+          MYSQL_PASSWORD: shield_test_password
         ports: ['3306:3306']
-        options: --health-cmd="mysqladmin ping -pshield_test_password" --health-interval=10s --health-timeout=5s --health-retries=10
+        options: >-
+          --health-cmd="MYSQL_PWD=shield_test_password mysqladmin ping --host=127.0.0.1 --user=shield"
+          --health-interval=5s --health-timeout=5s --health-retries=20
       postgres:
         image: postgres:16
         env:
+          POSTGRES_USER: shield
           POSTGRES_PASSWORD: shield_test_password
           POSTGRES_DB: shield_test
         ports: ['5432:5432']
-        options: --health-cmd="pg_isready" --health-interval=5s --health-timeout=5s --health-retries=10
+        options: >-
+          --health-cmd="pg_isready -U shield -d shield_test"
+          --health-interval=5s --health-timeout=5s --health-retries=20
     steps:
-      - uses: actions/checkout@v4
-      - uses: shivammathur/setup-php@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
         with:
-          php-version: '8.5'
-          extensions: pdo_mysql, pdo_pgsql, pdo_sqlite, fileinfo, sodium, zip, gd, curl
-          coverage: none
-      - name: Install framework
-        env:
-          LARAVEL: ${{ matrix.laravel }}
-        run: |
-          if [ "$LARAVEL" = "12" ]; then
-            composer require --dev 'orchestra/testbench:^10.0' 'phpunit/phpunit:^11.5' --no-update
-          else
-            composer require --dev 'orchestra/testbench:^11.0' --no-update
-          fi
-          composer update --no-interaction --prefer-dist
-      - name: Database integration suite
+          framework: ${{ matrix.laravel }}
+      - name: Database integration and regression suite
         env:
           SHIELD_DB_DRIVER: ${{ matrix.driver }}
           SHIELD_DB_HOST: 127.0.0.1
           SHIELD_DB_DATABASE: shield_test
-          SHIELD_DB_USERNAME: ${{ matrix.driver == 'mysql' && 'root' || 'postgres' }}
+          SHIELD_DB_USERNAME: shield
           SHIELD_DB_PASSWORD: shield_test_password
-        run: vendor/bin/phpunit
-  installation:
+        run: vendor/bin/phpunit --exclude-group integration --exclude-group performance --fail-on-skipped --log-junit artifacts/junit.xml
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ always() && hashFiles('artifacts/**') != '' }}
+        with:
+          name: database-${{ matrix.driver }}-laravel${{ matrix.laravel }}
+          path: artifacts/
+          if-no-files-found: error
+
+  redis:
+    name: Redis (Laravel ${{ matrix.laravel }})
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     strategy:
+      fail-fast: false
+      matrix:
+        laravel: ['12', '13']
+    services:
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+        with:
+          framework: ${{ matrix.laravel }}
+      - name: Atomic counters, expiry, restrictions and concurrent workers
+        env:
+          SHIELD_REDIS_HOST: 127.0.0.1
+        run: vendor/bin/phpunit --group redis --fail-on-skipped --log-junit artifacts/junit.xml
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ always() && hashFiles('artifacts/**') != '' }}
+        with:
+          name: redis-laravel${{ matrix.laravel }}
+          path: artifacts/
+          if-no-files-found: error
+
+  installation:
+    name: Fresh installation (Laravel ${{ matrix.laravel }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
       matrix:
         laravel: ['12', '13']
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.5'
-          extensions: pdo_sqlite, fileinfo, curl
+          extensions: pdo_sqlite, fileinfo, curl, mbstring
           coverage: none
-      - run: php tests/install-host.php "$GITHUB_WORKSPACE" "${{ matrix.laravel }}"
-  benchmark:
+          tools: composer:v2
+      - name: Discovery, idempotent install, migrate, config/route cache and HTTP smoke check
+        run: |
+          mkdir -p artifacts
+          php tests/install-host.php "$GITHUB_WORKSPACE" "${{ matrix.laravel }}" 2>&1 | tee artifacts/installation.log
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ always() && hashFiles('artifacts/**') != '' }}
+        with:
+          name: installation-laravel${{ matrix.laravel }}
+          path: artifacts/
+          if-no-files-found: error
+
+  coverage:
+    name: Code coverage (minimum 90%)
     runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: shivammathur/setup-php@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
         with:
-          php-version: '8.5'
-          extensions: pdo_sqlite, fileinfo, sodium, zip, gd
-          coverage: none
-      - run: composer install --no-interaction --prefer-dist
-      - run: SHIELD_BENCHMARK=1 vendor/bin/phpunit --filter BenchmarkTest
-      - uses: actions/upload-artifact@v4
+          coverage: xdebug
+      - name: Measure source coverage including real Redis integration
+        env:
+          SHIELD_REDIS_HOST: 127.0.0.1
+          XDEBUG_MODE: coverage
+        run: vendor/bin/phpunit --exclude-group performance --fail-on-skipped --coverage-clover=coverage/clover.xml --log-junit artifacts/junit.xml
+      - name: Enforce measured minimum
+        if: ${{ !cancelled() && hashFiles('coverage/clover.xml') != '' }}
+        run: php tests/coverage.php coverage/clover.xml 90
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ always() && (hashFiles('artifacts/**', 'coverage/**') != '') }}
+        with:
+          name: coverage-and-tests
+          path: |
+            coverage/
+            artifacts/
+          if-no-files-found: error
+
+  benchmark:
+    name: Serial performance benchmark
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+      - name: Measure current code without a stale benchmark artifact
+        env:
+          SHIELD_BENCHMARK: '1'
+          XDEBUG_MODE: 'off'
+        run: |
+          rm docs/benchmark.json
+          vendor/bin/phpunit --group performance --fail-on-skipped --log-junit artifacts/junit.xml
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ always() && (hashFiles('artifacts/**', 'docs/benchmark.json') != '') }}
         with:
           name: serial-middleware-benchmark
-          path: docs/benchmark.json
+          path: |
+            artifacts/
+            docs/benchmark.json
+          if-no-files-found: error
+
+  required:
+    name: All required checks
+    if: ${{ always() }}
+    needs: [validation, audit, formatting, analysis, compatibility, databases, redis, installation, coverage, benchmark]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail if any independent required job failed, was cancelled, or was skipped
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          python3 - <<'PYTHON'
+          import json, os, sys
+          results = {name: job['result'] for name, job in json.loads(os.environ['RESULTS']).items()}
+          print(json.dumps(results, indent=2))
+          sys.exit(0 if all(value == 'success' for value in results.values()) else 1)
+          PYTHON

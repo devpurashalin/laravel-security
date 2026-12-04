@@ -5,7 +5,9 @@ namespace DevpuraShalin\Security\Tests\Performance;
 use DevpuraShalin\Security\Middleware\InspectRequest;
 use DevpuraShalin\Security\Tests\TestCase;
 use Illuminate\Http\Request;
+use PHPUnit\Framework\Attributes\Group;
 
+#[Group('performance')]
 final class BenchmarkTest extends TestCase
 {
     public function test_bounded_ordinary_request_overhead(): void

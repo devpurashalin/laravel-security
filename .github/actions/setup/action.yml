@@ -1,0 +1,36 @@
+name: Package test environment
+description: Install locked tools or resolve an actual framework on the selected PHP runtime
+inputs:
+  php:
+    description: PHP version
+    default: '8.5'
+  framework:
+    description: locked, 12, or 13
+    default: locked
+  coverage:
+    description: none or xdebug
+    default: none
+runs:
+  using: composite
+  steps:
+    - uses: shivammathur/setup-php@v2
+      with:
+        php-version: ${{ inputs.php }}
+        extensions: mbstring, fileinfo, pdo_sqlite, pdo_mysql, pdo_pgsql, redis, sodium, zip, curl, gd, pcntl
+        coverage: ${{ inputs.coverage }}
+        tools: composer:v2
+    - name: Install dependencies
+      shell: bash
+      env:
+        SHIELD_FRAMEWORK: ${{ inputs.framework }}
+      run: |
+        mkdir -p artifacts
+        if [ "$SHIELD_FRAMEWORK" = "locked" ]; then
+          composer install --no-interaction --prefer-dist
+        else
+          php tests/resolve-framework.php "$SHIELD_FRAMEWORK"
+          composer update --no-interaction --prefer-dist
+        fi
+        composer check-platform-reqs
+        php tests/dependency-report.php > artifacts/dependencies.json
+        cp composer.json composer.lock artifacts/

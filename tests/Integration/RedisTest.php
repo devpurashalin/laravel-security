@@ -5,7 +5,10 @@ namespace DevpuraShalin\Security\Tests\Integration;
 use DevpuraShalin\Security\Firewall\Firewall;
 use DevpuraShalin\Security\Services\State;
 use DevpuraShalin\Security\Tests\TestCase;
+use PHPUnit\Framework\Attributes\Group;
 
+#[Group('integration')]
+#[Group('redis')]
 final class RedisTest extends TestCase
 {
     public function test_shared_atomic_counters_restrictions_and_expiration(): void

@@ -57,7 +57,7 @@ Published settings are in `config/security.php`. See [configuration](docs/config
 composer install
 composer test
 composer analyse
-vendor/bin/pint --test
+composer lint
 XDEBUG_MODE=coverage vendor/bin/phpunit --coverage-text
 SHIELD_REDIS_HOST=127.0.0.1 vendor/bin/phpunit --filter RedisTest
 XDEBUG_MODE=off SHIELD_BENCHMARK=1 vendor/bin/phpunit --filter BenchmarkTest

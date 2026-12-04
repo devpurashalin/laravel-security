@@ -53,20 +53,39 @@
     "Laravel 12",
     "Laravel 13"
   ],
-  "github_actions": "configured; not executed on GitHub",
+  "github_actions": "original run failed formatting; repaired run pending",
   "benchmark": {
     "php": "8.5.13",
     "framework": "13.45.0",
     "iterations": 5000,
     "concurrency": 1,
     "cache": "array",
-    "median_ms": 0.119625,
-    "p95_ms": 0.147333,
-    "p99_ms": 0.211458,
-    "requests_per_second": 8128.727213468568,
+    "median_ms": 0.114208,
+    "p95_ms": 0.1225,
+    "p99_ms": 0.150917,
+    "requests_per_second": 8634.500479140534,
     "memory_growth_bytes": 4194304,
     "peak_memory_bytes": 46661632,
     "scope": "In-process middleware only; request construction, network, database persistence, Redis and real application work excluded."
   },
-  "release": "unreleased; full master-brief acceptance incomplete"
+  "release": "unreleased; full master-brief acceptance incomplete",
+  "ci_followup": {
+    "original_commit": "b824d9fa6b834edaebfb7f59deadc08343243b66",
+    "original_failed_run": 47379496239,
+    "format_commit": "275b5ba",
+    "pint": "1.32.3; pinned; mandatory fresh-cache lint",
+    "local_requested_commands": "all passed",
+    "local_coverage_percent": 91.63,
+    "grouped_laravel13": {
+      "passed": 98,
+      "assertions": 243,
+      "skipped": 0
+    },
+    "grouped_laravel12": {
+      "passed": 98,
+      "assertions": 245,
+      "skipped": 0
+    },
+    "github_repaired_workflow": "pending push and execution"
+  }
 }

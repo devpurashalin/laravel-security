@@ -9,3 +9,7 @@
 /coverage export-ignore
 /.phpunit.cache export-ignore
 /.phpstan-cache export-ignore
+
+/pint.json export-ignore
+/artifacts export-ignore
+/.pint.cache export-ignore

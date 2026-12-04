@@ -2,6 +2,8 @@
 
 Evidence date: 4 December 2026, Asia/Kolkata. Package: `devpurashalin/laravel-security`, namespace `DevpuraShalin\Security`, vendor Shalin Devpura, MIT. This report describes actual delivered behavior. See [machine-readable evidence](verification.json) and [requirement classifications](requirements.md).
 
+A CI repair follow-up, including cache-sensitive Pint reproduction, independent jobs and current local/remote evidence, is maintained in [CI verification](ci-verification.md). The initial delivery measurements below remain historical where a later run is explicitly identified.
+
 ## 1. Executive summary
 
 A working standalone Composer pre-release was built from an empty directory. It installs through package auto-discovery into disposable Laravel 12 and 13 applications, monitors by default, and enforces configured controls in Protect/Strict. It includes a modular request/response pipeline, detectors, firewall/counters, privacy-safe incidents, queued notifications, an optional authorized incident dashboard and operational auditing/scanning tools.
@@ -128,9 +130,9 @@ SQLite in-memory, PostgreSQL 18.7 and local MySQL 26.10.0 (reported by the insta
 
 ## 17. CI workflow results
 
-Composer validation passes. Final locked Composer audit reports zero advisories and zero abandoned packages. Pint passes. Larastan/PHPStan level 5 reports zero errors, without a suppression baseline. Workflow YAML parses. A Composer archive was generated and inspected for excluded vendor/tests/cache/coverage/Git/environment files.
+The original GitHub run 47379496239 failed all six compatibility jobs on six real Pint violations. Local default-cache Pint incorrectly passed; a fresh cache reproduced the exact failures with the same 1.32.3 binary. Formatting-only commit 275b5ba preserves non-whitespace PHP tokens. Pint is now pinned/configured and mandatory composer lint always starts from a fresh project cache.
 
-GitHub workflows are configured for six PHP/framework combinations, both external DB engines across both frameworks, Redis, coverage >=90%, fresh installation/cache checks, serial benchmark artifacts and a review-only archive workflow. **No GitHub Actions run occurred**, so no remote CI-pass claim is made. No tag, release or Packagist publication was created.
+The workflow now independently runs validation, per-resolution dependency audit, formatting, both-framework analysis, six compatibility combinations, MySQL/PostgreSQL and Redis integrations, fresh installs, coverage >=90%, and the serial benchmark. Available artifacts survive failures, Node 24 actions are pinned, and an always-running aggregate fails if any required job fails or skips. Local checks pass; the repaired GitHub execution is pending the requested push at this commit. See [current verification](ci-verification.md) for actual run outcomes and resolved dependencies. No production-readiness or public-release conclusion follows from a green CI run.
 
 ## 18. Known limitations
 
@@ -146,4 +148,4 @@ Heuristic false positives/negatives; uninspected large-body portions; parser dif
 
 ## 21. Git commits and changes
 
-A local Git repository was initialized on main. No commit, remote, tag, push, public release or Packagist action was created. All package files are newly created/untracked; vendor, coverage and tool caches are ignored. The repository contains actual implementation, automated tests, configuration, migration, Blade UI, workflows and documentation, rather than an implementation plan alone. Temporary test infrastructure was stopped after verification; disposable installations and logs remain under temporary directories for inspection.
+The original package was committed as b824d9fa6b834edaebfb7f59deadc08343243b66 and is now in the user's GitHub repository. The CI follow-up includes formatting-only commit 275b5ba plus a separate workflow/tooling/documentation commit. The user explicitly authorized committing and pushing these fixes. Exact pushed commit/run results are recorded in ci-verification.md after remote verification. No tag, public release or Packagist publication is part of this change.

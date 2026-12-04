@@ -1,5 +1,7 @@
 # Master-brief acceptance ledger
 
+CI follow-up: [formatting root cause, compatibility requirements and current local/GitHub evidence](ci-verification.md). The repair changes verification architecture, not the unimplemented product scope.
+
 Status is assessed against the full request, not merely the presence of a directory or class. “Verified” refers to local tests, not independent certification. No unimplemented capability is advertised as supported.
 
 | Brief section | Classification | Evidence and remaining scope |
@@ -33,7 +35,7 @@ Status is assessed against the full request, not merely the presence of a direct
 | 27 Performance | Partially implemented | No clean-request DB/external HTTP, bounded inspection, atomic counters, serial benchmark measured. No 5,000-concurrent-user HTTP load, queue saturation or distributed failover campaign. |
 | 28 Package security | Implemented but not fully verified | Self-review and regression fixes documented; no independent penetration test or external audit. No production-readiness assertion. |
 | 29 Testing | Partially implemented | Testbench unit/feature/security, real Redis and three local DB engines, coverage and two framework versions. Remaining compatibility and failure/load suites are recorded as gaps. |
-| 30 CI and release | Implemented but not fully verified | Actual workflows for compatibility, DB, Redis, install, coverage, style, analysis, audit and archive review. Not executed on GitHub; no public release. |
+| 30 CI and release | Implemented but not fully verified | Independent workflows/checks cover compatibility, DB, Redis, install, coverage, style, analysis, audit and archive review. The original run failed on formatting; local repair verification passes and the repaired GitHub execution is pending at this commit. No public release. |
 | 31 DX and deployment | Partially implemented; requires infrastructure configuration | Fresh-host discovery/install/publish/migrate/cache/smoke verification and deployment/API/extension/privacy/operations documentation. Full production deployment qualification remains. |
 | 32 Disclosure | Implemented and verified | SECURITY, README, references, limitations, operational boundaries and acceptance ledger exist. |
 | 33 Sequence | Partially implemented | Functional implementation delivered across all feasible local subsystems; original full feature sequence/acceptance remains incomplete. |
