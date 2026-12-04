@@ -72,6 +72,10 @@ final class Scorer implements ContextualDecisionPolicy
             }
         }
 
-        return new Decision($score, $action, array_values($unique), 60, ['mode' => $mode, 'observed_score' => min(100, $observedScore), 'thresholds' => $thresholds, 'immediate' => $immediate, 'contributions' => $contributions]);
+        if ($action === 'block' && ! $immediate && $unique !== [] && count(array_filter($unique, fn ($finding) => in_array($finding->category, ['rate_limit', 'rate_capacity'], true))) === count($unique)) {
+            $action = 'limit';
+        }
+
+        return new Decision($score, $action, array_values($unique), max(1, min(86400, (int) ($settings['_rate_retry_after'] ?? 60))), ['mode' => $mode, 'observed_score' => min(100, $observedScore), 'thresholds' => $thresholds, 'immediate' => $immediate, 'contributions' => $contributions]);
     }
 }

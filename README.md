@@ -1,6 +1,6 @@
 # Laravel Security Shield
 
-Application security monitoring and configurable enforcement for Laravel 12 and 13. Composer package: `devpurashalin/laravel-security`. PHP 8.3 or newer, subject to framework and dependency constraints. MIT, Shalin Devpura.
+Application security monitoring and configurable enforcement for Laravel 12 and 13. Composer package: `devpurashalin/laravel-security`. 64-bit PHP 8.3 or newer, subject to framework and dependency constraints. MIT, Shalin Devpura.
 
 **Pre-release implementation. Not production-ready against the full master brief.** See [delivery report](docs/delivery-report.md), [requirements status](docs/requirements.md) and [limitations](docs/limitations.md). This package does not guarantee protection from all attacks.
 

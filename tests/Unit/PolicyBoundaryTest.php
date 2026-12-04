@@ -82,4 +82,16 @@ final class PolicyBoundaryTest extends TestCase
             self::assertSame('cache', $error->control);
         }
     }
+
+    public function test_tenant_window_and_concurrency_overrides_cannot_weaken_global_endpoint_limits(): void
+    {
+        config(['security.policies' => ['/api/*' => ['concurrency' => 1, 'rate_windows' => [['algorithm' => 'sliding', 'seconds' => 60, 'limit' => 5]]]]]);
+        $settings = app(PolicyBoundary::class)->constrain($this->context(), ['concurrency' => 100, 'rate_windows' => [['algorithm' => 'sliding', 'seconds' => 60, 'limit' => 500], ['algorithm' => 'fixed', 'seconds' => 1, 'limit' => 2]]], 'protect');
+        self::assertSame(1, $settings['concurrency']);
+        self::assertSame([['algorithm' => 'sliding', 'seconds' => 60, 'limit' => 5], ['algorithm' => 'fixed', 'seconds' => 1, 'limit' => 2]], $settings['rate_windows']);
+        self::assertSame('/api/*', $settings['_security_endpoint']);
+        $disabled = app(PolicyBoundary::class)->constrain($this->context(), ['concurrency' => 0, 'lease_seconds' => 1], 'protect');
+        self::assertSame(1, $disabled['concurrency']);
+        self::assertSame(120, $disabled['lease_seconds']);
+    }
 }

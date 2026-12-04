@@ -10,6 +10,7 @@
     ],
     "require": {
         "php": "^8.3",
+        "php-64bit": "*",
         "illuminate/support": "^12.0 || ^13.0",
         "illuminate/http": "^12.0 || ^13.0",
         "illuminate/cache": "^12.0 || ^13.0",

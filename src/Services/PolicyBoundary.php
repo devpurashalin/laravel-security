@@ -30,6 +30,10 @@ final class PolicyBoundary
                 $effective[$key] = min($global[$key], $effective[$key]);
             }
         }
+        if (($global['concurrency'] ?? 0) > 0) {
+            $effective['concurrency'] = ($effective['concurrency'] ?? 0) > 0 ? min($global['concurrency'], $effective['concurrency']) : $global['concurrency'];
+            $effective['lease_seconds'] = max($global['lease_seconds'] ?? 120, $effective['lease_seconds'] ?? 120);
+        }
         if (isset($effective['rate'])) {
             $effective['window'] = max((int) ($global['window'] ?? config('security.rate.window')), (int) ($effective['window'] ?? config('security.rate.window')));
         }
@@ -41,6 +45,18 @@ final class PolicyBoundary
             foreach ($global['thresholds'] as $key => $value) {
                 $effective['thresholds'][$key] = min($value, $effective['thresholds'][$key] ?? $value);
             }
+        }
+
+        $effective['_security_endpoint'] = $global['_security_endpoint'] ?? $context->path;
+        if (isset($global['rate_windows'])) {
+            $windows = [];
+            foreach (array_merge($global['rate_windows'], $effective['rate_windows'] ?? []) as $window) {
+                $key = $window['algorithm'].':'.$window['seconds'];
+                if (! isset($windows[$key]) || $window['limit'] < $windows[$key]['limit']) {
+                    $windows[$key] = $window;
+                }
+            }
+            $effective['rate_windows'] = array_values($windows);
         }
 
         return $effective;

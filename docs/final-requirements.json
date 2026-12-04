@@ -3029,11 +3029,19 @@
       "sources": [
         "master §13 / Rate Limiting Engine / line 456"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Partially implemented",
+      "implementation": [
+        "src/RateLimiting/",
+        "docs/rate-limiting.md"
+      ],
+      "tests": [
+        "tests/Unit/RateBudgetTest.php",
+        "tests/Security/RequestRateLimitTest.php"
+      ],
+      "verification": [
+        "Local bounded-budget and resolver tests passed"
+      ],
+      "limitations": "Budget/resolver primitives exist, but late authenticated user/session/provider ordering, native integration qualification or explicit scope-specific HTTP verification remains incomplete. No full-subsystem or production certification claim."
     },
     {
       "id": "RL-0002",
@@ -3041,11 +3049,19 @@
       "sources": [
         "master §13 / Rate Limiting Engine / line 458"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Partially implemented",
+      "implementation": [
+        "src/RateLimiting/",
+        "docs/rate-limiting.md"
+      ],
+      "tests": [
+        "tests/Unit/RateBudgetTest.php",
+        "tests/Security/RequestRateLimitTest.php"
+      ],
+      "verification": [
+        "Local bounded-budget and resolver tests passed"
+      ],
+      "limitations": "Budget/resolver primitives exist, but late authenticated user/session/provider ordering, native integration qualification or explicit scope-specific HTTP verification remains incomplete. No full-subsystem or production certification claim."
     },
     {
       "id": "RL-0003",
@@ -3053,11 +3069,24 @@
       "sources": [
         "master §13 / Rate Limiting Engine / line 460"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/RateLimiting/",
+        "src/Services/State.php",
+        "resources/lua/",
+        "docs/rate-limiting.md"
+      ],
+      "tests": [
+        "tests/Unit/RateBudgetTest.php",
+        "tests/Security/RequestRateLimitTest.php",
+        "tests/Unit/PolicyBoundaryTest.php",
+        "tests/Integration/RateLimiterRedisTest.php",
+        "tests/Integration/RateLimiterCacheTest.php"
+      ],
+      "verification": [
+        "Local 64-bit PHP 8.5: final complete 216-test suite / 6283 assertions, zero skips, 92.17% coverage; real PostgreSQL/Redis, four-process Redis/file-cache budgets and SIGKILL recovery. Both database regression suites passed; final checked-write counter smoke passed in both fresh framework hosts."
+      ],
+      "limitations": "Remote verification pending. Redis Cluster, Predis, cross-host deployment clocks/timeouts and high-concurrency capacity are not certified. Cache alternatives require reliable locks and synchronized clocks. Authentication/session/provider ordering remains a separate integration stage."
     },
     {
       "id": "RL-0004",
@@ -3065,11 +3094,19 @@
       "sources": [
         "master §13 / Rate Limiting Engine / line 461"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Partially implemented",
+      "implementation": [
+        "src/RateLimiting/",
+        "docs/rate-limiting.md"
+      ],
+      "tests": [
+        "tests/Unit/RateBudgetTest.php",
+        "tests/Security/RequestRateLimitTest.php"
+      ],
+      "verification": [
+        "Local bounded-budget and resolver tests passed"
+      ],
+      "limitations": "Budget/resolver primitives exist, but late authenticated user/session/provider ordering, native integration qualification or explicit scope-specific HTTP verification remains incomplete. No full-subsystem or production certification claim."
     },
     {
       "id": "RL-0005",
@@ -3077,11 +3114,19 @@
       "sources": [
         "master §13 / Rate Limiting Engine / line 462"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Partially implemented",
+      "implementation": [
+        "src/RateLimiting/",
+        "docs/rate-limiting.md"
+      ],
+      "tests": [
+        "tests/Unit/RateBudgetTest.php",
+        "tests/Security/RequestRateLimitTest.php"
+      ],
+      "verification": [
+        "Local bounded-budget and resolver tests passed"
+      ],
+      "limitations": "Budget/resolver primitives exist, but late authenticated user/session/provider ordering, native integration qualification or explicit scope-specific HTTP verification remains incomplete. No full-subsystem or production certification claim."
     },
     {
       "id": "RL-0006",
@@ -3089,11 +3134,19 @@
       "sources": [
         "master §13 / Rate Limiting Engine / line 463"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Partially implemented",
+      "implementation": [
+        "src/RateLimiting/",
+        "docs/rate-limiting.md"
+      ],
+      "tests": [
+        "tests/Unit/RateBudgetTest.php",
+        "tests/Security/RequestRateLimitTest.php"
+      ],
+      "verification": [
+        "Local bounded-budget and resolver tests passed"
+      ],
+      "limitations": "Budget/resolver primitives exist, but late authenticated user/session/provider ordering, native integration qualification or explicit scope-specific HTTP verification remains incomplete. No full-subsystem or production certification claim."
     },
     {
       "id": "RL-0007",
@@ -3101,11 +3154,24 @@
       "sources": [
         "master §13 / Rate Limiting Engine / line 464"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/RateLimiting/",
+        "src/Services/State.php",
+        "resources/lua/",
+        "docs/rate-limiting.md"
+      ],
+      "tests": [
+        "tests/Unit/RateBudgetTest.php",
+        "tests/Security/RequestRateLimitTest.php",
+        "tests/Unit/PolicyBoundaryTest.php",
+        "tests/Integration/RateLimiterRedisTest.php",
+        "tests/Integration/RateLimiterCacheTest.php"
+      ],
+      "verification": [
+        "Local 64-bit PHP 8.5: final complete 216-test suite / 6283 assertions, zero skips, 92.17% coverage; real PostgreSQL/Redis, four-process Redis/file-cache budgets and SIGKILL recovery. Both database regression suites passed; final checked-write counter smoke passed in both fresh framework hosts."
+      ],
+      "limitations": "Remote verification pending. Redis Cluster, Predis, cross-host deployment clocks/timeouts and high-concurrency capacity are not certified. Cache alternatives require reliable locks and synchronized clocks. Authentication/session/provider ordering remains a separate integration stage."
     },
     {
       "id": "RL-0008",
@@ -3114,11 +3180,19 @@
         "master §13 / Rate Limiting Engine / line 465",
         "master §16 / Security Logging and Incident Management / line 560"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Partially implemented",
+      "implementation": [
+        "src/RateLimiting/",
+        "docs/rate-limiting.md"
+      ],
+      "tests": [
+        "tests/Unit/RateBudgetTest.php",
+        "tests/Security/RequestRateLimitTest.php"
+      ],
+      "verification": [
+        "Local bounded-budget and resolver tests passed"
+      ],
+      "limitations": "Budget/resolver primitives exist, but late authenticated user/session/provider ordering, native integration qualification or explicit scope-specific HTTP verification remains incomplete. No full-subsystem or production certification claim."
     },
     {
       "id": "RL-0009",
@@ -3126,11 +3200,24 @@
       "sources": [
         "master §13 / Rate Limiting Engine / line 466"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/RateLimiting/",
+        "src/Services/State.php",
+        "resources/lua/",
+        "docs/rate-limiting.md"
+      ],
+      "tests": [
+        "tests/Unit/RateBudgetTest.php",
+        "tests/Security/RequestRateLimitTest.php",
+        "tests/Unit/PolicyBoundaryTest.php",
+        "tests/Integration/RateLimiterRedisTest.php",
+        "tests/Integration/RateLimiterCacheTest.php"
+      ],
+      "verification": [
+        "Local 64-bit PHP 8.5: final complete 216-test suite / 6283 assertions, zero skips, 92.17% coverage; real PostgreSQL/Redis, four-process Redis/file-cache budgets and SIGKILL recovery. Both database regression suites passed; final checked-write counter smoke passed in both fresh framework hosts."
+      ],
+      "limitations": "Remote verification pending. Redis Cluster, Predis, cross-host deployment clocks/timeouts and high-concurrency capacity are not certified. Cache alternatives require reliable locks and synchronized clocks. Authentication/session/provider ordering remains a separate integration stage."
     },
     {
       "id": "RL-0010",
@@ -3138,11 +3225,19 @@
       "sources": [
         "master §13 / Rate Limiting Engine / line 467"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Partially implemented",
+      "implementation": [
+        "src/RateLimiting/",
+        "docs/rate-limiting.md"
+      ],
+      "tests": [
+        "tests/Unit/RateBudgetTest.php",
+        "tests/Security/RequestRateLimitTest.php"
+      ],
+      "verification": [
+        "Local bounded-budget and resolver tests passed"
+      ],
+      "limitations": "Budget/resolver primitives exist, but late authenticated user/session/provider ordering, native integration qualification or explicit scope-specific HTTP verification remains incomplete. No full-subsystem or production certification claim."
     },
     {
       "id": "RL-0011",
@@ -3150,11 +3245,19 @@
       "sources": [
         "master §13 / Rate Limiting Engine / line 468"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Partially implemented",
+      "implementation": [
+        "src/RateLimiting/",
+        "docs/rate-limiting.md"
+      ],
+      "tests": [
+        "tests/Unit/RateBudgetTest.php",
+        "tests/Security/RequestRateLimitTest.php"
+      ],
+      "verification": [
+        "Local bounded-budget and resolver tests passed"
+      ],
+      "limitations": "Budget/resolver primitives exist, but late authenticated user/session/provider ordering, native integration qualification or explicit scope-specific HTTP verification remains incomplete. No full-subsystem or production certification claim."
     },
     {
       "id": "RL-0012",
@@ -3162,11 +3265,24 @@
       "sources": [
         "master §13 / Rate Limiting Engine / line 469"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/RateLimiting/",
+        "src/Services/State.php",
+        "resources/lua/",
+        "docs/rate-limiting.md"
+      ],
+      "tests": [
+        "tests/Unit/RateBudgetTest.php",
+        "tests/Security/RequestRateLimitTest.php",
+        "tests/Unit/PolicyBoundaryTest.php",
+        "tests/Integration/RateLimiterRedisTest.php",
+        "tests/Integration/RateLimiterCacheTest.php"
+      ],
+      "verification": [
+        "Local 64-bit PHP 8.5: final complete 216-test suite / 6283 assertions, zero skips, 92.17% coverage; real PostgreSQL/Redis, four-process Redis/file-cache budgets and SIGKILL recovery. Both database regression suites passed; final checked-write counter smoke passed in both fresh framework hosts."
+      ],
+      "limitations": "Remote verification pending. Redis Cluster, Predis, cross-host deployment clocks/timeouts and high-concurrency capacity are not certified. Cache alternatives require reliable locks and synchronized clocks. Authentication/session/provider ordering remains a separate integration stage."
     },
     {
       "id": "RL-0013",
@@ -3174,11 +3290,24 @@
       "sources": [
         "master §13 / Rate Limiting Engine / line 471"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/RateLimiting/",
+        "src/Services/State.php",
+        "resources/lua/",
+        "docs/rate-limiting.md"
+      ],
+      "tests": [
+        "tests/Unit/RateBudgetTest.php",
+        "tests/Security/RequestRateLimitTest.php",
+        "tests/Unit/PolicyBoundaryTest.php",
+        "tests/Integration/RateLimiterRedisTest.php",
+        "tests/Integration/RateLimiterCacheTest.php"
+      ],
+      "verification": [
+        "Local 64-bit PHP 8.5: final complete 216-test suite / 6283 assertions, zero skips, 92.17% coverage; real PostgreSQL/Redis, four-process Redis/file-cache budgets and SIGKILL recovery. Both database regression suites passed; final checked-write counter smoke passed in both fresh framework hosts."
+      ],
+      "limitations": "Remote verification pending. Redis Cluster, Predis, cross-host deployment clocks/timeouts and high-concurrency capacity are not certified. Cache alternatives require reliable locks and synchronized clocks. Authentication/session/provider ordering remains a separate integration stage."
     },
     {
       "id": "RL-0014",
@@ -3186,11 +3315,24 @@
       "sources": [
         "master §13 / Rate Limiting Engine / line 473"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/RateLimiting/",
+        "src/Services/State.php",
+        "resources/lua/",
+        "docs/rate-limiting.md"
+      ],
+      "tests": [
+        "tests/Unit/RateBudgetTest.php",
+        "tests/Security/RequestRateLimitTest.php",
+        "tests/Unit/PolicyBoundaryTest.php",
+        "tests/Integration/RateLimiterRedisTest.php",
+        "tests/Integration/RateLimiterCacheTest.php"
+      ],
+      "verification": [
+        "Local 64-bit PHP 8.5: final complete 216-test suite / 6283 assertions, zero skips, 92.17% coverage; real PostgreSQL/Redis, four-process Redis/file-cache budgets and SIGKILL recovery. Both database regression suites passed; final checked-write counter smoke passed in both fresh framework hosts."
+      ],
+      "limitations": "Remote verification pending. Redis Cluster, Predis, cross-host deployment clocks/timeouts and high-concurrency capacity are not certified. Cache alternatives require reliable locks and synchronized clocks. Authentication/session/provider ordering remains a separate integration stage."
     },
     {
       "id": "RL-0015",
@@ -3198,11 +3340,24 @@
       "sources": [
         "master §13 / Rate Limiting Engine / line 475"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/RateLimiting/",
+        "src/Services/State.php",
+        "resources/lua/",
+        "docs/rate-limiting.md"
+      ],
+      "tests": [
+        "tests/Unit/RateBudgetTest.php",
+        "tests/Security/RequestRateLimitTest.php",
+        "tests/Unit/PolicyBoundaryTest.php",
+        "tests/Integration/RateLimiterRedisTest.php",
+        "tests/Integration/RateLimiterCacheTest.php"
+      ],
+      "verification": [
+        "Local 64-bit PHP 8.5: final complete 216-test suite / 6283 assertions, zero skips, 92.17% coverage; real PostgreSQL/Redis, four-process Redis/file-cache budgets and SIGKILL recovery. Both database regression suites passed; final checked-write counter smoke passed in both fresh framework hosts."
+      ],
+      "limitations": "Remote verification pending. Redis Cluster, Predis, cross-host deployment clocks/timeouts and high-concurrency capacity are not certified. Cache alternatives require reliable locks and synchronized clocks. Authentication/session/provider ordering remains a separate integration stage."
     },
     {
       "id": "FILE-0001",
@@ -10626,11 +10781,19 @@
       "sources": [
         "final §8 / Distributed Rate Limiting / line 300"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Partially implemented",
+      "implementation": [
+        "src/RateLimiting/",
+        "docs/rate-limiting.md"
+      ],
+      "tests": [
+        "tests/Unit/RateBudgetTest.php",
+        "tests/Security/RequestRateLimitTest.php"
+      ],
+      "verification": [
+        "Local bounded-budget and resolver tests passed"
+      ],
+      "limitations": "Budget/resolver primitives exist, but late authenticated user/session/provider ordering, native integration qualification or explicit scope-specific HTTP verification remains incomplete. No full-subsystem or production certification claim."
     },
     {
       "id": "RL-0017",
@@ -10638,11 +10801,24 @@
       "sources": [
         "final §8 / Distributed Rate Limiting / line 304"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/RateLimiting/",
+        "src/Services/State.php",
+        "resources/lua/",
+        "docs/rate-limiting.md"
+      ],
+      "tests": [
+        "tests/Unit/RateBudgetTest.php",
+        "tests/Security/RequestRateLimitTest.php",
+        "tests/Unit/PolicyBoundaryTest.php",
+        "tests/Integration/RateLimiterRedisTest.php",
+        "tests/Integration/RateLimiterCacheTest.php"
+      ],
+      "verification": [
+        "Local 64-bit PHP 8.5: final complete 216-test suite / 6283 assertions, zero skips, 92.17% coverage; real PostgreSQL/Redis, four-process Redis/file-cache budgets and SIGKILL recovery. Both database regression suites passed; final checked-write counter smoke passed in both fresh framework hosts."
+      ],
+      "limitations": "Remote verification pending. Redis Cluster, Predis, cross-host deployment clocks/timeouts and high-concurrency capacity are not certified. Cache alternatives require reliable locks and synchronized clocks. Authentication/session/provider ordering remains a separate integration stage."
     },
     {
       "id": "RL-0018",
@@ -10650,11 +10826,24 @@
       "sources": [
         "final §8 / Distributed Rate Limiting / line 305"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/RateLimiting/",
+        "src/Services/State.php",
+        "resources/lua/",
+        "docs/rate-limiting.md"
+      ],
+      "tests": [
+        "tests/Unit/RateBudgetTest.php",
+        "tests/Security/RequestRateLimitTest.php",
+        "tests/Unit/PolicyBoundaryTest.php",
+        "tests/Integration/RateLimiterRedisTest.php",
+        "tests/Integration/RateLimiterCacheTest.php"
+      ],
+      "verification": [
+        "Local 64-bit PHP 8.5: final complete 216-test suite / 6283 assertions, zero skips, 92.17% coverage; real PostgreSQL/Redis, four-process Redis/file-cache budgets and SIGKILL recovery. Both database regression suites passed; final checked-write counter smoke passed in both fresh framework hosts."
+      ],
+      "limitations": "Remote verification pending. Redis Cluster, Predis, cross-host deployment clocks/timeouts and high-concurrency capacity are not certified. Cache alternatives require reliable locks and synchronized clocks. Authentication/session/provider ordering remains a separate integration stage."
     },
     {
       "id": "RL-0019",
@@ -10662,11 +10851,24 @@
       "sources": [
         "final §8 / Distributed Rate Limiting / line 306"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/RateLimiting/",
+        "src/Services/State.php",
+        "resources/lua/",
+        "docs/rate-limiting.md"
+      ],
+      "tests": [
+        "tests/Unit/RateBudgetTest.php",
+        "tests/Security/RequestRateLimitTest.php",
+        "tests/Unit/PolicyBoundaryTest.php",
+        "tests/Integration/RateLimiterRedisTest.php",
+        "tests/Integration/RateLimiterCacheTest.php"
+      ],
+      "verification": [
+        "Local 64-bit PHP 8.5: final complete 216-test suite / 6283 assertions, zero skips, 92.17% coverage; real PostgreSQL/Redis, four-process Redis/file-cache budgets and SIGKILL recovery. Both database regression suites passed; final checked-write counter smoke passed in both fresh framework hosts."
+      ],
+      "limitations": "Remote verification pending. Redis Cluster, Predis, cross-host deployment clocks/timeouts and high-concurrency capacity are not certified. Cache alternatives require reliable locks and synchronized clocks. Authentication/session/provider ordering remains a separate integration stage."
     },
     {
       "id": "RL-0020",
@@ -10674,11 +10876,24 @@
       "sources": [
         "final §8 / Distributed Rate Limiting / line 307"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/RateLimiting/",
+        "src/Services/State.php",
+        "resources/lua/",
+        "docs/rate-limiting.md"
+      ],
+      "tests": [
+        "tests/Unit/RateBudgetTest.php",
+        "tests/Security/RequestRateLimitTest.php",
+        "tests/Unit/PolicyBoundaryTest.php",
+        "tests/Integration/RateLimiterRedisTest.php",
+        "tests/Integration/RateLimiterCacheTest.php"
+      ],
+      "verification": [
+        "Local 64-bit PHP 8.5: final complete 216-test suite / 6283 assertions, zero skips, 92.17% coverage; real PostgreSQL/Redis, four-process Redis/file-cache budgets and SIGKILL recovery. Both database regression suites passed; final checked-write counter smoke passed in both fresh framework hosts."
+      ],
+      "limitations": "Remote verification pending. Redis Cluster, Predis, cross-host deployment clocks/timeouts and high-concurrency capacity are not certified. Cache alternatives require reliable locks and synchronized clocks. Authentication/session/provider ordering remains a separate integration stage."
     },
     {
       "id": "RL-0021",
@@ -10686,11 +10901,24 @@
       "sources": [
         "final §8 / Distributed Rate Limiting / line 308"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/RateLimiting/",
+        "src/Services/State.php",
+        "resources/lua/",
+        "docs/rate-limiting.md"
+      ],
+      "tests": [
+        "tests/Unit/RateBudgetTest.php",
+        "tests/Security/RequestRateLimitTest.php",
+        "tests/Unit/PolicyBoundaryTest.php",
+        "tests/Integration/RateLimiterRedisTest.php",
+        "tests/Integration/RateLimiterCacheTest.php"
+      ],
+      "verification": [
+        "Local 64-bit PHP 8.5: final complete 216-test suite / 6283 assertions, zero skips, 92.17% coverage; real PostgreSQL/Redis, four-process Redis/file-cache budgets and SIGKILL recovery. Both database regression suites passed; final checked-write counter smoke passed in both fresh framework hosts."
+      ],
+      "limitations": "Remote verification pending. Redis Cluster, Predis, cross-host deployment clocks/timeouts and high-concurrency capacity are not certified. Cache alternatives require reliable locks and synchronized clocks. Authentication/session/provider ordering remains a separate integration stage."
     },
     {
       "id": "RL-0022",
@@ -10698,11 +10926,24 @@
       "sources": [
         "final §8 / Distributed Rate Limiting / line 309"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/RateLimiting/",
+        "src/Services/State.php",
+        "resources/lua/",
+        "docs/rate-limiting.md"
+      ],
+      "tests": [
+        "tests/Unit/RateBudgetTest.php",
+        "tests/Security/RequestRateLimitTest.php",
+        "tests/Unit/PolicyBoundaryTest.php",
+        "tests/Integration/RateLimiterRedisTest.php",
+        "tests/Integration/RateLimiterCacheTest.php"
+      ],
+      "verification": [
+        "Local 64-bit PHP 8.5: final complete 216-test suite / 6283 assertions, zero skips, 92.17% coverage; real PostgreSQL/Redis, four-process Redis/file-cache budgets and SIGKILL recovery. Both database regression suites passed; final checked-write counter smoke passed in both fresh framework hosts."
+      ],
+      "limitations": "Remote verification pending. Redis Cluster, Predis, cross-host deployment clocks/timeouts and high-concurrency capacity are not certified. Cache alternatives require reliable locks and synchronized clocks. Authentication/session/provider ordering remains a separate integration stage."
     },
     {
       "id": "RL-0023",
@@ -10710,11 +10951,24 @@
       "sources": [
         "final §8 / Distributed Rate Limiting / line 310"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/RateLimiting/",
+        "src/Services/State.php",
+        "resources/lua/",
+        "docs/rate-limiting.md"
+      ],
+      "tests": [
+        "tests/Unit/RateBudgetTest.php",
+        "tests/Security/RequestRateLimitTest.php",
+        "tests/Unit/PolicyBoundaryTest.php",
+        "tests/Integration/RateLimiterRedisTest.php",
+        "tests/Integration/RateLimiterCacheTest.php"
+      ],
+      "verification": [
+        "Local 64-bit PHP 8.5: final complete 216-test suite / 6283 assertions, zero skips, 92.17% coverage; real PostgreSQL/Redis, four-process Redis/file-cache budgets and SIGKILL recovery. Both database regression suites passed; final checked-write counter smoke passed in both fresh framework hosts."
+      ],
+      "limitations": "Remote verification pending. Redis Cluster, Predis, cross-host deployment clocks/timeouts and high-concurrency capacity are not certified. Cache alternatives require reliable locks and synchronized clocks. Authentication/session/provider ordering remains a separate integration stage."
     },
     {
       "id": "RL-0024",
@@ -10722,11 +10976,24 @@
       "sources": [
         "final §8 / Distributed Rate Limiting / line 311"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/RateLimiting/",
+        "src/Services/State.php",
+        "resources/lua/",
+        "docs/rate-limiting.md"
+      ],
+      "tests": [
+        "tests/Unit/RateBudgetTest.php",
+        "tests/Security/RequestRateLimitTest.php",
+        "tests/Unit/PolicyBoundaryTest.php",
+        "tests/Integration/RateLimiterRedisTest.php",
+        "tests/Integration/RateLimiterCacheTest.php"
+      ],
+      "verification": [
+        "Local 64-bit PHP 8.5: final complete 216-test suite / 6283 assertions, zero skips, 92.17% coverage; real PostgreSQL/Redis, four-process Redis/file-cache budgets and SIGKILL recovery. Both database regression suites passed; final checked-write counter smoke passed in both fresh framework hosts."
+      ],
+      "limitations": "Remote verification pending. Redis Cluster, Predis, cross-host deployment clocks/timeouts and high-concurrency capacity are not certified. Cache alternatives require reliable locks and synchronized clocks. Authentication/session/provider ordering remains a separate integration stage."
     },
     {
       "id": "RL-0025",
@@ -10734,11 +11001,19 @@
       "sources": [
         "final §8 / Distributed Rate Limiting / line 312"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Partially implemented",
+      "implementation": [
+        "src/RateLimiting/",
+        "docs/rate-limiting.md"
+      ],
+      "tests": [
+        "tests/Unit/RateBudgetTest.php",
+        "tests/Security/RequestRateLimitTest.php"
+      ],
+      "verification": [
+        "Local bounded-budget and resolver tests passed"
+      ],
+      "limitations": "Budget/resolver primitives exist, but late authenticated user/session/provider ordering, native integration qualification or explicit scope-specific HTTP verification remains incomplete. No full-subsystem or production certification claim."
     },
     {
       "id": "RL-0026",
@@ -10746,11 +11021,19 @@
       "sources": [
         "final §8 / Distributed Rate Limiting / line 313"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Partially implemented",
+      "implementation": [
+        "src/RateLimiting/",
+        "docs/rate-limiting.md"
+      ],
+      "tests": [
+        "tests/Unit/RateBudgetTest.php",
+        "tests/Security/RequestRateLimitTest.php"
+      ],
+      "verification": [
+        "Local bounded-budget and resolver tests passed"
+      ],
+      "limitations": "Budget/resolver primitives exist, but late authenticated user/session/provider ordering, native integration qualification or explicit scope-specific HTTP verification remains incomplete. No full-subsystem or production certification claim."
     },
     {
       "id": "RL-0027",
@@ -10758,11 +11041,19 @@
       "sources": [
         "final §8 / Distributed Rate Limiting / line 314"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Partially implemented",
+      "implementation": [
+        "src/RateLimiting/",
+        "docs/rate-limiting.md"
+      ],
+      "tests": [
+        "tests/Unit/RateBudgetTest.php",
+        "tests/Security/RequestRateLimitTest.php"
+      ],
+      "verification": [
+        "Local bounded-budget and resolver tests passed"
+      ],
+      "limitations": "Budget/resolver primitives exist, but late authenticated user/session/provider ordering, native integration qualification or explicit scope-specific HTTP verification remains incomplete. No full-subsystem or production certification claim."
     },
     {
       "id": "RL-0028",
@@ -10770,11 +11061,19 @@
       "sources": [
         "final §8 / Distributed Rate Limiting / line 315"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Partially implemented",
+      "implementation": [
+        "src/RateLimiting/",
+        "docs/rate-limiting.md"
+      ],
+      "tests": [
+        "tests/Unit/RateBudgetTest.php",
+        "tests/Security/RequestRateLimitTest.php"
+      ],
+      "verification": [
+        "Local bounded-budget and resolver tests passed"
+      ],
+      "limitations": "Budget/resolver primitives exist, but late authenticated user/session/provider ordering, native integration qualification or explicit scope-specific HTTP verification remains incomplete. No full-subsystem or production certification claim."
     },
     {
       "id": "RL-0029",
@@ -10782,11 +11081,19 @@
       "sources": [
         "final §8 / Distributed Rate Limiting / line 316"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Partially implemented",
+      "implementation": [
+        "src/RateLimiting/",
+        "docs/rate-limiting.md"
+      ],
+      "tests": [
+        "tests/Unit/RateBudgetTest.php",
+        "tests/Security/RequestRateLimitTest.php"
+      ],
+      "verification": [
+        "Local bounded-budget and resolver tests passed"
+      ],
+      "limitations": "Budget/resolver primitives exist, but late authenticated user/session/provider ordering, native integration qualification or explicit scope-specific HTTP verification remains incomplete. No full-subsystem or production certification claim."
     },
     {
       "id": "RL-0030",
@@ -10794,11 +11101,24 @@
       "sources": [
         "final §8 / Distributed Rate Limiting / line 317"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/RateLimiting/",
+        "src/Services/State.php",
+        "resources/lua/",
+        "docs/rate-limiting.md"
+      ],
+      "tests": [
+        "tests/Unit/RateBudgetTest.php",
+        "tests/Security/RequestRateLimitTest.php",
+        "tests/Unit/PolicyBoundaryTest.php",
+        "tests/Integration/RateLimiterRedisTest.php",
+        "tests/Integration/RateLimiterCacheTest.php"
+      ],
+      "verification": [
+        "Local 64-bit PHP 8.5: final complete 216-test suite / 6283 assertions, zero skips, 92.17% coverage; real PostgreSQL/Redis, four-process Redis/file-cache budgets and SIGKILL recovery. Both database regression suites passed; final checked-write counter smoke passed in both fresh framework hosts."
+      ],
+      "limitations": "Remote verification pending. Redis Cluster, Predis, cross-host deployment clocks/timeouts and high-concurrency capacity are not certified. Cache alternatives require reliable locks and synchronized clocks. Authentication/session/provider ordering remains a separate integration stage."
     },
     {
       "id": "RL-0031",
@@ -10806,11 +11126,19 @@
       "sources": [
         "final §8 / Distributed Rate Limiting / line 318"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Partially implemented",
+      "implementation": [
+        "src/RateLimiting/",
+        "docs/rate-limiting.md"
+      ],
+      "tests": [
+        "tests/Unit/RateBudgetTest.php",
+        "tests/Security/RequestRateLimitTest.php"
+      ],
+      "verification": [
+        "Local bounded-budget and resolver tests passed"
+      ],
+      "limitations": "Budget/resolver primitives exist, but late authenticated user/session/provider ordering, native integration qualification or explicit scope-specific HTTP verification remains incomplete. No full-subsystem or production certification claim."
     },
     {
       "id": "RL-0032",
@@ -10818,11 +11146,24 @@
       "sources": [
         "final §8 / Distributed Rate Limiting / line 319"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/RateLimiting/",
+        "src/Services/State.php",
+        "resources/lua/",
+        "docs/rate-limiting.md"
+      ],
+      "tests": [
+        "tests/Unit/RateBudgetTest.php",
+        "tests/Security/RequestRateLimitTest.php",
+        "tests/Unit/PolicyBoundaryTest.php",
+        "tests/Integration/RateLimiterRedisTest.php",
+        "tests/Integration/RateLimiterCacheTest.php"
+      ],
+      "verification": [
+        "Local 64-bit PHP 8.5: final complete 216-test suite / 6283 assertions, zero skips, 92.17% coverage; real PostgreSQL/Redis, four-process Redis/file-cache budgets and SIGKILL recovery. Both database regression suites passed; final checked-write counter smoke passed in both fresh framework hosts."
+      ],
+      "limitations": "Remote verification pending. Redis Cluster, Predis, cross-host deployment clocks/timeouts and high-concurrency capacity are not certified. Cache alternatives require reliable locks and synchronized clocks. Authentication/session/provider ordering remains a separate integration stage."
     },
     {
       "id": "RL-0033",
@@ -10830,11 +11171,24 @@
       "sources": [
         "final §8 / Distributed Rate Limiting / line 321"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/RateLimiting/",
+        "src/Services/State.php",
+        "resources/lua/",
+        "docs/rate-limiting.md"
+      ],
+      "tests": [
+        "tests/Unit/RateBudgetTest.php",
+        "tests/Security/RequestRateLimitTest.php",
+        "tests/Unit/PolicyBoundaryTest.php",
+        "tests/Integration/RateLimiterRedisTest.php",
+        "tests/Integration/RateLimiterCacheTest.php"
+      ],
+      "verification": [
+        "Local 64-bit PHP 8.5: final complete 216-test suite / 6283 assertions, zero skips, 92.17% coverage; real PostgreSQL/Redis, four-process Redis/file-cache budgets and SIGKILL recovery. Both database regression suites passed; final checked-write counter smoke passed in both fresh framework hosts."
+      ],
+      "limitations": "Remote verification pending. Redis Cluster, Predis, cross-host deployment clocks/timeouts and high-concurrency capacity are not certified. Cache alternatives require reliable locks and synchronized clocks. Authentication/session/provider ordering remains a separate integration stage."
     },
     {
       "id": "RL-0034",
@@ -10842,11 +11196,24 @@
       "sources": [
         "final §8 / Distributed Rate Limiting / line 323"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/RateLimiting/",
+        "src/Services/State.php",
+        "resources/lua/",
+        "docs/rate-limiting.md"
+      ],
+      "tests": [
+        "tests/Unit/RateBudgetTest.php",
+        "tests/Security/RequestRateLimitTest.php",
+        "tests/Unit/PolicyBoundaryTest.php",
+        "tests/Integration/RateLimiterRedisTest.php",
+        "tests/Integration/RateLimiterCacheTest.php"
+      ],
+      "verification": [
+        "Local 64-bit PHP 8.5: final complete 216-test suite / 6283 assertions, zero skips, 92.17% coverage; real PostgreSQL/Redis, four-process Redis/file-cache budgets and SIGKILL recovery. Both database regression suites passed; final checked-write counter smoke passed in both fresh framework hosts."
+      ],
+      "limitations": "Remote verification pending. Redis Cluster, Predis, cross-host deployment clocks/timeouts and high-concurrency capacity are not certified. Cache alternatives require reliable locks and synchronized clocks. Authentication/session/provider ordering remains a separate integration stage."
     },
     {
       "id": "RL-0035",
@@ -10854,11 +11221,24 @@
       "sources": [
         "final §8 / Distributed Rate Limiting / line 325"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/RateLimiting/",
+        "src/Services/State.php",
+        "resources/lua/",
+        "docs/rate-limiting.md"
+      ],
+      "tests": [
+        "tests/Unit/RateBudgetTest.php",
+        "tests/Security/RequestRateLimitTest.php",
+        "tests/Unit/PolicyBoundaryTest.php",
+        "tests/Integration/RateLimiterRedisTest.php",
+        "tests/Integration/RateLimiterCacheTest.php"
+      ],
+      "verification": [
+        "Local 64-bit PHP 8.5: final complete 216-test suite / 6283 assertions, zero skips, 92.17% coverage; real PostgreSQL/Redis, four-process Redis/file-cache budgets and SIGKILL recovery. Both database regression suites passed; final checked-write counter smoke passed in both fresh framework hosts."
+      ],
+      "limitations": "Remote verification pending. Redis Cluster, Predis, cross-host deployment clocks/timeouts and high-concurrency capacity are not certified. Cache alternatives require reliable locks and synchronized clocks. Authentication/session/provider ordering remains a separate integration stage."
     },
     {
       "id": "RL-0036",
@@ -10866,11 +11246,24 @@
       "sources": [
         "final §8 / Distributed Rate Limiting / line 327"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/RateLimiting/",
+        "src/Services/State.php",
+        "resources/lua/",
+        "docs/rate-limiting.md"
+      ],
+      "tests": [
+        "tests/Unit/RateBudgetTest.php",
+        "tests/Security/RequestRateLimitTest.php",
+        "tests/Unit/PolicyBoundaryTest.php",
+        "tests/Integration/RateLimiterRedisTest.php",
+        "tests/Integration/RateLimiterCacheTest.php"
+      ],
+      "verification": [
+        "Local 64-bit PHP 8.5: final complete 216-test suite / 6283 assertions, zero skips, 92.17% coverage; real PostgreSQL/Redis, four-process Redis/file-cache budgets and SIGKILL recovery. Both database regression suites passed; final checked-write counter smoke passed in both fresh framework hosts."
+      ],
+      "limitations": "Remote verification pending. Redis Cluster, Predis, cross-host deployment clocks/timeouts and high-concurrency capacity are not certified. Cache alternatives require reliable locks and synchronized clocks. Authentication/session/provider ordering remains a separate integration stage."
     },
     {
       "id": "RL-0037",
@@ -10878,11 +11271,24 @@
       "sources": [
         "final §8 / Distributed Rate Limiting / line 331"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/RateLimiting/",
+        "src/Services/State.php",
+        "resources/lua/",
+        "docs/rate-limiting.md"
+      ],
+      "tests": [
+        "tests/Unit/RateBudgetTest.php",
+        "tests/Security/RequestRateLimitTest.php",
+        "tests/Unit/PolicyBoundaryTest.php",
+        "tests/Integration/RateLimiterRedisTest.php",
+        "tests/Integration/RateLimiterCacheTest.php"
+      ],
+      "verification": [
+        "Local 64-bit PHP 8.5: final complete 216-test suite / 6283 assertions, zero skips, 92.17% coverage; real PostgreSQL/Redis, four-process Redis/file-cache budgets and SIGKILL recovery. Both database regression suites passed; final checked-write counter smoke passed in both fresh framework hosts."
+      ],
+      "limitations": "Remote verification pending. Redis Cluster, Predis, cross-host deployment clocks/timeouts and high-concurrency capacity are not certified. Cache alternatives require reliable locks and synchronized clocks. Authentication/session/provider ordering remains a separate integration stage."
     },
     {
       "id": "API-0024",

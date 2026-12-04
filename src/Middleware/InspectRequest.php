@@ -16,6 +16,7 @@ use DevpuraShalin\Security\Detectors\SensitiveResourceDetector;
 use DevpuraShalin\Security\Engine\Registry;
 use DevpuraShalin\Security\Exceptions\ControlUnavailable;
 use DevpuraShalin\Security\Firewall\Firewall;
+use DevpuraShalin\Security\RateLimiting\RequestRateLimiter;
 use DevpuraShalin\Security\Services\DefaultRequestPolicyResolver;
 use DevpuraShalin\Security\Services\IncidentRecorder;
 use DevpuraShalin\Security\Services\PolicyBoundary;
@@ -38,6 +39,23 @@ final class InspectRequest
             return $next($request);
         }
         $request->attributes->set('_shield_inspected', true);
+        try {
+            return $this->run($request, $next);
+        } finally {
+            $leases = $request->attributes->get('_shield_rate_leases', []);
+            $request->attributes->remove('_shield_rate_leases');
+            if ($leases !== []) {
+                try {
+                    app(RequestRateLimiter::class)->release($leases);
+                } catch (\Throwable $error) {
+                    Log::error('Security Shield concurrency release failed; permits expire by lease deadline', ['exception' => $error::class]);
+                }
+            }
+        }
+    }
+
+    private function run(Request $request, Closure $next): Response
+    {
         $inspection = null;
         try {
             $inspection = $this->inspect($request);
@@ -89,17 +107,27 @@ final class InspectRequest
     private function inspect(Request $request): array|Response|null
     {
         $mode = config('security.emergency_disable') ? 'monitor' : $this->state->mode();
+        $request->attributes->set('_shield_effective_mode', $mode);
         if ($mode === 'disabled') {
             return null;
         }
-        $c = RequestContext::from($request, $this->tenants, $this->redactor);
+        try {
+            $c = RequestContext::from($request, $this->tenants, $this->redactor);
+        } catch (\Throwable $error) {
+            throw new ControlUnavailable('context', $error);
+        }
         foreach (config('security.except', []) as $pattern) {
             if (PathMatcher::matches($pattern, $c->path)) {
                 return null;
             }
         }
-        $settings = app(PolicyBoundary::class)->constrain($c, app(RequestPolicyResolver::class)->resolve($c), $mode);
+        try {
+            $settings = app(PolicyBoundary::class)->constrain($c, app(RequestPolicyResolver::class)->resolve($c), $mode);
+        } catch (\Throwable $error) {
+            throw new ControlUnavailable('policy', $error);
+        }
         $mode = config('security.emergency_disable') ? 'monitor' : ($settings['mode'] ?? $mode);
+        $request->attributes->set('_shield_effective_mode', $mode);
         if ($mode === 'disabled') {
             return null;
         }
@@ -109,17 +137,13 @@ final class InspectRequest
         if ($this->firewall->restricted('ip', $c->ip, $c->tenant) || $this->firewall->restricted('token', $c->identity, $c->tenant) || ($request->user() && $this->firewall->restricted('user', (string) $request->user()->getAuthIdentifier(), $c->tenant))) {
             $findings[] = new Finding('firewall.restricted', 'firewall', 100, 1, 'identity', true);
         }
-        if (! $this->firewall->trusted($c->ip, $c->tenant)) {
-            $limited = false;
-            if (config('security.rate.enabled')) {
-                $limited = $this->state->hit('ip:'.$c->ip, (int) config('security.rate.window')) > config('security.rate.ip_attempts', 300);
-                $limited = $limited || $this->state->hit('request:'.$c->identity, (int) config('security.rate.window')) > config('security.rate.attempts');
-                if (! $limited && isset($settings['rate'])) {
-                    $limited = $this->state->hit('endpoint:'.$c->identity.':'.hash('sha256', json_encode($settings)), (int) ($settings['window'] ?? 60)) > $settings['rate'];
-                }
-            }
-            if ($limited) {
-                $findings[] = new Finding('rate.frequency', 'rate_limit', 60, 1, 'identity');
+        // Trust suppresses automatic restrictions, never mandatory global rate budgets.
+        if (config('security.rate.enabled')) {
+            $rate = app(RequestRateLimiter::class)->inspect($c, $settings);
+            $request->attributes->set('_shield_rate_leases', $rate['leases']);
+            $findings = array_merge($findings, $rate['findings']);
+            if ($rate['retry_after'] > 0) {
+                $settings['_rate_retry_after'] = $rate['retry_after'];
             }
         }
         if (isset($settings['methods']) && ! in_array($request->method(), $settings['methods'])) {
@@ -147,11 +171,11 @@ final class InspectRequest
         if (in_array($decision->action, ['block', 'limit'])) {
             $this->state->hit('metric:'.$decision->action, 86400);
             $this->safeRecord($c, $decision);
-            if (config('security.firewall.auto_block') && $decision->score >= 75 && ! $this->firewall->trusted($c->ip) && $this->state->hit('violations:'.$c->identity, 300) >= config('security.firewall.violations')) {
-                $this->firewall->block('ip', $c->ip, max(1, (int) config('security.firewall.duration')));
+            if (config('security.firewall.auto_block') && $decision->score >= 75 && ! $this->firewall->trusted($c->ip, $c->tenant) && $this->state->hit('violations:'.$c->identity, 300) >= config('security.firewall.violations')) {
+                $this->firewall->block('ip', $c->ip, max(1, (int) config('security.firewall.duration')), $c->tenant, 'automatic repeated high-risk violations');
             }
 
-            return $this->headers(new Response('Request rejected by security policy.', $decision->action === 'limit' ? 429 : 403, ['Content-Type' => 'text/plain', 'Retry-After' => (string) config('security.rate.window')]));
+            return $this->headers(new Response('Request rejected by security policy.', $decision->action === 'limit' ? 429 : 403, ['Content-Type' => 'text/plain', 'Retry-After' => (string) $decision->retryAfter]));
         }
 
         return [$c, $findings, $mode, $settings];
@@ -167,9 +191,15 @@ final class InspectRequest
     private function fallback(Request $request, \Throwable $error): ?Response
     {
         try {
-            $context = RequestContext::from($request, $this->tenants, $this->redactor);
+            $contextUnavailable = false;
+            try {
+                $context = RequestContext::from($request, $this->tenants, $this->redactor);
+            } catch (\Throwable) {
+                $context = RequestContext::fallback($request, $this->redactor);
+                $contextUnavailable = true;
+            }
             $global = (new DefaultRequestPolicyResolver)->resolve($context);
-            $mode = config('security.emergency_disable') ? 'monitor' : ($global['mode'] ?? config('security.mode'));
+            $mode = config('security.emergency_disable') ? 'monitor' : ($global['mode'] ?? $request->attributes->get('_shield_effective_mode', config('security.mode')));
             foreach (config('security.except', []) as $pattern) {
                 if (PathMatcher::matches($pattern, $context->path)) {
                     return null;
@@ -177,6 +207,9 @@ final class InspectRequest
             }
             $findings = iterator_to_array((new SensitiveResourceDetector)->inspect($context));
             $decision = $this->policy->decide($findings, $mode);
+            if ($contextUnavailable) {
+                $decision = new Decision($decision->score, $decision->action, $decision->findings, $decision->retryAfter, array_replace($decision->explanation, ['context_unavailable' => true]));
+            }
             $this->safeRecord($context, $decision);
             if (in_array($decision->action, ['block', 'limit'])) {
                 return $this->headers(new Response('Request rejected by security policy.', 403));
@@ -186,7 +219,7 @@ final class InspectRequest
             }
         } catch (\Throwable $fallbackError) {
             Log::error('Security Shield mandatory inspection unavailable', ['exception' => $fallbackError::class]);
-            if (! config('security.emergency_disable') && in_array(config('security.mode'), ['protect', 'strict'])) {
+            if (! config('security.emergency_disable') && in_array($request->attributes->get('_shield_effective_mode', config('security.mode')), ['protect', 'strict'], true)) {
                 return new Response('Security service unavailable.', 503, ['Retry-After' => '60']);
             }
         }

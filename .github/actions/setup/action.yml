@@ -16,7 +16,7 @@ runs:
     - uses: shivammathur/setup-php@v2
       with:
         php-version: ${{ inputs.php }}
-        extensions: mbstring, fileinfo, pdo_sqlite, pdo_mysql, pdo_pgsql, redis, sodium, zip, curl, gd, pcntl
+        extensions: mbstring, fileinfo, pdo_sqlite, pdo_mysql, pdo_pgsql, redis, sodium, zip, curl, gd, pcntl, posix
         coverage: ${{ inputs.coverage }}
         tools: composer:v2
     - name: Install dependencies

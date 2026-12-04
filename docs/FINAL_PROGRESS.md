@@ -67,3 +67,31 @@ A second aggregation boundary in Registry still used delimiter keys and last-wri
 Durable firewall remote result: 96407694113d1a48a06697dd3d0c4a6ea8608853 passed all 28 jobs in GitHub CI 47423011270. Remote coverage: 159 tests / 501 assertions, 92.14% (997/1082), zero skips. All four required database jobs passed their additional concurrent shared-Redis fixture.
 
 Aggregation follow-up local verification: 160 ordinary tests / 396 assertions, 91.63% (996/1087) without Redis/performance; fresh-cache Pint passed and Larastan reported zero errors.
+
+## Aggregation follow-up remote result
+
+Commit d476be46f686ab7593c8eba0a0ef5b6d22641bf2 passed all 28 jobs in GitHub run 47423607066. Coverage: 161 tests / 504 assertions, 92.09% (1001/1087). No failed jobs.
+
+## Distributed rate limiting implementation
+
+Added bounded fixed/exact-sliding windows, simultaneous budgets, burst profiles, global IP/identity budgets, stable endpoint pattern keys, configurable identity profiles and owner-checked concurrency permits. Redis uses atomic Lua and server time; smaller cache installations use locks. Real Redis fixtures admit exactly 37 requests across four competing processes and recover a permit after SIGKILL. Four file-cache processes admit exactly 13 requests and preserve all 40 legacy counter increments. Dynamic behaviour counters share bounded identity admission; finite internal metric counters remain available at capacity.
+
+Mandatory global windows/concurrency cannot be weakened by tenant settings. Invalid required policy and resolver outages fail closed in Protect/Strict even when optional detector failures are open. Native Laravel throttle responses/headers are preserved. Trust does not disable mandatory rate budgets; automatic restriction/trust effects stay in the trusted tenant. The cache clock cannot move admission expiry backwards or revive an observed expired permit. Full authenticated user/session/provider ordering and framework qualification remain the next integration stage, not a completed certification. See rate-limiting.md.
+
+The last full pre-clock-fix run passed 205 tests / 6,261 assertions, zero skips, 92.67% (1213/1309). A final full run includes the two added clock regressions. Before the clock additions, both databases passed 193 ordinary tests / 547 assertions plus the required 93-assertion concurrent firewall fixture; all requested command gates, Redis/file integration, benchmark and both fresh installations passed. Final commit evidence will replace this checkpoint with the exact final results.
+
+## Remaining integration work immediately following rate limiting
+
+Add a late identity enforcement bridge after native route authentication/session middleware, without requiring host source changes or repeating mandatory IP budgets. Qualify credential/session/user restrictions and profiles using real guard flows, then Sanctum/Passport/Octane/Horizon/Inertia/Livewire hosts. Preserve request correlation and lease cleanup across both phases. ApplicationReporter also needs to record observed actions rather than a fictitious block for report-only signals. History decay/correlation is still incomplete. These are implementation tasks, not external-certification excuses.
+
+A large-rule firewall performance optimization also remains: immutable revision-checked policy snapshots can be reused within a worker, but no request identity or tenant context may be retained on a singleton. Current warm lookups avoid database queries, yet repeatedly transferring a maximum-size snapshot is not qualified for production throughput.
+
+Final rate-clock full-suite result: 207 tests / 6,268 assertions, zero skips; 92.64% (1221/1318). Redis, PostgreSQL, file-cache workers, the actual SIGKILL fixture and the opt-in benchmark all executed in the exact requested coverage command. Final Larastan: zero errors. The non-Xdebug serial result at this checkpoint is median 0.326 ms / p95 0.354 ms / p99 0.425 ms, concurrency 1; it is not a capacity qualification. No source changes after this final result. Fresh-host and database checks precede the commit.
+
+Further defect review items for the next integration stage: report-only ApplicationReporter actions must remain observations; runtime mode persistence and full configuration validation remain separate incomplete capabilities. These review findings are tracked work, not a completed security certification.
+
+Runtime boundary: Composer now explicitly requires 64-bit PHP for millisecond timestamps and shard arithmetic. `composer update --lock --no-install` changed only the content hash/platform metadata; production and development package versions are identical to the previous lock. Strict validation, actual platform checks (including php-64bit) and the locked audit passed. This narrows the supported architecture rather than ignoring platform requirements.
+
+Final rate-limit and mandatory-boundary result: 216 tests / 6,282 assertions, zero skips; 92.27% (1242/1346). Both MySQL and PostgreSQL passed 206 ordinary tests / 779 assertions plus the 93-assertion concurrent firewall fixture. Both fresh framework installations passed after final source changes. Strict validation, locked audit, actual platform checks, fresh-cache Pint and zero-error Larastan passed. The last non-Xdebug serial median/p95/p99 is 0.299/0.342/0.487 ms (concurrency 1).
+
+Additional boundary fixes in this stage: cached Protect/Strict observations survive fallback errors; metadata-only fallback preserves global published path policy when tenant/user resolution is unavailable, explicitly labels unknown context and does not invent identity evidence; invalid transport identity cannot skip controls; built-in detectors are required and optional detector exceptions are isolated. Disabled request limiting does not instantiate an unused failing provider. Runtime mode persistence and IPv4-mapped IPv6 equivalence remain follow-up work.

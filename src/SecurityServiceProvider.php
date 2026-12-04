@@ -10,6 +10,9 @@ use DevpuraShalin\Security\Contracts\DnsResolver;
 use DevpuraShalin\Security\Contracts\FirewallStore;
 use DevpuraShalin\Security\Contracts\IncidentStore;
 use DevpuraShalin\Security\Contracts\ProcessRunner;
+use DevpuraShalin\Security\Contracts\RateClock;
+use DevpuraShalin\Security\Contracts\RateIdentityResolver;
+use DevpuraShalin\Security\Contracts\RateLimiter;
 use DevpuraShalin\Security\Contracts\RequestPolicyResolver;
 use DevpuraShalin\Security\Contracts\TenantResolver;
 use DevpuraShalin\Security\Detectors\InputDetector;
@@ -23,6 +26,9 @@ use DevpuraShalin\Security\Engine\Scorer;
 use DevpuraShalin\Security\Events\IncidentRecorded;
 use DevpuraShalin\Security\Firewall\DatabaseFirewallStore;
 use DevpuraShalin\Security\Middleware\InspectRequest;
+use DevpuraShalin\Security\RateLimiting\AdaptiveRateLimiter;
+use DevpuraShalin\Security\RateLimiting\DefaultRateIdentityResolver;
+use DevpuraShalin\Security\RateLimiting\SystemRateClock;
 use DevpuraShalin\Security\Services\AuthenticationListener;
 use DevpuraShalin\Security\Services\ConfiguredIncidentStore;
 use DevpuraShalin\Security\Services\DefaultRequestPolicyResolver;
@@ -39,6 +45,9 @@ final class SecurityServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        $this->app->bind(RateClock::class, SystemRateClock::class);
+        $this->app->bind(RateIdentityResolver::class, DefaultRateIdentityResolver::class);
+        $this->app->bind(RateLimiter::class, AdaptiveRateLimiter::class);
         $this->app->bind(FirewallStore::class, DatabaseFirewallStore::class);
         $this->mergeConfigFrom(__DIR__.'/../config/security.php', 'security');
         $this->app->bind(DnsResolver::class, SystemDnsResolver::class);
@@ -49,7 +58,10 @@ final class SecurityServiceProvider extends ServiceProvider
         $this->app->bind(DecisionPolicy::class, Scorer::class);
         $this->app->singleton(Registry::class, function ($app) {
             $registry = new Registry;
-            foreach (array_merge([SensitiveResourceDetector::class, InputDetector::class, ProtocolDetector::class, ProtocolMetadataDetector::class, StructuredInputDetector::class, UploadDetector::class], config('security.detectors', [])) as $class) {
+            foreach ([SensitiveResourceDetector::class, InputDetector::class, ProtocolDetector::class, ProtocolMetadataDetector::class, StructuredInputDetector::class, UploadDetector::class] as $class) {
+                $registry->register($app->make($class), true);
+            }
+            foreach (config('security.detectors', []) as $class) {
                 $registry->register($app->make($class));
             }
 

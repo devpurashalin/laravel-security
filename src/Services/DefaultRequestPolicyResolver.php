@@ -16,6 +16,9 @@ final class DefaultRequestPolicyResolver implements RequestPolicyResolver
         foreach (config('security.policies', []) as $pattern => $policy) {
             if (PathMatcher::matches($pattern, $context->path)) {
                 $settings = array_replace($settings, $policy);
+                if (isset($policy['rate']) || isset($policy['rate_windows']) || isset($policy['concurrency'])) {
+                    $settings['_security_endpoint'] = $pattern;
+                }
             }
         }
 
