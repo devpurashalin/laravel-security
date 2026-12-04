@@ -7,11 +7,13 @@ use DevpuraShalin\Security\Contracts\RateIdentityResolver;
 use DevpuraShalin\Security\Contracts\RateLimiter;
 use DevpuraShalin\Security\Contracts\RequestPolicyResolver;
 use DevpuraShalin\Security\Contracts\TenantResolver;
+use DevpuraShalin\Security\Contracts\UserIdentityResolver;
 use DevpuraShalin\Security\Data\RateLimitResult;
 use DevpuraShalin\Security\Data\RequestContext;
 use DevpuraShalin\Security\Engine\Registry;
 use DevpuraShalin\Security\Exceptions\ControlUnavailable;
 use DevpuraShalin\Security\Firewall\Firewall;
+use DevpuraShalin\Security\Middleware\EnforceIdentity;
 use DevpuraShalin\Security\Middleware\InspectRequest;
 use DevpuraShalin\Security\RateLimiting\RequestRateLimiter;
 use DevpuraShalin\Security\Services\State;
@@ -300,8 +302,14 @@ final class RequestRateLimitTest extends TestCase
     {
         config(['security.mode' => 'monitor', 'security.failure' => 'open', 'security.policies' => ['/items' => ['mode' => 'protect']]]);
         $request = Request::create('/items');
-        $request->setUserResolver(fn () => throw new \RuntimeException('Host identity unavailable.'));
-        $response = app(InspectRequest::class)->handle($request, fn () => response('must not execute'));
+        $this->app->bind(UserIdentityResolver::class, fn () => new class implements UserIdentityResolver
+        {
+            public function resolve(Request $request): ?string
+            {
+                throw new \RuntimeException('Host identity unavailable.');
+            }
+        });
+        $response = app(EnforceIdentity::class)->handle($request, fn () => response('must not execute'));
         self::assertSame(503, $response->getStatusCode());
     }
 

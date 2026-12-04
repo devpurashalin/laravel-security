@@ -15,10 +15,10 @@ final class RequestRateLimiter
 {
     public function __construct(private RateLimiter $limiter, private RateIdentityResolver $identities) {}
 
-    public function inspect(RequestContext $context, array $settings): array
+    public function inspect(RequestContext $context, array $settings, string $phase = 'request', ?string $previousIdentity = null): array
     {
         try {
-            return $this->evaluate($context, $settings);
+            return $this->evaluate($context, $settings, $phase, $previousIdentity);
         } catch (ControlUnavailable $error) {
             throw $error;
         } catch (\Throwable $error) {
@@ -26,17 +26,25 @@ final class RequestRateLimiter
         }
     }
 
-    private function evaluate(RequestContext $context, array $settings): array
+    private function evaluate(RequestContext $context, array $settings, string $phase, ?string $previousIdentity): array
     {
         if (! config('security.rate.enabled')) {
             return ['findings' => [], 'leases' => [], 'retry_after' => 0];
+        }
+        if (! in_array($phase, ['request', 'authenticated'], true)) {
+            throw new ControlUnavailable('rate_phase');
         }
         $window = (int) config('security.rate.window');
         $profiles = [
             ['id' => 'ip', 'scope' => 'ip', 'global' => true, 'windows' => config('security.rate.ip_windows') ?: [['algorithm' => 'fixed', 'seconds' => $window, 'limit' => (int) config('security.rate.ip_attempts', 300)]]],
             ['id' => 'identity', 'scope' => 'identity', 'windows' => config('security.rate.windows') ?: [['algorithm' => 'fixed', 'seconds' => $window, 'limit' => (int) config('security.rate.attempts')]]],
         ];
-        if (isset($settings['rate']) || ! empty($settings['rate_windows']) || (isset($settings['concurrency']) && $settings['concurrency'] !== 0)) {
+        if ($phase === 'authenticated') {
+            // The IP budget is never counted again. Newly authenticated principals get
+            // their own required identity budget; unchanged identities are counted once.
+            $profiles = $previousIdentity === $context->identity ? [] : [$profiles[1]];
+        }
+        if ($phase === 'request' && (isset($settings['rate']) || ! empty($settings['rate_windows']) || (isset($settings['concurrency']) && $settings['concurrency'] !== 0))) {
             $profiles[] = ['id' => 'endpoint', 'scope' => 'identity', 'key' => $settings['_security_endpoint'] ?? $context->path, 'windows' => array_merge(isset($settings['rate']) ? [['algorithm' => 'fixed', 'seconds' => (int) ($settings['window'] ?? $window), 'limit' => (int) $settings['rate']]] : [], $settings['rate_windows'] ?? []), 'concurrency' => $settings['concurrency'] ?? 0, 'lease_seconds' => $settings['lease_seconds'] ?? 120];
         }
         if (count(config('security.rate.profiles', [])) > 13) {
@@ -46,7 +54,11 @@ final class RequestRateLimiter
             if (! is_string($id) || ! preg_match('/^[a-zA-Z0-9_.-]{1,80}$/D', $id) || ! is_array($profile)) {
                 throw new ControlUnavailable('rate_policy');
             }
-            if (PathMatcher::matches($profile['path'] ?? '*', $context->path) && (! isset($profile['methods']) || in_array($context->request->method(), $profile['methods'], true))) {
+            $profilePhase = $profile['phase'] ?? (in_array($profile['scope'] ?? 'identity', ['user', 'session'], true) ? 'authenticated' : 'request');
+            if (! in_array($profilePhase, ['request', 'authenticated'], true)) {
+                throw new ControlUnavailable('rate_phase');
+            }
+            if ($profilePhase === $phase && PathMatcher::matches($profile['path'] ?? '*', $context->path) && (! isset($profile['methods']) || in_array($context->request->method(), $profile['methods'], true))) {
                 $profiles[] = array_merge($profile, ['id' => 'profile.'.$id]);
             }
         }

@@ -15,6 +15,7 @@ use DevpuraShalin\Security\Contracts\RateIdentityResolver;
 use DevpuraShalin\Security\Contracts\RateLimiter;
 use DevpuraShalin\Security\Contracts\RequestPolicyResolver;
 use DevpuraShalin\Security\Contracts\TenantResolver;
+use DevpuraShalin\Security\Contracts\UserIdentityResolver;
 use DevpuraShalin\Security\Detectors\InputDetector;
 use DevpuraShalin\Security\Detectors\ProtocolDetector;
 use DevpuraShalin\Security\Detectors\ProtocolMetadataDetector;
@@ -25,6 +26,7 @@ use DevpuraShalin\Security\Engine\Registry;
 use DevpuraShalin\Security\Engine\Scorer;
 use DevpuraShalin\Security\Events\IncidentRecorded;
 use DevpuraShalin\Security\Firewall\DatabaseFirewallStore;
+use DevpuraShalin\Security\Middleware\EnforceIdentity;
 use DevpuraShalin\Security\Middleware\InspectRequest;
 use DevpuraShalin\Security\RateLimiting\AdaptiveRateLimiter;
 use DevpuraShalin\Security\RateLimiting\DefaultRateIdentityResolver;
@@ -33,11 +35,15 @@ use DevpuraShalin\Security\Services\AuthenticationListener;
 use DevpuraShalin\Security\Services\ConfiguredIncidentStore;
 use DevpuraShalin\Security\Services\DefaultRequestPolicyResolver;
 use DevpuraShalin\Security\Services\DefaultTenantResolver;
+use DevpuraShalin\Security\Services\LaravelUserIdentityResolver;
 use DevpuraShalin\Security\Services\NotifyIncident;
 use DevpuraShalin\Security\Services\SymfonyProcessRunner;
 use DevpuraShalin\Security\Services\SystemDnsResolver;
 use Illuminate\Auth\Events\Failed;
+use Illuminate\Auth\Middleware\AuthenticateWithBasicAuth;
+use Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests;
 use Illuminate\Contracts\Http\Kernel;
+use Illuminate\Routing\Events\RouteMatched;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 
@@ -45,6 +51,7 @@ final class SecurityServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        $this->app->bind(UserIdentityResolver::class, LaravelUserIdentityResolver::class);
         $this->app->bind(RateClock::class, SystemRateClock::class);
         $this->app->bind(RateIdentityResolver::class, DefaultRateIdentityResolver::class);
         $this->app->bind(RateLimiter::class, AdaptiveRateLimiter::class);
@@ -74,9 +81,18 @@ final class SecurityServiceProvider extends ServiceProvider
         $this->publishes([__DIR__.'/../config/security.php' => config_path('security.php')], 'security-config');
         $this->publishes([__DIR__.'/../database/migrations' => database_path('migrations')], 'security-migrations');
         $this->loadViewsFrom(__DIR__.'/../resources/views', 'security');
+        $this->app['router']->aliasMiddleware('security.identity', EnforceIdentity::class);
+        Event::listen(RouteMatched::class, static function (RouteMatched $event): void {
+            if (config('security.middleware') && config('security.identity_middleware', true) && ! in_array(EnforceIdentity::class, $event->route->middleware(), true) && ! in_array('security.identity', $event->route->middleware(), true)) {
+                $event->route->middleware(EnforceIdentity::class);
+                $event->route->computedMiddleware = null;
+            }
+        });
         if (config('security.middleware')) {
             $this->callAfterResolving(Kernel::class, function ($kernel) {
                 $kernel->pushMiddleware(InspectRequest::class);
+                $kernel->addToMiddlewarePriorityAfter(AuthenticatesRequests::class, AuthenticateWithBasicAuth::class);
+                $kernel->appendToMiddlewarePriority(EnforceIdentity::class);
             });
         }
         Event::listen(Failed::class, [AuthenticationListener::class, 'handle']);

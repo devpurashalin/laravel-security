@@ -5,6 +5,8 @@ return [
     'mode' => env('SECURITY_MODE', 'monitor'),
     'emergency_disable' => env('SECURITY_EMERGENCY_DISABLE', false),
     'middleware' => true,
+    'identity_middleware' => true,
+    'identity' => ['resolve_public_users' => false],
     'cache_store' => env('SECURITY_CACHE_STORE', 'file'),
     'prefix' => 'shield:v1:',
     'failure' => 'open', // 'closed' returns 503 on inspection infrastructure failures.
