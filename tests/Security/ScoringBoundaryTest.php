@@ -2,9 +2,11 @@
 
 namespace DevpuraShalin\Security\Tests\Security;
 
+use DevpuraShalin\Security\Contracts\Detector;
 use DevpuraShalin\Security\Contracts\TenantResolver;
 use DevpuraShalin\Security\Data\Finding;
 use DevpuraShalin\Security\Data\RequestContext;
+use DevpuraShalin\Security\Engine\Registry;
 use DevpuraShalin\Security\Engine\Scorer;
 use DevpuraShalin\Security\Services\Redactor;
 use DevpuraShalin\Security\Tests\TestCase;
@@ -113,5 +115,30 @@ final class ScoringBoundaryTest extends TestCase
         config(['security.scoring.rules' => ['sql' => ['mode' => 'unknown']]]);
         $this->expectException(\InvalidArgumentException::class);
         (new Scorer)->decide([new Finding('sql', 'input', 40)], 'protect');
+    }
+
+    public function test_registry_preserves_the_strongest_finding_before_custom_decision_policies_run(): void
+    {
+        $registry = new Registry;
+        $registry->register(new class implements Detector
+        {
+            public function inspect(RequestContext $context): iterable
+            {
+                yield new Finding('same.rule', 'input', 80);
+                yield new Finding('same.rule', 'input', 10);
+                yield new Finding('a|b', 'input', 20, 1, 'c');
+                yield new Finding('a', 'input', 30, 1, 'b|c');
+            }
+        });
+        $context = RequestContext::from(Request::create('/search'), app(TenantResolver::class), app(Redactor::class));
+        $findings = $registry->inspect($context);
+        self::assertCount(3, $findings);
+        self::assertSame(80, $findings[0]->score);
+    }
+
+    public function test_non_finite_confidence_is_rejected(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        new Finding('invalid', 'input', 10, NAN);
     }
 }

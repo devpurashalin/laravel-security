@@ -2668,7 +2668,7 @@
         "master §12 / IP Firewall and Automatic Restrictions / line 423",
         "final §7 / Complete Persistent Firewall / line 259"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Firewall/Firewall.php",
         "src/Firewall/DatabaseFirewallStore.php",
@@ -2680,9 +2680,9 @@
         "tests/Integration/FirewallConcurrencyTest.php"
       ],
       "verification": [
-        "Local PHP 8.5 / MySQL and PostgreSQL ordinary suites passed; four concurrent processes plus shared Redis: 93 assertions per engine"
+        "GitHub CI 47423011270 / 96407694113d1a48a06697dd3d0c4a6ea8608853: all 28 jobs passed; four database jobs include required concurrent Redis eviction fixtures"
       ],
-      "limitations": "Remote verification pending. Shared database/cache and stable encryption/HMAC keys required. Cross-host network partitions and high-concurrency capacity are not certified."
+      "limitations": "Shared database/cache and stable encryption/HMAC keys required. Cross-host network partitions and high-concurrency capacity are not certified."
     },
     {
       "id": "FW-0003",
@@ -2691,7 +2691,7 @@
         "master §12 / IP Firewall and Automatic Restrictions / line 424",
         "final §7 / Complete Persistent Firewall / line 260"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Firewall/Firewall.php",
         "src/Firewall/DatabaseFirewallStore.php",
@@ -2703,9 +2703,9 @@
         "tests/Integration/FirewallConcurrencyTest.php"
       ],
       "verification": [
-        "Local PHP 8.5 / MySQL and PostgreSQL ordinary suites passed; four concurrent processes plus shared Redis: 93 assertions per engine"
+        "GitHub CI 47423011270 / 96407694113d1a48a06697dd3d0c4a6ea8608853: all 28 jobs passed; four database jobs include required concurrent Redis eviction fixtures"
       ],
-      "limitations": "Remote verification pending. Shared database/cache and stable encryption/HMAC keys required. Cross-host network partitions and high-concurrency capacity are not certified."
+      "limitations": "Shared database/cache and stable encryption/HMAC keys required. Cross-host network partitions and high-concurrency capacity are not certified."
     },
     {
       "id": "FW-0004",
@@ -2714,7 +2714,7 @@
         "master §12 / IP Firewall and Automatic Restrictions / line 425",
         "final §7 / Complete Persistent Firewall / line 261"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Firewall/Firewall.php",
         "src/Firewall/DatabaseFirewallStore.php",
@@ -2726,9 +2726,9 @@
         "tests/Integration/FirewallConcurrencyTest.php"
       ],
       "verification": [
-        "Local PHP 8.5 / MySQL and PostgreSQL ordinary suites passed; four concurrent processes plus shared Redis: 93 assertions per engine"
+        "GitHub CI 47423011270 / 96407694113d1a48a06697dd3d0c4a6ea8608853: all 28 jobs passed; four database jobs include required concurrent Redis eviction fixtures"
       ],
-      "limitations": "Remote verification pending. Shared database/cache and stable encryption/HMAC keys required. Cross-host network partitions and high-concurrency capacity are not certified."
+      "limitations": "Shared database/cache and stable encryption/HMAC keys required. Cross-host network partitions and high-concurrency capacity are not certified."
     },
     {
       "id": "FW-0005",
@@ -2737,7 +2737,7 @@
         "master §12 / IP Firewall and Automatic Restrictions / line 426",
         "final §7 / Complete Persistent Firewall / line 269"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Firewall/Firewall.php",
         "src/Firewall/DatabaseFirewallStore.php",
@@ -2749,9 +2749,9 @@
         "tests/Integration/FirewallConcurrencyTest.php"
       ],
       "verification": [
-        "Local PHP 8.5 / MySQL and PostgreSQL ordinary suites passed; four concurrent processes plus shared Redis: 93 assertions per engine"
+        "GitHub CI 47423011270 / 96407694113d1a48a06697dd3d0c4a6ea8608853: all 28 jobs passed; four database jobs include required concurrent Redis eviction fixtures"
       ],
-      "limitations": "Remote verification pending. Shared database/cache and stable encryption/HMAC keys required. Cross-host network partitions and high-concurrency capacity are not certified."
+      "limitations": "Shared database/cache and stable encryption/HMAC keys required. Cross-host network partitions and high-concurrency capacity are not certified."
     },
     {
       "id": "FW-0006",
@@ -2784,7 +2784,7 @@
       "sources": [
         "master §12 / IP Firewall and Automatic Restrictions / line 429"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Firewall/Firewall.php",
         "src/Firewall/DatabaseFirewallStore.php",
@@ -2796,9 +2796,9 @@
         "tests/Integration/FirewallConcurrencyTest.php"
       ],
       "verification": [
-        "Local PHP 8.5 / MySQL and PostgreSQL ordinary suites passed; four concurrent processes plus shared Redis: 93 assertions per engine"
+        "GitHub CI 47423011270 / 96407694113d1a48a06697dd3d0c4a6ea8608853: all 28 jobs passed; four database jobs include required concurrent Redis eviction fixtures"
       ],
-      "limitations": "Remote verification pending. Shared database/cache and stable encryption/HMAC keys required. Cross-host network partitions and high-concurrency capacity are not certified."
+      "limitations": "Shared database/cache and stable encryption/HMAC keys required. Cross-host network partitions and high-concurrency capacity are not certified."
     },
     {
       "id": "FW-0009",
@@ -2807,7 +2807,7 @@
         "master §12 / IP Firewall and Automatic Restrictions / line 430",
         "final §7 / Complete Persistent Firewall / line 272"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Firewall/Firewall.php",
         "src/Firewall/DatabaseFirewallStore.php",
@@ -2819,9 +2819,9 @@
         "tests/Integration/FirewallConcurrencyTest.php"
       ],
       "verification": [
-        "Local PHP 8.5 / MySQL and PostgreSQL ordinary suites passed; four concurrent processes plus shared Redis: 93 assertions per engine"
+        "GitHub CI 47423011270 / 96407694113d1a48a06697dd3d0c4a6ea8608853: all 28 jobs passed; four database jobs include required concurrent Redis eviction fixtures"
       ],
-      "limitations": "Remote verification pending. Shared database/cache and stable encryption/HMAC keys required. Cross-host network partitions and high-concurrency capacity are not certified."
+      "limitations": "Shared database/cache and stable encryption/HMAC keys required. Cross-host network partitions and high-concurrency capacity are not certified."
     },
     {
       "id": "FW-0010",
@@ -2831,7 +2831,7 @@
         "final §7 / Complete Persistent Firewall / line 273",
         "final §26 / Database and Storage Architecture / line 1029"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Firewall/Firewall.php",
         "src/Firewall/DatabaseFirewallStore.php",
@@ -2843,9 +2843,9 @@
         "tests/Integration/FirewallConcurrencyTest.php"
       ],
       "verification": [
-        "Local PHP 8.5 / MySQL and PostgreSQL ordinary suites passed; four concurrent processes plus shared Redis: 93 assertions per engine"
+        "GitHub CI 47423011270 / 96407694113d1a48a06697dd3d0c4a6ea8608853: all 28 jobs passed; four database jobs include required concurrent Redis eviction fixtures"
       ],
-      "limitations": "Remote verification pending. Shared database/cache and stable encryption/HMAC keys required. Cross-host network partitions and high-concurrency capacity are not certified."
+      "limitations": "Shared database/cache and stable encryption/HMAC keys required. Cross-host network partitions and high-concurrency capacity are not certified."
     },
     {
       "id": "FW-0011",
@@ -2865,7 +2865,7 @@
       "sources": [
         "master §12 / IP Firewall and Automatic Restrictions / line 433"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Firewall/Firewall.php",
         "src/Firewall/DatabaseFirewallStore.php",
@@ -2877,9 +2877,9 @@
         "tests/Integration/FirewallConcurrencyTest.php"
       ],
       "verification": [
-        "Local PHP 8.5 / MySQL and PostgreSQL ordinary suites passed; four concurrent processes plus shared Redis: 93 assertions per engine"
+        "GitHub CI 47423011270 / 96407694113d1a48a06697dd3d0c4a6ea8608853: all 28 jobs passed; four database jobs include required concurrent Redis eviction fixtures"
       ],
-      "limitations": "Remote verification pending. Shared database/cache and stable encryption/HMAC keys required. Cross-host network partitions and high-concurrency capacity are not certified."
+      "limitations": "Shared database/cache and stable encryption/HMAC keys required. Cross-host network partitions and high-concurrency capacity are not certified."
     },
     {
       "id": "FW-0013",
@@ -2899,7 +2899,7 @@
       "sources": [
         "master §12 / IP Firewall and Automatic Restrictions / line 435"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Firewall/Firewall.php",
         "src/Firewall/DatabaseFirewallStore.php",
@@ -2911,9 +2911,9 @@
         "tests/Integration/FirewallConcurrencyTest.php"
       ],
       "verification": [
-        "Local PHP 8.5 / MySQL and PostgreSQL ordinary suites passed; four concurrent processes plus shared Redis: 93 assertions per engine"
+        "GitHub CI 47423011270 / 96407694113d1a48a06697dd3d0c4a6ea8608853: all 28 jobs passed; four database jobs include required concurrent Redis eviction fixtures"
       ],
-      "limitations": "Remote verification pending. Shared database/cache and stable encryption/HMAC keys required. Cross-host network partitions and high-concurrency capacity are not certified."
+      "limitations": "Shared database/cache and stable encryption/HMAC keys required. Cross-host network partitions and high-concurrency capacity are not certified."
     },
     {
       "id": "FW-0015",
@@ -10293,7 +10293,7 @@
       "sources": [
         "final §7 / Complete Persistent Firewall / line 255"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Firewall/Firewall.php",
         "src/Firewall/DatabaseFirewallStore.php",
@@ -10305,9 +10305,9 @@
         "tests/Integration/FirewallConcurrencyTest.php"
       ],
       "verification": [
-        "Local PHP 8.5 / MySQL and PostgreSQL ordinary suites passed; four concurrent processes plus shared Redis: 93 assertions per engine"
+        "GitHub CI 47423011270 / 96407694113d1a48a06697dd3d0c4a6ea8608853: all 28 jobs passed; four database jobs include required concurrent Redis eviction fixtures"
       ],
-      "limitations": "Remote verification pending. Shared database/cache and stable encryption/HMAC keys required. Cross-host network partitions and high-concurrency capacity are not certified."
+      "limitations": "Shared database/cache and stable encryption/HMAC keys required. Cross-host network partitions and high-concurrency capacity are not certified."
     },
     {
       "id": "FW-0025",
@@ -10339,7 +10339,7 @@
       "sources": [
         "final §7 / Complete Persistent Firewall / line 266"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Firewall/Firewall.php",
         "src/Firewall/DatabaseFirewallStore.php",
@@ -10351,9 +10351,9 @@
         "tests/Integration/FirewallConcurrencyTest.php"
       ],
       "verification": [
-        "Local PHP 8.5 / MySQL and PostgreSQL ordinary suites passed; four concurrent processes plus shared Redis: 93 assertions per engine"
+        "GitHub CI 47423011270 / 96407694113d1a48a06697dd3d0c4a6ea8608853: all 28 jobs passed; four database jobs include required concurrent Redis eviction fixtures"
       ],
-      "limitations": "Remote verification pending. Shared database/cache and stable encryption/HMAC keys required. Cross-host network partitions and high-concurrency capacity are not certified."
+      "limitations": "Shared database/cache and stable encryption/HMAC keys required. Cross-host network partitions and high-concurrency capacity are not certified."
     },
     {
       "id": "FW-0028",
@@ -10361,7 +10361,7 @@
       "sources": [
         "final §7 / Complete Persistent Firewall / line 267"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Firewall/Firewall.php",
         "src/Firewall/DatabaseFirewallStore.php",
@@ -10373,9 +10373,9 @@
         "tests/Integration/FirewallConcurrencyTest.php"
       ],
       "verification": [
-        "Local PHP 8.5 / MySQL and PostgreSQL ordinary suites passed; four concurrent processes plus shared Redis: 93 assertions per engine"
+        "GitHub CI 47423011270 / 96407694113d1a48a06697dd3d0c4a6ea8608853: all 28 jobs passed; four database jobs include required concurrent Redis eviction fixtures"
       ],
-      "limitations": "Remote verification pending. Shared database/cache and stable encryption/HMAC keys required. Cross-host network partitions and high-concurrency capacity are not certified."
+      "limitations": "Shared database/cache and stable encryption/HMAC keys required. Cross-host network partitions and high-concurrency capacity are not certified."
     },
     {
       "id": "FW-0029",
@@ -10410,7 +10410,7 @@
       "sources": [
         "final §7 / Complete Persistent Firewall / line 274"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Firewall/Firewall.php",
         "src/Firewall/DatabaseFirewallStore.php",
@@ -10422,9 +10422,9 @@
         "tests/Integration/FirewallConcurrencyTest.php"
       ],
       "verification": [
-        "Local PHP 8.5 / MySQL and PostgreSQL ordinary suites passed; four concurrent processes plus shared Redis: 93 assertions per engine"
+        "GitHub CI 47423011270 / 96407694113d1a48a06697dd3d0c4a6ea8608853: all 28 jobs passed; four database jobs include required concurrent Redis eviction fixtures"
       ],
-      "limitations": "Remote verification pending. Shared database/cache and stable encryption/HMAC keys required. Cross-host network partitions and high-concurrency capacity are not certified."
+      "limitations": "Shared database/cache and stable encryption/HMAC keys required. Cross-host network partitions and high-concurrency capacity are not certified."
     },
     {
       "id": "FW-0032",
@@ -10432,7 +10432,7 @@
       "sources": [
         "final §7 / Complete Persistent Firewall / line 275"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Firewall/Firewall.php",
         "src/Firewall/DatabaseFirewallStore.php",
@@ -10444,9 +10444,9 @@
         "tests/Integration/FirewallConcurrencyTest.php"
       ],
       "verification": [
-        "Local PHP 8.5 / MySQL and PostgreSQL ordinary suites passed; four concurrent processes plus shared Redis: 93 assertions per engine"
+        "GitHub CI 47423011270 / 96407694113d1a48a06697dd3d0c4a6ea8608853: all 28 jobs passed; four database jobs include required concurrent Redis eviction fixtures"
       ],
-      "limitations": "Remote verification pending. Shared database/cache and stable encryption/HMAC keys required. Cross-host network partitions and high-concurrency capacity are not certified."
+      "limitations": "Shared database/cache and stable encryption/HMAC keys required. Cross-host network partitions and high-concurrency capacity are not certified."
     },
     {
       "id": "FW-0033",
@@ -10454,7 +10454,7 @@
       "sources": [
         "final §7 / Complete Persistent Firewall / line 276"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Firewall/Firewall.php",
         "src/Firewall/DatabaseFirewallStore.php",
@@ -10466,9 +10466,9 @@
         "tests/Integration/FirewallConcurrencyTest.php"
       ],
       "verification": [
-        "Local PHP 8.5 / MySQL and PostgreSQL ordinary suites passed; four concurrent processes plus shared Redis: 93 assertions per engine"
+        "GitHub CI 47423011270 / 96407694113d1a48a06697dd3d0c4a6ea8608853: all 28 jobs passed; four database jobs include required concurrent Redis eviction fixtures"
       ],
-      "limitations": "Remote verification pending. Shared database/cache and stable encryption/HMAC keys required. Cross-host network partitions and high-concurrency capacity are not certified."
+      "limitations": "Shared database/cache and stable encryption/HMAC keys required. Cross-host network partitions and high-concurrency capacity are not certified."
     },
     {
       "id": "FW-0034",
@@ -10476,7 +10476,7 @@
       "sources": [
         "final §7 / Complete Persistent Firewall / line 277"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Firewall/Firewall.php",
         "src/Firewall/DatabaseFirewallStore.php",
@@ -10488,9 +10488,9 @@
         "tests/Integration/FirewallConcurrencyTest.php"
       ],
       "verification": [
-        "Local PHP 8.5 / MySQL and PostgreSQL ordinary suites passed; four concurrent processes plus shared Redis: 93 assertions per engine"
+        "GitHub CI 47423011270 / 96407694113d1a48a06697dd3d0c4a6ea8608853: all 28 jobs passed; four database jobs include required concurrent Redis eviction fixtures"
       ],
-      "limitations": "Remote verification pending. Shared database/cache and stable encryption/HMAC keys required. Cross-host network partitions and high-concurrency capacity are not certified."
+      "limitations": "Shared database/cache and stable encryption/HMAC keys required. Cross-host network partitions and high-concurrency capacity are not certified."
     },
     {
       "id": "FW-0035",
@@ -10582,7 +10582,7 @@
       "sources": [
         "final §7 / Automatic escalation / line 290"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Firewall/Firewall.php",
         "src/Firewall/DatabaseFirewallStore.php",
@@ -10594,9 +10594,9 @@
         "tests/Integration/FirewallConcurrencyTest.php"
       ],
       "verification": [
-        "Local PHP 8.5 / MySQL and PostgreSQL ordinary suites passed; four concurrent processes plus shared Redis: 93 assertions per engine"
+        "GitHub CI 47423011270 / 96407694113d1a48a06697dd3d0c4a6ea8608853: all 28 jobs passed; four database jobs include required concurrent Redis eviction fixtures"
       ],
-      "limitations": "Remote verification pending. Shared database/cache and stable encryption/HMAC keys required. Cross-host network partitions and high-concurrency capacity are not certified."
+      "limitations": "Shared database/cache and stable encryption/HMAC keys required. Cross-host network partitions and high-concurrency capacity are not certified."
     },
     {
       "id": "FW-0043",
@@ -10604,7 +10604,7 @@
       "sources": [
         "final §7 / Automatic escalation / line 294"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Firewall/Firewall.php",
         "src/Firewall/DatabaseFirewallStore.php",
@@ -10616,9 +10616,9 @@
         "tests/Integration/FirewallConcurrencyTest.php"
       ],
       "verification": [
-        "Local PHP 8.5 / MySQL and PostgreSQL ordinary suites passed; four concurrent processes plus shared Redis: 93 assertions per engine"
+        "GitHub CI 47423011270 / 96407694113d1a48a06697dd3d0c4a6ea8608853: all 28 jobs passed; four database jobs include required concurrent Redis eviction fixtures"
       ],
-      "limitations": "Remote verification pending. Shared database/cache and stable encryption/HMAC keys required. Cross-host network partitions and high-concurrency capacity are not certified."
+      "limitations": "Shared database/cache and stable encryption/HMAC keys required. Cross-host network partitions and high-concurrency capacity are not certified."
     },
     {
       "id": "RL-0016",

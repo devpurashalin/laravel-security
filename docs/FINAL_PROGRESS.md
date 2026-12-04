@@ -59,3 +59,11 @@ Local verification before final installation-smoke extension: all six requested 
 CI now runs the concurrent firewall fixture separately in all four mandatory database jobs with real Redis. It is explicitly excluded from the SQLite coverage job, which continues to measure source coverage including real Redis. This partitions infrastructure tests; concurrency assertions remain required rather than skipped in their dedicated jobs.
 
 Final durable-firewall local verification: the exact `vendor/bin/phpunit --coverage-clover=coverage/clover.xml` command ran with real PostgreSQL, Redis, four-process concurrency and the opt-in benchmark enabled. All 161 tests / 5,695 assertions passed, zero skips; line coverage 92.14% (997/1082). The 90% gate passed. Separately, both MySQL and PostgreSQL passed 158 ordinary tests / 393 assertions and the 93-assertion concurrency fixture. Fresh Laravel 12/13 installations passed encrypted permanent-rule management and snapshot eviction recovery. Locked audit found no advisories, strict Composer validation passed, fresh-cache Pint passed and final Larastan reported zero errors. An unnecessary nullsafe access found during the final analysis run was corrected; no suppression/baseline was added. Final non-Xdebug serial benchmark: median 0.208 ms, p95 0.224 ms, p99 0.262 ms, concurrency 1.
+
+## Aggregation review follow-up
+
+A second aggregation boundary in Registry still used delimiter keys and last-writer wins before invoking the scorer. Added a shared strongest-finding collection for both boundaries, plus a registry regression and rejection of NaN confidence. This closes the upstream downgrade path for built-in and custom decision policies. Distributed-rate-limiting requirements are being tracked separately; the existing fixed-window Redis counter does not establish completion of the full subsystem.
+
+Durable firewall remote result: 96407694113d1a48a06697dd3d0c4a6ea8608853 passed all 28 jobs in GitHub CI 47423011270. Remote coverage: 159 tests / 501 assertions, 92.14% (997/1082), zero skips. All four required database jobs passed their additional concurrent shared-Redis fixture.
+
+Aggregation follow-up local verification: 160 ordinary tests / 396 assertions, 91.63% (996/1087) without Redis/performance; fresh-cache Pint passed and Larastan reported zero errors.

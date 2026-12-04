@@ -35,14 +35,7 @@ final class Scorer implements ContextualDecisionPolicy
         if (! is_numeric($confidence) || $confidence < .9 || $confidence > 1) {
             throw new \InvalidArgumentException('Invalid immediate confidence threshold.');
         }
-        $unique = [];
-        foreach ($findings as $finding) {
-            $key = json_encode([$finding->rule, $finding->component], JSON_THROW_ON_ERROR);
-            $existing = $unique[$key] ?? null;
-            if ($existing === null || [$finding->immediate && $finding->confidence >= $confidence, $finding->score * $finding->confidence] > [$existing->immediate && $existing->confidence >= $confidence, $existing->score * $existing->confidence]) {
-                $unique[$key] = $finding;
-            }
-        }
+        $unique = (new FindingSet)->strongest($findings);
         $score = 0;
         $observedScore = 0;
         $immediate = false;

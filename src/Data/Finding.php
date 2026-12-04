@@ -10,7 +10,7 @@ final readonly class Finding implements \JsonSerializable
 
     public function __construct(public string $rule, public string $category, public int $score, public float $confidence = 1.0, public string $component = 'request', public bool $immediate = false, public array $evidence = [], public string $version = '1')
     {
-        if ($score < 0 || $score > 100 || $confidence < 0 || $confidence > 1) {
+        if ($score < 0 || $score > 100 || ! is_finite($confidence) || $confidence < 0 || $confidence > 1) {
             throw new \InvalidArgumentException('Invalid finding score or confidence.');
         }
         $this->timestamp = gmdate('c');

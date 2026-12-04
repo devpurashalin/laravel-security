@@ -22,11 +22,11 @@ final class Registry
         foreach ($this->detectors as $detector) {
             foreach ($detector->inspect($context) as $finding) {
                 if (! in_array($finding->rule, config('security.disabled_rules', []))) {
-                    $findings[$finding->rule.'|'.$finding->component] = $finding;
+                    $findings[] = $finding;
                 }
             }
         }
 
-        return array_values($findings);
+        return (new FindingSet)->strongest($findings);
     }
 }
