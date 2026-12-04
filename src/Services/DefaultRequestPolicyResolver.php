@@ -18,6 +18,6 @@ final class DefaultRequestPolicyResolver implements RequestPolicyResolver
             }
         }
 
-return $settings;
+        return $settings;
     }
 }

@@ -23,6 +23,6 @@ final class SystemDnsResolver implements DnsResolver
             }
         }
 
-return $ips;
+        return $ips;
     }
 }

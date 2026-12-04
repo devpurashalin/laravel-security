@@ -61,6 +61,6 @@ final class MonitoringTest extends TestCase
             self::assertStringNotContainsString('secret', $payload);
         } config(['security.enabled' => false]);
         app(ApplicationReporter::class)->report(Request::create('/api'), new Finding('host.bola', 'authorization', 90));
-        self::assertSame(2,DB::table('security_incidents')->count());
+        self::assertSame(2, DB::table('security_incidents')->count());
     }
 }

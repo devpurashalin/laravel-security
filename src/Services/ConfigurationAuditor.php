@@ -26,7 +26,7 @@ final class ConfigurationAuditor
         foreach (['.env', 'composer.json', '.git/config'] as $file) {
             $check(is_file(public_path($file)), 'public/'.$file, 'Sensitive resource exists inside public root.', 'Remove resource from public root and deny access at ingress.', 'critical');
         }
-        $check(true,'infrastructure','Proxy trust, TLS, CDN rules and web server document root require deployment verification.','Use the deployment checklist.','medium','unverified');
+        $check(true, 'infrastructure', 'Proxy trust, TLS, CDN rules and web server document root require deployment verification.', 'Use the deployment checklist.', 'medium', 'unverified');
 
         return $findings;
     }

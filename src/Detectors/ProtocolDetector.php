@@ -50,7 +50,7 @@ final class ProtocolDetector implements Detector
         foreach ($parts as $part) {
             $key = urldecode(explode('=', $part, 2)[0]);
             if ($key !== '' && isset($keys[$key]) && ! str_contains($key, '[')) {
-                yield new Finding('http.pollution','parameter_pollution',40,.8,'query');
+                yield new Finding('http.pollution', 'parameter_pollution', 40, .8, 'query');
                 break;
             } $keys[$key] = true;
         }

@@ -96,6 +96,6 @@ final class EngineTest extends TestCase
     public function test_untrusted_forwarding_header(): void
     {
         $r = Request::create('/', 'GET', [], [], [], ['REMOTE_ADDR' => '192.0.2.1', 'HTTP_X_FORWARDED_FOR' => '8.8.8.8']);
-        self::assertSame('192.0.2.1',RequestContext::from($r,app(TenantResolver::class),app(Redactor::class))->ip);
+        self::assertSame('192.0.2.1', RequestContext::from($r, app(TenantResolver::class), app(Redactor::class))->ip);
     }
 }
