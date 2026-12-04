@@ -7,6 +7,7 @@ namespace DevpuraShalin\Security;
 use DevpuraShalin\Security\Commands\SecurityCommand;
 use DevpuraShalin\Security\Contracts\DecisionPolicy;
 use DevpuraShalin\Security\Contracts\DnsResolver;
+use DevpuraShalin\Security\Contracts\FirewallStore;
 use DevpuraShalin\Security\Contracts\IncidentStore;
 use DevpuraShalin\Security\Contracts\ProcessRunner;
 use DevpuraShalin\Security\Contracts\RequestPolicyResolver;
@@ -20,6 +21,7 @@ use DevpuraShalin\Security\Detectors\UploadDetector;
 use DevpuraShalin\Security\Engine\Registry;
 use DevpuraShalin\Security\Engine\Scorer;
 use DevpuraShalin\Security\Events\IncidentRecorded;
+use DevpuraShalin\Security\Firewall\DatabaseFirewallStore;
 use DevpuraShalin\Security\Middleware\InspectRequest;
 use DevpuraShalin\Security\Services\AuthenticationListener;
 use DevpuraShalin\Security\Services\ConfiguredIncidentStore;
@@ -37,6 +39,7 @@ final class SecurityServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        $this->app->bind(FirewallStore::class, DatabaseFirewallStore::class);
         $this->mergeConfigFrom(__DIR__.'/../config/security.php', 'security');
         $this->app->bind(DnsResolver::class, SystemDnsResolver::class);
         $this->app->bind(RequestPolicyResolver::class, DefaultRequestPolicyResolver::class);

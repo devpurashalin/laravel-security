@@ -1,5 +1,7 @@
 <?php
 
+use DevpuraShalin\Security\Firewall\Firewall;
+use DevpuraShalin\Security\Services\State;
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Http\Request;
 
@@ -22,3 +24,17 @@ foreach ([['/.env', 403], ['/', 200]] as [$uri,$expected]) {
     $kernel->terminate($request, $response);
 }
 echo "Fresh installation middleware smoke check passed.\n";
+
+// Verify durable management and recovery in the real host, with its generated APP_KEY.
+$firewall = $app->make(Firewall::class);
+$state = $app->make(State::class);
+$firewall->block('ip', '198.51.100.50', 0, null, 'disposable installation verification');
+try {
+    $state->cache()->forget($state->key('firewall:v2:snapshot'));
+    if (! $firewall->restricted('ip', '198.51.100.50')) {
+        throw new RuntimeException('Durable restriction did not survive snapshot eviction.');
+    }
+} finally {
+    $firewall->unblock('ip', '198.51.100.50');
+}
+echo "Fresh installation durable firewall smoke check passed.\n";

@@ -105,10 +105,11 @@ final class InspectRequest
         }
         $this->state->hit('metric:inspected', 86400);
         $findings = $this->registry->inspect($c);
-        if (! $this->firewall->trusted($c->ip)) {
-            if ($this->firewall->restricted('ip', $c->ip) || $this->firewall->restricted('token', $c->identity, $c->tenant) || ($request->user() && $this->firewall->restricted('user', (string) $request->user()->getAuthIdentifier(), $c->tenant))) {
-                $findings[] = new Finding('firewall.restricted', 'firewall', 100, 1, 'identity', true);
-            }
+        // Denies always precede trust: a tenant or trusted IP cannot override a global restriction.
+        if ($this->firewall->restricted('ip', $c->ip, $c->tenant) || $this->firewall->restricted('token', $c->identity, $c->tenant) || ($request->user() && $this->firewall->restricted('user', (string) $request->user()->getAuthIdentifier(), $c->tenant))) {
+            $findings[] = new Finding('firewall.restricted', 'firewall', 100, 1, 'identity', true);
+        }
+        if (! $this->firewall->trusted($c->ip, $c->tenant)) {
             $limited = false;
             if (config('security.rate.enabled')) {
                 $limited = $this->state->hit('ip:'.$c->ip, (int) config('security.rate.window')) > config('security.rate.ip_attempts', 300);
