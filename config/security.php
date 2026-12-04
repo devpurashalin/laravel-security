@@ -11,6 +11,7 @@ return [
     'application' => env('APP_NAME', 'laravel'),
     'except' => [],
     'limits' => ['body_bytes' => 1048576, 'inspect_bytes' => 32768, 'path_bytes' => 4096, 'parameters' => 200, 'json_depth' => 32, 'headers' => 100, 'header_bytes' => 16384],
+    'hosts' => [], // Exact names or fnmatch patterns; independent of trusted proxy headers.
     'methods' => ['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     'content_types' => ['application/json', 'application/x-www-form-urlencoded', 'multipart/form-data', 'text/plain', 'application/graphql'],
     'detectors' => [], // Additional Detector class names; built-ins always registered unless disabled below.
@@ -18,7 +19,7 @@ return [
     'weights' => [],
     'thresholds' => ['monitor' => 25, 'limit' => 50, 'block' => 75],
     'policies' => [], // fnmatch path => ['mode'=>'protect', 'rate'=>60, 'window'=>60, 'methods'=>[...] ]
-    'protected' => ['exceptions' => ['/.well-known/acme-challenge/*', '/.well-known/security.txt'], 'paths' => [], 'extensions' => ['sql', 'sqlite', 'sqlite3', 'pem', 'key', 'bak', 'backup', 'old', 'swp', 'log']],
+    'protected' => ['exceptions' => ['/.well-known/acme-challenge/*', '/.well-known/security.txt'], 'paths' => [], 'directories' => ['app', 'config', 'database', 'vendor', 'storage', 'bootstrap', 'tests', 'node_modules', '.git', '.svn'], 'filenames' => ['composer.json', 'composer.lock', 'artisan', 'phpunit.xml', 'dockerfile', 'docker-compose.yml', 'web.config', 'id_rsa', 'credentials'], 'debug_paths' => ['/_ignition/*', '/_debugbar/*', '/phpinfo.php', '/server-status'], 'archive_patterns' => ['*/backup*.zip', '*/backup*.tar*', '*/database*.gz', '*/dump*.zip'], 'extensions' => ['sql', 'sqlite', 'sqlite3', 'pem', 'key', 'bak', 'backup', 'old', 'swp', 'log', 'php', 'phtml', 'phar', 'tmp', 'ini']],
     'firewall' => ['trusted' => [], 'blocked' => [], 'auto_block' => false, 'violations' => 5, 'duration' => 900],
     'rate' => ['enabled' => true, 'ip_attempts' => 300, 'attempts' => 120, 'window' => 60],
     'behaviour' => ['window' => 300, 'failures' => 15, 'not_found' => 30],

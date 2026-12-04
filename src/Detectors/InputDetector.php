@@ -7,6 +7,7 @@ namespace DevpuraShalin\Security\Detectors;
 use DevpuraShalin\Security\Contracts\Detector;
 use DevpuraShalin\Security\Data\Finding;
 use DevpuraShalin\Security\Data\RequestContext;
+use DevpuraShalin\Security\Support\SqlIndicators;
 
 final class InputDetector implements Detector
 {
@@ -24,7 +25,7 @@ final class InputDetector implements Detector
     {
         $text = $context->path.' '.urldecode($context->sample);
         foreach (self::PATTERNS as $name => $pattern) {
-            if (preg_match($pattern, $text) === 1) {
+            if (preg_match($pattern, $text) === 1 || $name === 'sql' && (new SqlIndicators)->suspicious($text)) {
                 yield new Finding('input.'.$name, $name, 60, .85, 'input');
             }
         }

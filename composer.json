@@ -49,7 +49,10 @@
     "scripts": {
         "test": "phpunit",
         "analyse": "phpstan analyse --memory-limit=1G",
-        "format": "pint",
+        "format": [
+            "@php -r \"if (is_file('.pint.cache') && !unlink('.pint.cache')) { exit(1); }\"",
+            "pint"
+        ],
         "check": [
             "@test",
             "@analyse",

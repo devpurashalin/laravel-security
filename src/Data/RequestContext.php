@@ -23,7 +23,7 @@ final readonly class RequestContext
                 break;
             } $path = $decoded;
         }
-        $ambiguous = $ambiguous || str_contains($path, '%') || (bool) preg_match('/[\x00-\x1f\x7f]/', $path);
+        $ambiguous = $ambiguous || preg_match('//u', $path) !== 1 || str_contains($path, '%') || (bool) preg_match('/[\x00-\x1f\x7f]/', $path);
         $path = str_replace('\\', '/', $path);
         $path = '/'.ltrim(preg_replace('~/+~', '/', $path), '/');
         $limit = (int) config('security.limits.inspect_bytes');

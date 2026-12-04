@@ -20,6 +20,7 @@ use DevpuraShalin\Security\Services\IncidentRecorder;
 use DevpuraShalin\Security\Services\PolicyBoundary;
 use DevpuraShalin\Security\Services\Redactor;
 use DevpuraShalin\Security\Services\State;
+use DevpuraShalin\Security\Support\PathMatcher;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
@@ -89,7 +90,7 @@ final class InspectRequest
         }
         $c = RequestContext::from($request, $this->tenants, $this->redactor);
         foreach (config('security.except', []) as $pattern) {
-            if (fnmatch($pattern, $c->path)) {
+            if (PathMatcher::matches($pattern, $c->path)) {
                 return null;
             }
         }
@@ -158,7 +159,7 @@ final class InspectRequest
             $global = (new DefaultRequestPolicyResolver)->resolve($context);
             $mode = config('security.emergency_disable') ? 'monitor' : ($global['mode'] ?? config('security.mode'));
             foreach (config('security.except', []) as $pattern) {
-                if (fnmatch($pattern, $context->path)) {
+                if (PathMatcher::matches($pattern, $context->path)) {
                     return null;
                 }
             }

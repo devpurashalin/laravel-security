@@ -2495,7 +2495,7 @@
       "sources": [
         "master §11 / Strict / line 415"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Middleware/InspectRequest.php",
         "src/Services/ConfiguredIncidentStore.php",
@@ -2505,9 +2505,10 @@
         "tests/Security/EnforcementBoundaryTest.php"
       ],
       "verification": [
-        "Four regression cases failed on accepted baseline; expanded boundary suite and existing regressions now pass."
+        "Four regression cases failed on accepted baseline; expanded boundary suite and existing regressions now pass.",
+        "https://github.com/devpurashalin/laravel-security/actions/runs/47416196480"
       ],
-      "limitations": "Requires rerunning remote database/framework matrix after this implementation commit; broader incident lifecycle is separate."
+      "limitations": "Additive occurrence migration and regression suite passed the remote database/framework matrix; broader incident lifecycle is separate."
     },
     {
       "id": "FW-0001",
@@ -3631,7 +3632,7 @@
       "sources": [
         "master §16 / Security Logging and Incident Management / line 570"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Middleware/InspectRequest.php",
         "src/Services/ConfiguredIncidentStore.php",
@@ -3641,9 +3642,10 @@
         "tests/Security/EnforcementBoundaryTest.php"
       ],
       "verification": [
-        "Four regression cases failed on accepted baseline; expanded boundary suite and existing regressions now pass."
+        "Four regression cases failed on accepted baseline; expanded boundary suite and existing regressions now pass.",
+        "https://github.com/devpurashalin/laravel-security/actions/runs/47416196480"
       ],
-      "limitations": "Requires rerunning remote database/framework matrix after this implementation commit; broader incident lifecycle is separate."
+      "limitations": "Additive occurrence migration and regression suite passed the remote database/framework matrix; broader incident lifecycle is separate."
     },
     {
       "id": "INC-0026",
@@ -3702,7 +3704,7 @@
       "sources": [
         "master §16 / Security Logging and Incident Management / line 576"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Middleware/InspectRequest.php",
         "src/Services/ConfiguredIncidentStore.php",
@@ -3712,9 +3714,10 @@
         "tests/Security/EnforcementBoundaryTest.php"
       ],
       "verification": [
-        "Four regression cases failed on accepted baseline; expanded boundary suite and existing regressions now pass."
+        "Four regression cases failed on accepted baseline; expanded boundary suite and existing regressions now pass.",
+        "https://github.com/devpurashalin/laravel-security/actions/runs/47416196480"
       ],
-      "limitations": "Requires rerunning remote database/framework matrix after this implementation commit; broader incident lifecycle is separate."
+      "limitations": "Additive occurrence migration and regression suite passed the remote database/framework matrix; broader incident lifecycle is separate."
     },
     {
       "id": "INC-0031",
@@ -6308,7 +6311,7 @@
         "final §14 / Complete Security Incident Management / line 530",
         "final §28 / Performance Engineering / line 1113"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Middleware/InspectRequest.php",
         "src/Services/ConfiguredIncidentStore.php",
@@ -6318,9 +6321,10 @@
         "tests/Security/EnforcementBoundaryTest.php"
       ],
       "verification": [
-        "Four regression cases failed on accepted baseline; expanded boundary suite and existing regressions now pass."
+        "Four regression cases failed on accepted baseline; expanded boundary suite and existing regressions now pass.",
+        "https://github.com/devpurashalin/laravel-security/actions/runs/47416196480"
       ],
-      "limitations": "Requires rerunning remote database/framework matrix after this implementation commit; broader incident lifecycle is separate."
+      "limitations": "Additive occurrence migration and regression suite passed the remote database/framework matrix; broader incident lifecycle is separate."
     },
     {
       "id": "PERF-0013",
@@ -11788,7 +11792,7 @@
       "sources": [
         "final §14 / Complete Security Incident Management / line 529"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Middleware/InspectRequest.php",
         "src/Services/ConfiguredIncidentStore.php",
@@ -11798,9 +11802,10 @@
         "tests/Security/EnforcementBoundaryTest.php"
       ],
       "verification": [
-        "Four regression cases failed on accepted baseline; expanded boundary suite and existing regressions now pass."
+        "Four regression cases failed on accepted baseline; expanded boundary suite and existing regressions now pass.",
+        "https://github.com/devpurashalin/laravel-security/actions/runs/47416196480"
       ],
-      "limitations": "Requires rerunning remote database/framework matrix after this implementation commit; broader incident lifecycle is separate."
+      "limitations": "Additive occurrence migration and regression suite passed the remote database/framework matrix; broader incident lifecycle is separate."
     },
     {
       "id": "INC-0046",
@@ -11832,7 +11837,7 @@
       "sources": [
         "final §14 / Complete Security Incident Management / line 545"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Middleware/InspectRequest.php",
         "src/Services/ConfiguredIncidentStore.php",
@@ -11842,9 +11847,10 @@
         "tests/Security/EnforcementBoundaryTest.php"
       ],
       "verification": [
-        "Four regression cases failed on accepted baseline; expanded boundary suite and existing regressions now pass."
+        "Four regression cases failed on accepted baseline; expanded boundary suite and existing regressions now pass.",
+        "https://github.com/devpurashalin/laravel-security/actions/runs/47416196480"
       ],
-      "limitations": "Requires rerunning remote database/framework matrix after this implementation commit; broader incident lifecycle is separate."
+      "limitations": "Additive occurrence migration and regression suite passed the remote database/framework matrix; broader incident lifecycle is separate."
     },
     {
       "id": "INC-0049",
@@ -14179,7 +14185,7 @@
       "sources": [
         "final §21 / Multi-Tenant Security / line 891"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Services/PolicyBoundary.php"
       ],
@@ -14188,7 +14194,8 @@
         "tests/Security/EnforcementBoundaryTest.php"
       ],
       "verification": [
-        "Mode, method/content allowlists, required keys, rate/window and numeric limits have positive and weakening-override fixtures."
+        "Mode, method/content allowlists, required keys, rate/window and numeric limits have positive and weakening-override fixtures.",
+        "https://github.com/devpurashalin/laravel-security/actions/runs/47416196480"
       ],
       "limitations": "Advanced schema/rule thresholds must preserve this boundary as they are introduced."
     },
@@ -15050,7 +15057,7 @@
       "sources": [
         "final §25 / Configuration and Safe Defaults / line 1018"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Middleware/InspectRequest.php",
         "src/Services/ConfiguredIncidentStore.php",
@@ -15060,9 +15067,10 @@
         "tests/Security/EnforcementBoundaryTest.php"
       ],
       "verification": [
-        "Four regression cases failed on accepted baseline; expanded boundary suite and existing regressions now pass."
+        "Four regression cases failed on accepted baseline; expanded boundary suite and existing regressions now pass.",
+        "https://github.com/devpurashalin/laravel-security/actions/runs/47416196480"
       ],
-      "limitations": "Requires rerunning remote database/framework matrix after this implementation commit; broader incident lifecycle is separate."
+      "limitations": "Additive occurrence migration and regression suite passed the remote database/framework matrix; broader incident lifecycle is separate."
     },
     {
       "id": "CORE-0147",
@@ -15082,7 +15090,7 @@
       "sources": [
         "final §26 / Database and Storage Architecture / line 1027"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Middleware/InspectRequest.php",
         "src/Services/ConfiguredIncidentStore.php",
@@ -15092,9 +15100,10 @@
         "tests/Security/EnforcementBoundaryTest.php"
       ],
       "verification": [
-        "Four regression cases failed on accepted baseline; expanded boundary suite and existing regressions now pass."
+        "Four regression cases failed on accepted baseline; expanded boundary suite and existing regressions now pass.",
+        "https://github.com/devpurashalin/laravel-security/actions/runs/47416196480"
       ],
-      "limitations": "Requires rerunning remote database/framework matrix after this implementation commit; broader incident lifecycle is separate."
+      "limitations": "Additive occurrence migration and regression suite passed the remote database/framework matrix; broader incident lifecycle is separate."
     },
     {
       "id": "CORE-0149",

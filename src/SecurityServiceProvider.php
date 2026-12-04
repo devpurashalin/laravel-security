@@ -13,7 +13,9 @@ use DevpuraShalin\Security\Contracts\RequestPolicyResolver;
 use DevpuraShalin\Security\Contracts\TenantResolver;
 use DevpuraShalin\Security\Detectors\InputDetector;
 use DevpuraShalin\Security\Detectors\ProtocolDetector;
+use DevpuraShalin\Security\Detectors\ProtocolMetadataDetector;
 use DevpuraShalin\Security\Detectors\SensitiveResourceDetector;
+use DevpuraShalin\Security\Detectors\StructuredInputDetector;
 use DevpuraShalin\Security\Detectors\UploadDetector;
 use DevpuraShalin\Security\Engine\Registry;
 use DevpuraShalin\Security\Engine\Scorer;
@@ -44,7 +46,7 @@ final class SecurityServiceProvider extends ServiceProvider
         $this->app->bind(DecisionPolicy::class, Scorer::class);
         $this->app->singleton(Registry::class, function ($app) {
             $registry = new Registry;
-            foreach (array_merge([SensitiveResourceDetector::class, InputDetector::class, ProtocolDetector::class, UploadDetector::class], config('security.detectors', [])) as $class) {
+            foreach (array_merge([SensitiveResourceDetector::class, InputDetector::class, ProtocolDetector::class, ProtocolMetadataDetector::class, StructuredInputDetector::class, UploadDetector::class], config('security.detectors', [])) as $class) {
                 $registry->register($app->make($class));
             }
 
