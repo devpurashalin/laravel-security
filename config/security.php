@@ -17,6 +17,7 @@ return [
     'detectors' => [], // Additional Detector class names; built-ins always registered unless disabled below.
     'disabled_rules' => [],
     'weights' => [],
+    'scoring' => ['immediate_confidence' => .9, 'rules' => []],
     'thresholds' => ['monitor' => 25, 'limit' => 50, 'block' => 75],
     'policies' => [], // fnmatch path => ['mode'=>'protect', 'rate'=>60, 'window'=>60, 'methods'=>[...] ]
     'protected' => ['exceptions' => ['/.well-known/acme-challenge/*', '/.well-known/security.txt'], 'paths' => [], 'directories' => ['app', 'config', 'database', 'vendor', 'storage', 'bootstrap', 'tests', 'node_modules', '.git', '.svn'], 'filenames' => ['composer.json', 'composer.lock', 'artisan', 'phpunit.xml', 'dockerfile', 'docker-compose.yml', 'web.config', 'id_rsa', 'credentials'], 'debug_paths' => ['/_ignition/*', '/_debugbar/*', '/phpinfo.php', '/server-status'], 'archive_patterns' => ['*/backup*.zip', '*/backup*.tar*', '*/database*.gz', '*/dump*.zip'], 'extensions' => ['sql', 'sqlite', 'sqlite3', 'pem', 'key', 'bak', 'backup', 'old', 'swp', 'log', 'php', 'phtml', 'phar', 'tmp', 'ini']],

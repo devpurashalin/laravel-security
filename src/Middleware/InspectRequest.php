@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace DevpuraShalin\Security\Middleware;
 
 use Closure;
+use DevpuraShalin\Security\Contracts\ContextualDecisionPolicy;
 use DevpuraShalin\Security\Contracts\DecisionPolicy;
 use DevpuraShalin\Security\Contracts\RequestPolicyResolver;
 use DevpuraShalin\Security\Contracts\TenantResolver;
@@ -58,7 +59,7 @@ final class InspectRequest
         if ($inspection === null) {
             return $response;
         }
-        [$c,$findings,$mode] = $inspection;
+        [$c,$findings,$mode,$settings] = $inspection;
         try {
             $status = $response->getStatusCode();
             $window = (int) config('security.behaviour.window');
@@ -74,7 +75,10 @@ final class InspectRequest
                     $findings[] = new Finding('response.disclosure', 'information_disclosure', 90, .9, 'response');
                 }
             }
-            $this->safeRecord($c, $this->policy->decide($findings, $mode));
+            $decision = $this->decide($c, $findings, $mode, $settings);
+            // The host response has already happened: record observation, never a fictitious block.
+            $observed = new Decision($decision->score, $findings === [] ? 'allow' : 'monitor', $decision->findings, $decision->retryAfter, array_replace($decision->explanation, ['recommended_action' => $decision->action, 'response_status' => $status, 'enforced' => false]));
+            $this->safeRecord($c, $observed);
         } catch (\Throwable $e) {
             Log::error('Security Shield response inspection failed', ['exception' => $e::class]);
         }
@@ -135,7 +139,7 @@ final class InspectRequest
                 }
             }
         }
-        $decision = $this->policy->decide($findings, $mode);
+        $decision = $this->decide($c, $findings, $mode, $settings);
         if ($findings) {
             $this->state->hit('metric:threats', 86400);
         }
@@ -149,7 +153,14 @@ final class InspectRequest
             return $this->headers(new Response('Request rejected by security policy.', $decision->action === 'limit' ? 429 : 403, ['Content-Type' => 'text/plain', 'Retry-After' => (string) config('security.rate.window')]));
         }
 
-        return [$c, $findings, $mode];
+        return [$c, $findings, $mode, $settings];
+    }
+
+    private function decide(RequestContext $context, array $findings, string $mode, array $settings): Decision
+    {
+        return $this->policy instanceof ContextualDecisionPolicy
+            ? $this->policy->decideFor($context, $findings, $mode, $settings)
+            : $this->policy->decide($findings, $mode);
     }
 
     private function fallback(Request $request, \Throwable $error): ?Response
