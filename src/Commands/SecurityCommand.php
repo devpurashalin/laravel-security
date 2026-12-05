@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace DevpuraShalin\Security\Commands;
 
 use DevpuraShalin\Security\Contracts\IdempotencyStore;
+use DevpuraShalin\Security\Contracts\QuarantineStore;
 use DevpuraShalin\Security\Contracts\RuntimeModeStore;
 use DevpuraShalin\Security\Firewall\Firewall;
 use DevpuraShalin\Security\Services\ConfigurationAuditor;
@@ -16,11 +17,11 @@ use Illuminate\Support\Facades\DB;
 
 final class SecurityCommand extends Command
 {
-    private const OPERATIONS = ['install', 'status', 'enable', 'disable', 'mode', 'mode-history', 'mode-reset', 'audit', 'health', 'block', 'blocked', 'unblock', 'trust', 'untrust', 'incidents', 'report', 'prune', 'rules', 'cache-clear', 'integrity-baseline', 'integrity-scan', 'dependencies-audit', 'diagnose', 'idempotency-prune', 'idempotency-resolve'];
+    private const OPERATIONS = ['install', 'status', 'enable', 'disable', 'mode', 'mode-history', 'mode-reset', 'audit', 'health', 'block', 'blocked', 'unblock', 'trust', 'untrust', 'incidents', 'report', 'prune', 'rules', 'cache-clear', 'integrity-baseline', 'integrity-scan', 'dependencies-audit', 'diagnose', 'idempotency-prune', 'idempotency-resolve', 'quarantine-list', 'quarantine-inspect', 'quarantine-reject', 'quarantine-rescan', 'quarantine-prune'];
 
     public function __construct(private string $operation)
     {
-        $this->signature = 'security:'.$operation.' {value? : Mode, IP address, or rule identifier} {--seconds=900 : Restriction duration; zero means permanent} {--status=201 : Reconciled HTTP outcome for idempotency resolution} {--revision= : Expected runtime mode revision for administrative compare-and-set} {--json : JSON output} {--force : Confirm a sensitive operation non-interactively}';
+        $this->signature = 'security:'.$operation.' {value? : Mode, identity or opaque record identifier} {--seconds=900 : Restriction duration; zero means permanent} {--status=201 : Reconciled HTTP outcome for idempotency resolution} {--revision= : Expected runtime mode revision for administrative compare-and-set} {--tenant= : Trusted tenant identifier for console quarantine administration} {--all-tenants : Explicit application-wide quarantine maintenance scope} {--limit=25 : Bounded quarantine page or maintenance batch size} {--json : JSON output} {--force : Confirm a sensitive operation non-interactively}';
         $this->description = 'Security Shield: '.$operation;
         parent::__construct();
     }
@@ -58,8 +59,11 @@ final class SecurityCommand extends Command
     private function executeOperation(): int
     {
         $state = app(State::class);
-        $firewall = app(Firewall::class);
         $value = $this->argument('value');
+        if (str_starts_with($this->operation, 'quarantine-')) {
+            return $this->quarantineOperation($value);
+        }
+        $firewall = app(Firewall::class);
         switch ($this->operation) {
             case 'install':
                 $this->call('vendor:publish', ['--tag' => 'security-config']);
@@ -199,6 +203,58 @@ final class SecurityCommand extends Command
                 $this->outputData($result);
 
                 return $result['exit_code'] === 0 ? 0 : 1;
+        }
+
+        return 2;
+    }
+
+    private function quarantineOperation(mixed $value): int
+    {
+        $tenant = $this->option('tenant');
+        $all = (bool) $this->option('all-tenants');
+        $limit = filter_var($this->option('limit'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => $this->operation === 'quarantine-inspect' ? 25 : 100]]);
+        if ($limit === false || ($tenant !== null && ($tenant === '' || strlen($tenant) > 255)) || ($all && $tenant !== null) || ($value !== null && (! is_string($value) || ! preg_match('/^[a-f0-9]{32}$/D', $value)))) {
+            $this->error('Invalid quarantine identifier, scope or bounded batch size.');
+
+            return 2;
+        }
+        if ($this->operation === 'quarantine-prune' && $value !== null) {
+            $this->error('Pruning uses expiry and an explicit tenant scope, not a file identifier.');
+
+            return 2;
+        }
+        if ($this->operation !== 'quarantine-list' && $all && $value !== null) {
+            $this->error('Individual operations require --tenant; --all-tenants is for listing or batch maintenance.');
+
+            return 2;
+        }
+        if (in_array($this->operation, ['quarantine-reject', 'quarantine-rescan'], true) && $value === null) {
+            $this->error('A quarantine file identifier is required.');
+
+            return 2;
+        }
+        if ($this->operation !== 'quarantine-list' && ! $this->approved()) {
+            return 1;
+        }
+        $store = app(QuarantineStore::class);
+        switch ($this->operation) {
+            case 'quarantine-list':
+                $this->outputData($store->listing($tenant, $limit, $value, $all));
+
+                return 0;
+            case 'quarantine-inspect':
+                $results = $value === null ? $store->inspectPending($limit, 'console-operator', $tenant, $all) : [$store->inspect($value, $tenant, 'console-operator')];
+                $this->outputData(['inspections' => $results]);
+
+                return count(array_filter($results, fn ($row) => $row['status'] === 'manual_review' || $row['scanner'] === 'unavailable' || in_array('upload.scanner_unavailable', $row['inspection_issues'], true))) > 0 ? 1 : 0;
+            case 'quarantine-reject': case 'quarantine-rescan':
+                $this->outputData($store->review($value, $tenant, $this->operation === 'quarantine-reject' ? 'reject' : 'rescan', 'console-operator'));
+
+                return 0;
+            case 'quarantine-prune':
+                $this->outputData(['deleted' => $store->prune($limit, $tenant, $all)]);
+
+                return 0;
         }
 
         return 2;

@@ -14,6 +14,7 @@ use DevpuraShalin\Security\Contracts\IncidentStore;
 use DevpuraShalin\Security\Contracts\OutgoingDestinationPolicy;
 use DevpuraShalin\Security\Contracts\OutgoingTransport;
 use DevpuraShalin\Security\Contracts\ProcessRunner;
+use DevpuraShalin\Security\Contracts\QuarantineStore;
 use DevpuraShalin\Security\Contracts\RateClock;
 use DevpuraShalin\Security\Contracts\RateIdentityResolver;
 use DevpuraShalin\Security\Contracts\RateLimiter;
@@ -33,6 +34,7 @@ use DevpuraShalin\Security\Detectors\UploadDetector;
 use DevpuraShalin\Security\Engine\Registry;
 use DevpuraShalin\Security\Engine\Scorer;
 use DevpuraShalin\Security\Events\IncidentRecorded;
+use DevpuraShalin\Security\Files\DatabaseQuarantineStore;
 use DevpuraShalin\Security\Firewall\DatabaseFirewallStore;
 use DevpuraShalin\Security\Http\LaravelHttpTransport;
 use DevpuraShalin\Security\Http\SafeHttpClient;
@@ -51,6 +53,7 @@ use DevpuraShalin\Security\Services\DefaultTenantResolver;
 use DevpuraShalin\Security\Services\LaravelUserIdentityResolver;
 use DevpuraShalin\Security\Services\NotifyIncident;
 use DevpuraShalin\Security\Services\OperationalReporter;
+use DevpuraShalin\Security\Services\QuarantineSchedule;
 use DevpuraShalin\Security\Services\SymfonyProcessRunner;
 use DevpuraShalin\Security\Services\SystemClock;
 use DevpuraShalin\Security\Services\SystemDnsResolver;
@@ -58,6 +61,7 @@ use DevpuraShalin\Security\Webhooks\HmacWebhookVerifier;
 use DevpuraShalin\Security\Webhooks\SystemWebhookClock;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Middleware\AuthenticateWithBasicAuth;
+use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests;
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Routing\Events\RouteMatched;
@@ -69,6 +73,7 @@ final class SecurityServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        $this->app->bind(QuarantineStore::class, DatabaseQuarantineStore::class);
         $this->app->bind(RuntimeModeStore::class, DatabaseRuntimeModeStore::class);
         $this->app->bind(Clock::class, SystemClock::class);
         $this->app->singleton(OperationalReporter::class);
@@ -105,6 +110,7 @@ final class SecurityServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        $this->callAfterResolving(Schedule::class, fn (Schedule $schedule) => $this->app->make(QuarantineSchedule::class)->register($schedule));
         if (config('security.outgoing.enabled') && config('security.outgoing.laravel_macro')) {
             if (Http::hasMacro('securityShield')) {
                 throw new \LogicException('The protected HTTP macro name is already registered.');

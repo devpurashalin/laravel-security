@@ -5,9 +5,10 @@ declare(strict_types=1);
 namespace DevpuraShalin\Security\Detectors;
 
 use DevpuraShalin\Security\Contracts\Detector;
-use DevpuraShalin\Security\Contracts\UploadScanner;
 use DevpuraShalin\Security\Data\Finding;
 use DevpuraShalin\Security\Data\RequestContext;
+use DevpuraShalin\Security\Exceptions\ControlUnavailable;
+use DevpuraShalin\Security\Files\UploadInspector;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 final class UploadDetector implements Detector
@@ -17,88 +18,68 @@ final class UploadDetector implements Detector
         if (! config('security.uploads.enabled')) {
             return;
         }
+        $maximum = $this->limit('max_files', 10, 50);
+        $totalMaximum = $this->limit('max_total_bytes', 52428800, 1073741824);
+        $seconds = $this->limit('timeout', 10, 30);
+        $deadline = hrtime(true) / 1e9 + $seconds;
+        $stack = [[$context->request->files->all(), 0]];
         $files = [];
-        $all = $context->request->files->all();
-        array_walk_recursive($all, function ($file) use (&$files) {
-            if ($file instanceof UploadedFile) {
-                $files[] = $file;
-            }
-        });
-        if (count($files) > config('security.uploads.max_files')) {
-            yield new Finding('upload.count', 'upload', 100, 1, 'files', true);
+        $nodes = 0;
+        while ($stack !== []) {
+            [$value, $depth] = array_pop($stack);
+            if (++$nodes > 2048 || $depth > 16) {
+                yield new Finding('upload.structure', 'upload', 100, 1, 'files', true);
 
-            return;
+                return;
+            }
+            if (is_array($value)) {
+                foreach ($value as $child) {
+                    if (count($stack) + $nodes >= 2048) {
+                        yield new Finding('upload.structure', 'upload', 100, 1, 'files', true);
+
+                        return;
+                    }
+                    $stack[] = [$child, $depth + 1];
+                }
+            } elseif ($value instanceof UploadedFile) {
+                $files[] = $value;
+                if (count($files) > $maximum) {
+                    yield new Finding('upload.count', 'upload', 100, 1, 'files', true);
+
+                    return;
+                }
+            } elseif ($value !== null) {
+                yield new Finding('upload.structure', 'upload', 100, 1, 'files', true);
+
+                return;
+            }
         }
+        $total = 0;
         foreach ($files as $file) {
-            $name = $file->getClientOriginalName();
-            $extension = strtolower(pathinfo($name, PATHINFO_EXTENSION));
-            $allowed = config('security.uploads.allowed');
-            if (! $file->isValid() || $file->getSize() > config('security.uploads.max_bytes') || ! isset($allowed[$extension]) || preg_match('/[\x00-\x1f\\\\\/]|\.(?:php[0-9]?|phtml|phar|exe|sh)(?:\.|$)/i', $name)) {
-                yield new Finding('upload.metadata', 'upload', 100, 1, 'files', true);
+            // Known-size admission precedes expensive work; actual bytes are also bounded.
+            $size = $file->getSize();
+            if (! is_int($size) || $size < 0 || $size > $totalMaximum - $total) {
+                yield new Finding('upload.total_bytes', 'upload', 100, 1, 'files', true);
 
-                continue;
+                return;
             }
-            if (! in_array((new \finfo(FILEINFO_MIME_TYPE))->file($file->getPathname()), $allowed[$extension])) {
-                yield new Finding('upload.mime', 'upload', 100, 1, 'files', true);
+            $inspection = app(UploadInspector::class)->inspect($file, $deadline, $totalMaximum - $total);
+            $total += max($size, $inspection->bytes);
+            if ($inspection->status === 'manual_review' || $inspection->scanner->status === 'unavailable' || in_array('upload.scanner_unavailable', array_column($inspection->findings, 'rule'), true)) {
+                // Infrastructure failure is not a malware/risk accusation.
+                throw new ControlUnavailable('upload_inspection');
             }
-            $handle = fopen($file->getPathname(), 'rb');
-            if ($handle === false) {
-                throw new \RuntimeException('Cannot read upload signature.');
-            }
-            try {
-                $magic = fread($handle, 16);
-            } finally {
-                fclose($handle);
-            }
-            $signature = match ($extension) {
-                'png' => str_starts_with($magic, "\x89PNG\r\n\x1a\n"), 'jpg','jpeg' => str_starts_with($magic, "\xff\xd8\xff"), 'pdf' => str_starts_with($magic, '%PDF-'), default => true
-            };
-            if (! $signature) {
-                yield new Finding('upload.signature', 'upload', 100, 1, 'files', true);
-            }
-            if ($extension === 'zip') {
-                if (! class_exists(\ZipArchive::class)) {
-                    yield new Finding('upload.archive_unavailable', 'upload', 100, 1, 'files', true);
-
-                    continue;
-                }
-                $zip = new \ZipArchive;
-                if ($zip->open($file->getPathname()) !== true) {
-                    yield new Finding('upload.archive_invalid', 'upload', 100, 1, 'files', true);
-
-                    continue;
-                }
-                try {
-                    $unsafe = $zip->numFiles > config('security.uploads.archive_entries');
-                    $total = 0;
-                    for ($i = 0; $i < min($zip->numFiles, (int) config('security.uploads.archive_entries')); $i++) {
-                        $stat = $zip->statIndex($i);
-                        if ($stat === false) {
-                            $unsafe = true;
-                            break;
-                        }
-                        $total += $stat['size'];
-                        $zip->getExternalAttributesIndex($i, $opsys, $attributes);
-                        if ((($attributes >> 16) & 0170000) === 0120000) {
-                            $unsafe = true;
-                            break;
-                        }
-                        $name = str_replace('\\', '/', $stat['name']);
-                        if ($total > config('security.uploads.archive_bytes') || str_contains($name, '../') || str_starts_with($name, '/') || str_contains($name, ':') || preg_match('/\.(?:php[0-9]?|phtml|phar|exe|sh|zip|tar|gz)$/i', $name)) {
-                            $unsafe = true;
-                            break;
-                        }
-                    }
-                    if ($unsafe) {
-                        yield new Finding('upload.archive', 'upload', 100, 1, 'files', true);
-                    }
-                } finally {
-                    $zip->close();
-                }
-            }
-            if (app()->bound(UploadScanner::class) && app(UploadScanner::class)->scan($file) !== null) {
-                yield new Finding('upload.malware', 'malware', 100, 1, 'files', true);
-            }
+            yield from $inspection->findings;
         }
+    }
+
+    private function limit(string $name, int $default, int $maximum): int
+    {
+        $value = config('security.uploads.'.$name, $default);
+        if (! is_int($value) || $value < 1 || $value > $maximum) {
+            throw new ControlUnavailable('upload_policy');
+        }
+
+        return $value;
     }
 }

@@ -1,5 +1,10 @@
 <?php
 
+if (PHP_SAPI !== 'cli') {
+    http_response_code(404);
+    exit;
+}
+
 use DevpuraShalin\Security\Http\DnsRecordCollector;
 
 // Fixed, isolated worker: does not bootstrap Laravel or read application credentials.

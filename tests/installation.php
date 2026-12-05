@@ -1,11 +1,13 @@
 <?php
 
+use DevpuraShalin\Security\Contracts\QuarantineStore;
 use DevpuraShalin\Security\Contracts\RuntimeModeStore;
 use DevpuraShalin\Security\Firewall\Firewall;
 use DevpuraShalin\Security\Services\DatabaseRuntimeModeStore;
 use DevpuraShalin\Security\Services\State;
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 // Run against a disposable host app: php tests/installation.php /tmp/shield-fresh
 $path = $argv[1] ?? throw new RuntimeException('Application path required');
@@ -58,3 +60,37 @@ try {
     $app->make(RuntimeModeStore::class)->change(null, 'installation-verifier');
 }
 echo "Fresh installation durable mode recovery and enforcement passed.\n";
+
+// Exercise discovery, the new migration and authenticated private storage using
+// the host's real generated encryption key, rather than a mocked container.
+$app['config']->set('security.quarantine.enabled', true);
+$app['config']->set('security.uploads.allowed', ['txt' => ['text/plain']]);
+$quarantine = $app->make(QuarantineStore::class);
+$input = tempnam(sys_get_temp_dir(), 'shield-install-upload-');
+try {
+    file_put_contents($input, 'Controlled fresh-host private file.');
+    $upload = new UploadedFile($input, 'private-fixture.txt', null, UPLOAD_ERR_OK, true);
+    $record = $quarantine->stage($upload, 'installation-tenant', 'installation-verifier');
+    if ($record['status'] !== 'pending' || $record['releasable']) {
+        throw new RuntimeException('Fresh quarantine capture did not remain pending.');
+    }
+    $result = $quarantine->inspect($record['id'], 'installation-tenant', 'installation-verifier');
+    if ($result['status'] !== 'approved' || ! $result['releasable'] || $quarantine->find($record['id'], 'foreign-tenant') !== null) {
+        throw new RuntimeException('Fresh quarantine inspection or tenant isolation failed.');
+    }
+    $reader = $quarantine->openApproved($record['id'], 'installation-tenant', 'installation-verifier');
+    try {
+        if (stream_get_contents($reader->stream()) !== 'Controlled fresh-host private file.') {
+            throw new RuntimeException('Fresh quarantine private release changed content.');
+        }
+    } finally {
+        $reader->close();
+    }
+    $app['db']->table('security_quarantine')->where('id', $record['id'])->update(['expires' => 0]);
+    if ($quarantine->prune(1, 'installation-tenant') !== 1) {
+        throw new RuntimeException('Fresh quarantine retention cleanup failed.');
+    }
+} finally {
+    unlink($input);
+}
+echo "Fresh installation encrypted quarantine lifecycle and tenant isolation passed.\n";
