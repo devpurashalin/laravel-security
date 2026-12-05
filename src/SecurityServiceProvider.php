@@ -18,6 +18,7 @@ use DevpuraShalin\Security\Contracts\RateClock;
 use DevpuraShalin\Security\Contracts\RateIdentityResolver;
 use DevpuraShalin\Security\Contracts\RateLimiter;
 use DevpuraShalin\Security\Contracts\RequestPolicyResolver;
+use DevpuraShalin\Security\Contracts\RuntimeModeStore;
 use DevpuraShalin\Security\Contracts\TenantResolver;
 use DevpuraShalin\Security\Contracts\TimedProcessRunner;
 use DevpuraShalin\Security\Contracts\UserIdentityResolver;
@@ -44,6 +45,7 @@ use DevpuraShalin\Security\RateLimiting\DefaultRateIdentityResolver;
 use DevpuraShalin\Security\RateLimiting\SystemRateClock;
 use DevpuraShalin\Security\Services\AuthenticationListener;
 use DevpuraShalin\Security\Services\ConfiguredIncidentStore;
+use DevpuraShalin\Security\Services\DatabaseRuntimeModeStore;
 use DevpuraShalin\Security\Services\DefaultRequestPolicyResolver;
 use DevpuraShalin\Security\Services\DefaultTenantResolver;
 use DevpuraShalin\Security\Services\LaravelUserIdentityResolver;
@@ -67,6 +69,7 @@ final class SecurityServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        $this->app->bind(RuntimeModeStore::class, DatabaseRuntimeModeStore::class);
         $this->app->bind(Clock::class, SystemClock::class);
         $this->app->singleton(OperationalReporter::class);
         $this->app->bind(TimedProcessRunner::class, SymfonyProcessRunner::class);

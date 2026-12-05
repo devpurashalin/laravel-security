@@ -3,6 +3,7 @@
 return [
     'enabled' => env('SECURITY_ENABLED', true),
     'mode' => env('SECURITY_MODE', 'monitor'),
+    'runtime' => ['connection' => null], // Pin a central/autonomous connection when using tenant or host transactions.
     'emergency_disable' => env('SECURITY_EMERGENCY_DISABLE', false),
     'middleware' => true,
     'identity_middleware' => true,

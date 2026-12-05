@@ -6,8 +6,8 @@ All commands return meaningful status codes (0 success/clean, 1 rejected/failed/
 |---|---|
 | security:install | Idempotently publish configuration and migrations; does not migrate automatically. |
 | security:status | Enabled/mode/emergency/storage information. |
-| security:enable / disable | Confirmed shared-cache mode override to protect/disabled. |
-| security:mode [value] | Read or set disabled/monitor/protect/strict. |
+| security:enable / disable | Confirmed durable, versioned mode override to protect/disabled. |
+| security:mode [value] | Read or set disabled/monitor/protect/strict; optional --revision compare-and-set. |
 | security:audit / diagnose | Confirmed and unverified configuration findings with remediation. |
 | security:health | Actual cache write/read and optional incident DB connectivity; queue configuration name. |
 | security:block IP --seconds=900 | Confirm temporary IP restriction; seconds=0 is permanent cache state. |
@@ -23,7 +23,7 @@ All commands return meaningful status codes (0 success/clean, 1 rejected/failed/
 | security:integrity-scan | Compare current inventory; write change history; exit 1 for changes. |
 | security:dependencies-audit | Execute bounded `composer audit --locked --format=json`; nonzero on advisory/error. |
 
-Sensitive commands prompt unless `--force` is explicitly supplied. Scheduled workflows should specify appropriate confirmation policy; never automatically approve a new integrity baseline. Restriction keys and mode overrides are cache state; back them with trusted configuration and edge firewall controls where persistence is mandatory.
+Sensitive commands prompt unless `--force` is explicitly supplied. Scheduled workflows should specify appropriate confirmation policy; never automatically approve a new integrity baseline. Mode overrides and restrictions now have database authority; see runtime-modes.md and durable-firewall.md. Mode-history reads bounded version history; mode-reset explicitly restores configuration. Cache-clear retains its approved legacy mode-reset behavior and audits it. Edge controls remain necessary for infrastructure-served traffic.
 
 Example host scheduler entries:
 

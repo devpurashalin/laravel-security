@@ -2,11 +2,25 @@
 
 namespace DevpuraShalin\Security\Tests\Feature;
 
+use DevpuraShalin\Security\Contracts\RuntimeModeStore;
 use DevpuraShalin\Security\Services\State;
 use DevpuraShalin\Security\Tests\TestCase;
 
 final class CommandTest extends TestCase
 {
+    public function test_versioned_mode_commands_validate_and_reject_stale_administrative_updates(): void
+    {
+        $this->artisan('security:mode', ['value' => 'bad', '--force' => true])->assertExitCode(1);
+        $this->artisan('security:mode', ['value' => 'protect', '--revision' => '-1', '--force' => true])->assertExitCode(2);
+        $initial = app(RuntimeModeStore::class)->snapshot();
+        $this->artisan('security:mode', ['value' => 'protect', '--revision' => (string) $initial['revision'], '--force' => true, '--json' => true])->assertExitCode(0);
+        $this->artisan('security:mode', ['value' => 'disabled', '--revision' => (string) $initial['revision'], '--force' => true])->assertExitCode(1);
+        self::assertSame('protect', app(State::class)->mode());
+        $this->artisan('security:mode-history', ['--json' => true])->assertExitCode(0);
+        $this->artisan('security:mode-reset', ['--force' => true, '--json' => true])->assertExitCode(0);
+        self::assertSame('monitor', app(State::class)->mode());
+    }
+
     public function test_operational_commands_and_validation(): void
     {
         foreach (['health', 'incidents', 'report', 'rules', 'blocked', 'mode'] as $op) {

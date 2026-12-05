@@ -12,6 +12,7 @@ use DevpuraShalin\Security\Middleware\EnforceIdentity;
 use DevpuraShalin\Security\Services\ApplicationReporter;
 use DevpuraShalin\Security\Services\CredentialFingerprints;
 use DevpuraShalin\Security\Services\Redactor;
+use DevpuraShalin\Security\Services\State;
 use DevpuraShalin\Security\Tests\Fixtures\BasicIdentityController;
 use DevpuraShalin\Security\Tests\Fixtures\IdentityController;
 use DevpuraShalin\Security\Tests\Fixtures\IdentityUserProvider;
@@ -303,6 +304,9 @@ final class AuthenticatedIdentityTest extends TestCase
     {
         config(['security.mode' => 'protect']);
         app(FirewallStore::class)->snapshot();
+        // Warm both authoritative controls; retain the original zero-query and
+        // no-forced-user-resolution assertions for the actual public request.
+        app(State::class)->mode();
         DB::enableQueryLog();
         DB::flushQueryLog();
         try {

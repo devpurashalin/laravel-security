@@ -2310,7 +2310,7 @@
       "sources": [
         "master §9 / Outgoing HTTP and API Security / line 338"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Http/SafeHttpClient.php",
         "src/Http/StrictDestinationPolicy.php",
@@ -2328,9 +2328,10 @@
       ],
       "verification": [
         "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
-        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6.",
+        "Commit e9ce4d8b98cb12abd65f3cb2e2e4ac4dd6d2bff0: GitHub run 47470453340 passed all 34 jobs, including six real HTTP transport matrix jobs, both Larastan versions, all dependency audits, databases/Redis/installations. Remote coverage 370 tests / 1527 assertions, 91.40% (2180/2385)."
       ],
-      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification."
     },
     {
       "id": "HTTP-0002",
@@ -2338,7 +2339,7 @@
       "sources": [
         "master §9 / Outgoing HTTP and API Security / line 342"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Http/SafeHttpClient.php",
         "src/Http/StrictDestinationPolicy.php",
@@ -2356,9 +2357,10 @@
       ],
       "verification": [
         "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
-        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6.",
+        "Commit e9ce4d8b98cb12abd65f3cb2e2e4ac4dd6d2bff0: GitHub run 47470453340 passed all 34 jobs, including six real HTTP transport matrix jobs, both Larastan versions, all dependency audits, databases/Redis/installations. Remote coverage 370 tests / 1527 assertions, 91.40% (2180/2385)."
       ],
-      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification."
     },
     {
       "id": "HTTP-0003",
@@ -2366,7 +2368,7 @@
       "sources": [
         "master §9 / Outgoing HTTP and API Security / line 343"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Http/SafeHttpClient.php",
         "src/Http/StrictDestinationPolicy.php",
@@ -2384,9 +2386,10 @@
       ],
       "verification": [
         "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
-        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6.",
+        "Commit e9ce4d8b98cb12abd65f3cb2e2e4ac4dd6d2bff0: GitHub run 47470453340 passed all 34 jobs, including six real HTTP transport matrix jobs, both Larastan versions, all dependency audits, databases/Redis/installations. Remote coverage 370 tests / 1527 assertions, 91.40% (2180/2385)."
       ],
-      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification."
     },
     {
       "id": "HTTP-0004",
@@ -2394,7 +2397,7 @@
       "sources": [
         "master §9 / Outgoing HTTP and API Security / line 344"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Http/SafeHttpClient.php",
         "src/Http/StrictDestinationPolicy.php",
@@ -2412,9 +2415,10 @@
       ],
       "verification": [
         "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
-        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6.",
+        "Commit e9ce4d8b98cb12abd65f3cb2e2e4ac4dd6d2bff0: GitHub run 47470453340 passed all 34 jobs, including six real HTTP transport matrix jobs, both Larastan versions, all dependency audits, databases/Redis/installations. Remote coverage 370 tests / 1527 assertions, 91.40% (2180/2385)."
       ],
-      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification."
     },
     {
       "id": "HTTP-0005",
@@ -2423,7 +2427,7 @@
         "master §9 / Outgoing HTTP and API Security / line 345",
         "final §10 / Outgoing HTTP Security / line 388"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Http/SafeHttpClient.php",
         "src/Http/StrictDestinationPolicy.php",
@@ -2441,9 +2445,10 @@
       ],
       "verification": [
         "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
-        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6.",
+        "Commit e9ce4d8b98cb12abd65f3cb2e2e4ac4dd6d2bff0: GitHub run 47470453340 passed all 34 jobs, including six real HTTP transport matrix jobs, both Larastan versions, all dependency audits, databases/Redis/installations. Remote coverage 370 tests / 1527 assertions, 91.40% (2180/2385)."
       ],
-      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification."
     },
     {
       "id": "HTTP-0006",
@@ -2451,7 +2456,7 @@
       "sources": [
         "master §9 / Outgoing HTTP and API Security / line 346"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Http/SafeHttpClient.php",
         "src/Http/StrictDestinationPolicy.php",
@@ -2469,9 +2474,10 @@
       ],
       "verification": [
         "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
-        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6.",
+        "Commit e9ce4d8b98cb12abd65f3cb2e2e4ac4dd6d2bff0: GitHub run 47470453340 passed all 34 jobs, including six real HTTP transport matrix jobs, both Larastan versions, all dependency audits, databases/Redis/installations. Remote coverage 370 tests / 1527 assertions, 91.40% (2180/2385)."
       ],
-      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification."
     },
     {
       "id": "HTTP-0007",
@@ -2480,7 +2486,7 @@
         "master §9 / Outgoing HTTP and API Security / line 347",
         "final §10 / Outgoing HTTP Security / line 392"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Http/SafeHttpClient.php",
         "src/Http/StrictDestinationPolicy.php",
@@ -2498,9 +2504,10 @@
       ],
       "verification": [
         "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
-        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6.",
+        "Commit e9ce4d8b98cb12abd65f3cb2e2e4ac4dd6d2bff0: GitHub run 47470453340 passed all 34 jobs, including six real HTTP transport matrix jobs, both Larastan versions, all dependency audits, databases/Redis/installations. Remote coverage 370 tests / 1527 assertions, 91.40% (2180/2385)."
       ],
-      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification."
     },
     {
       "id": "HTTP-0008",
@@ -2508,7 +2515,7 @@
       "sources": [
         "master §9 / Outgoing HTTP and API Security / line 348"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Http/SafeHttpClient.php",
         "src/Http/StrictDestinationPolicy.php",
@@ -2526,9 +2533,10 @@
       ],
       "verification": [
         "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
-        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6.",
+        "Commit e9ce4d8b98cb12abd65f3cb2e2e4ac4dd6d2bff0: GitHub run 47470453340 passed all 34 jobs, including six real HTTP transport matrix jobs, both Larastan versions, all dependency audits, databases/Redis/installations. Remote coverage 370 tests / 1527 assertions, 91.40% (2180/2385)."
       ],
-      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification."
     },
     {
       "id": "HTTP-0009",
@@ -2536,7 +2544,7 @@
       "sources": [
         "master §9 / Outgoing HTTP and API Security / line 349"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Http/SafeHttpClient.php",
         "src/Http/StrictDestinationPolicy.php",
@@ -2554,9 +2562,10 @@
       ],
       "verification": [
         "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
-        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6.",
+        "Commit e9ce4d8b98cb12abd65f3cb2e2e4ac4dd6d2bff0: GitHub run 47470453340 passed all 34 jobs, including six real HTTP transport matrix jobs, both Larastan versions, all dependency audits, databases/Redis/installations. Remote coverage 370 tests / 1527 assertions, 91.40% (2180/2385)."
       ],
-      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification."
     },
     {
       "id": "HTTP-0010",
@@ -2576,7 +2585,7 @@
       "sources": [
         "master §9 / Outgoing HTTP and API Security / line 351"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Http/SafeHttpClient.php",
         "src/Http/StrictDestinationPolicy.php",
@@ -2594,9 +2603,10 @@
       ],
       "verification": [
         "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
-        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6.",
+        "Commit e9ce4d8b98cb12abd65f3cb2e2e4ac4dd6d2bff0: GitHub run 47470453340 passed all 34 jobs, including six real HTTP transport matrix jobs, both Larastan versions, all dependency audits, databases/Redis/installations. Remote coverage 370 tests / 1527 assertions, 91.40% (2180/2385)."
       ],
-      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification."
     },
     {
       "id": "HTTP-0012",
@@ -2604,7 +2614,7 @@
       "sources": [
         "master §9 / Outgoing HTTP and API Security / line 352"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Http/SafeHttpClient.php",
         "src/Http/StrictDestinationPolicy.php",
@@ -2622,9 +2632,10 @@
       ],
       "verification": [
         "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
-        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6.",
+        "Commit e9ce4d8b98cb12abd65f3cb2e2e4ac4dd6d2bff0: GitHub run 47470453340 passed all 34 jobs, including six real HTTP transport matrix jobs, both Larastan versions, all dependency audits, databases/Redis/installations. Remote coverage 370 tests / 1527 assertions, 91.40% (2180/2385)."
       ],
-      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification."
     },
     {
       "id": "HTTP-0013",
@@ -2632,7 +2643,7 @@
       "sources": [
         "master §9 / Outgoing HTTP and API Security / line 354"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Http/SafeHttpClient.php",
         "src/Http/StrictDestinationPolicy.php",
@@ -2650,9 +2661,10 @@
       ],
       "verification": [
         "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
-        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6.",
+        "Commit e9ce4d8b98cb12abd65f3cb2e2e4ac4dd6d2bff0: GitHub run 47470453340 passed all 34 jobs, including six real HTTP transport matrix jobs, both Larastan versions, all dependency audits, databases/Redis/installations. Remote coverage 370 tests / 1527 assertions, 91.40% (2180/2385)."
       ],
-      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification."
     },
     {
       "id": "HTTP-0014",
@@ -2660,7 +2672,7 @@
       "sources": [
         "master §9 / Outgoing HTTP and API Security / line 356"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Http/SafeHttpClient.php",
         "src/Http/StrictDestinationPolicy.php",
@@ -2678,9 +2690,10 @@
       ],
       "verification": [
         "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
-        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6.",
+        "Commit e9ce4d8b98cb12abd65f3cb2e2e4ac4dd6d2bff0: GitHub run 47470453340 passed all 34 jobs, including six real HTTP transport matrix jobs, both Larastan versions, all dependency audits, databases/Redis/installations. Remote coverage 370 tests / 1527 assertions, 91.40% (2180/2385)."
       ],
-      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification."
     },
     {
       "id": "DET-0087",
@@ -2877,11 +2890,28 @@
       "sources": [
         "master §11 / Security Operating Modes / line 393"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Services/State.php",
+        "src/Services/DatabaseRuntimeModeStore.php",
+        "src/Contracts/RuntimeModeStore.php",
+        "src/Commands/SecurityCommand.php",
+        "database/migrations/2026_12_05_000004_create_security_runtime_modes.php",
+        "docs/runtime-modes.md"
+      ],
+      "tests": [
+        "tests/Security/RuntimeModeTest.php",
+        "tests/Integration/RuntimeModeConcurrencyTest.php",
+        "tests/Feature/CommandTest.php",
+        "tests/Feature/MiddlewareTest.php",
+        "tests/Security/EnforcementBoundaryTest.php",
+        "tests/installation.php"
+      ],
+      "verification": [
+        "Final complete local suite: 391 tests / 6818 assertions, zero skips/warnings/risky/deprecations; 91.34% (2289/2506). Real PostgreSQL/Redis competing administrators, cache eviction, authenticated snapshot tampering/expiry/rollback, autonomous connection, atomic audit rollback and bounded mode history executed. Both fresh Laravel 12/13 hosts passed actual recovered Protect enforcement. Focused original/new regressions: 47 tests / 203 assertions; zero-error Larastan.",
+        "Final sequential MySQL/PostgreSQL each: 365 ordinary tests / 1257 assertions plus 5 required shared-storage concurrency tests / 129 assertions. Final fresh-host smoke checks and strict validation/live audit/fresh-cache Pint/zero-error Larastan passed."
+      ],
+      "limitations": "Mode authority only; full versioned rule/tenant policy management remains separate. Warm reads query no database; cold/expired five-second snapshots require authority. Central autonomous connection needed under host transactions/tenant connection switching. Explicit global exceptions and emergency Monitor remain application-owned. Legacy import requires prior unique prefixes and coordinated old-worker shutdown. Remote mode verification pending."
     },
     {
       "id": "CORE-0040",
@@ -2889,11 +2919,28 @@
       "sources": [
         "master §11 / Strict / line 411"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Services/State.php",
+        "src/Services/DatabaseRuntimeModeStore.php",
+        "src/Contracts/RuntimeModeStore.php",
+        "src/Commands/SecurityCommand.php",
+        "database/migrations/2026_12_05_000004_create_security_runtime_modes.php",
+        "docs/runtime-modes.md"
+      ],
+      "tests": [
+        "tests/Security/RuntimeModeTest.php",
+        "tests/Integration/RuntimeModeConcurrencyTest.php",
+        "tests/Feature/CommandTest.php",
+        "tests/Feature/MiddlewareTest.php",
+        "tests/Security/EnforcementBoundaryTest.php",
+        "tests/installation.php"
+      ],
+      "verification": [
+        "Final complete local suite: 391 tests / 6818 assertions, zero skips/warnings/risky/deprecations; 91.34% (2289/2506). Real PostgreSQL/Redis competing administrators, cache eviction, authenticated snapshot tampering/expiry/rollback, autonomous connection, atomic audit rollback and bounded mode history executed. Both fresh Laravel 12/13 hosts passed actual recovered Protect enforcement. Focused original/new regressions: 47 tests / 203 assertions; zero-error Larastan.",
+        "Final sequential MySQL/PostgreSQL each: 365 ordinary tests / 1257 assertions plus 5 required shared-storage concurrency tests / 129 assertions. Final fresh-host smoke checks and strict validation/live audit/fresh-cache Pint/zero-error Larastan passed."
+      ],
+      "limitations": "Mode authority only; full versioned rule/tenant policy management remains separate. Warm reads query no database; cold/expired five-second snapshots require authority. Central autonomous connection needed under host transactions/tenant connection switching. Explicit global exceptions and emergency Monitor remain application-owned. Legacy import requires prior unique prefixes and coordinated old-worker shutdown. Remote mode verification pending."
     },
     {
       "id": "CORE-0041",
@@ -5975,11 +6022,28 @@
       "sources": [
         "master §23 / Configuration System / line 833"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Services/State.php",
+        "src/Services/DatabaseRuntimeModeStore.php",
+        "src/Contracts/RuntimeModeStore.php",
+        "src/Commands/SecurityCommand.php",
+        "database/migrations/2026_12_05_000004_create_security_runtime_modes.php",
+        "docs/runtime-modes.md"
+      ],
+      "tests": [
+        "tests/Security/RuntimeModeTest.php",
+        "tests/Integration/RuntimeModeConcurrencyTest.php",
+        "tests/Feature/CommandTest.php",
+        "tests/Feature/MiddlewareTest.php",
+        "tests/Security/EnforcementBoundaryTest.php",
+        "tests/installation.php"
+      ],
+      "verification": [
+        "Final complete local suite: 391 tests / 6818 assertions, zero skips/warnings/risky/deprecations; 91.34% (2289/2506). Real PostgreSQL/Redis competing administrators, cache eviction, authenticated snapshot tampering/expiry/rollback, autonomous connection, atomic audit rollback and bounded mode history executed. Both fresh Laravel 12/13 hosts passed actual recovered Protect enforcement. Focused original/new regressions: 47 tests / 203 assertions; zero-error Larastan.",
+        "Final sequential MySQL/PostgreSQL each: 365 ordinary tests / 1257 assertions plus 5 required shared-storage concurrency tests / 129 assertions. Final fresh-host smoke checks and strict validation/live audit/fresh-cache Pint/zero-error Larastan passed."
+      ],
+      "limitations": "Mode authority only; full versioned rule/tenant policy management remains separate. Warm reads query no database; cold/expired five-second snapshots require authority. Central autonomous connection needed under host transactions/tenant connection switching. Explicit global exceptions and emergency Monitor remain application-owned. Legacy import requires prior unique prefixes and coordinated old-worker shutdown. Remote mode verification pending."
     },
     {
       "id": "CORE-0052",
@@ -10686,11 +10750,28 @@
       "sources": [
         "final §6 / Advanced Threat Scoring / line 245"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Services/State.php",
+        "src/Services/DatabaseRuntimeModeStore.php",
+        "src/Contracts/RuntimeModeStore.php",
+        "src/Commands/SecurityCommand.php",
+        "database/migrations/2026_12_05_000004_create_security_runtime_modes.php",
+        "docs/runtime-modes.md"
+      ],
+      "tests": [
+        "tests/Security/RuntimeModeTest.php",
+        "tests/Integration/RuntimeModeConcurrencyTest.php",
+        "tests/Feature/CommandTest.php",
+        "tests/Feature/MiddlewareTest.php",
+        "tests/Security/EnforcementBoundaryTest.php",
+        "tests/installation.php"
+      ],
+      "verification": [
+        "Final complete local suite: 391 tests / 6818 assertions, zero skips/warnings/risky/deprecations; 91.34% (2289/2506). Real PostgreSQL/Redis competing administrators, cache eviction, authenticated snapshot tampering/expiry/rollback, autonomous connection, atomic audit rollback and bounded mode history executed. Both fresh Laravel 12/13 hosts passed actual recovered Protect enforcement. Focused original/new regressions: 47 tests / 203 assertions; zero-error Larastan.",
+        "Final sequential MySQL/PostgreSQL each: 365 ordinary tests / 1257 assertions plus 5 required shared-storage concurrency tests / 129 assertions. Final fresh-host smoke checks and strict validation/live audit/fresh-cache Pint/zero-error Larastan passed."
+      ],
+      "limitations": "Mode authority only; full versioned rule/tenant policy management remains separate. Warm reads query no database; cold/expired five-second snapshots require authority. Central autonomous connection needed under host transactions/tenant connection switching. Explicit global exceptions and emergency Monitor remain application-owned. Legacy import requires prior unique prefixes and coordinated old-worker shutdown. Remote mode verification pending."
     },
     {
       "id": "DET-0169",
@@ -11992,7 +12073,7 @@
       "sources": [
         "final §10 / Outgoing HTTP Security / line 378"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Http/SafeHttpClient.php",
         "src/Http/StrictDestinationPolicy.php",
@@ -12010,9 +12091,10 @@
       ],
       "verification": [
         "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
-        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6.",
+        "Commit e9ce4d8b98cb12abd65f3cb2e2e4ac4dd6d2bff0: GitHub run 47470453340 passed all 34 jobs, including six real HTTP transport matrix jobs, both Larastan versions, all dependency audits, databases/Redis/installations. Remote coverage 370 tests / 1527 assertions, 91.40% (2180/2385)."
       ],
-      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification."
     },
     {
       "id": "HTTP-0030",
@@ -12020,7 +12102,7 @@
       "sources": [
         "final §10 / Outgoing HTTP Security / line 382"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Http/SafeHttpClient.php",
         "src/Http/StrictDestinationPolicy.php",
@@ -12038,9 +12120,10 @@
       ],
       "verification": [
         "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
-        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6.",
+        "Commit e9ce4d8b98cb12abd65f3cb2e2e4ac4dd6d2bff0: GitHub run 47470453340 passed all 34 jobs, including six real HTTP transport matrix jobs, both Larastan versions, all dependency audits, databases/Redis/installations. Remote coverage 370 tests / 1527 assertions, 91.40% (2180/2385)."
       ],
-      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification."
     },
     {
       "id": "HTTP-0031",
@@ -12048,7 +12131,7 @@
       "sources": [
         "final §10 / Outgoing HTTP Security / line 383"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Http/SafeHttpClient.php",
         "src/Http/StrictDestinationPolicy.php",
@@ -12066,9 +12149,10 @@
       ],
       "verification": [
         "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
-        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6.",
+        "Commit e9ce4d8b98cb12abd65f3cb2e2e4ac4dd6d2bff0: GitHub run 47470453340 passed all 34 jobs, including six real HTTP transport matrix jobs, both Larastan versions, all dependency audits, databases/Redis/installations. Remote coverage 370 tests / 1527 assertions, 91.40% (2180/2385)."
       ],
-      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification."
     },
     {
       "id": "HTTP-0032",
@@ -12076,7 +12160,7 @@
       "sources": [
         "final §10 / Outgoing HTTP Security / line 384"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Http/SafeHttpClient.php",
         "src/Http/StrictDestinationPolicy.php",
@@ -12094,9 +12178,10 @@
       ],
       "verification": [
         "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
-        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6.",
+        "Commit e9ce4d8b98cb12abd65f3cb2e2e4ac4dd6d2bff0: GitHub run 47470453340 passed all 34 jobs, including six real HTTP transport matrix jobs, both Larastan versions, all dependency audits, databases/Redis/installations. Remote coverage 370 tests / 1527 assertions, 91.40% (2180/2385)."
       ],
-      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification."
     },
     {
       "id": "HTTP-0033",
@@ -12104,7 +12189,7 @@
       "sources": [
         "final §10 / Outgoing HTTP Security / line 385"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Http/SafeHttpClient.php",
         "src/Http/StrictDestinationPolicy.php",
@@ -12122,9 +12207,10 @@
       ],
       "verification": [
         "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
-        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6.",
+        "Commit e9ce4d8b98cb12abd65f3cb2e2e4ac4dd6d2bff0: GitHub run 47470453340 passed all 34 jobs, including six real HTTP transport matrix jobs, both Larastan versions, all dependency audits, databases/Redis/installations. Remote coverage 370 tests / 1527 assertions, 91.40% (2180/2385)."
       ],
-      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification."
     },
     {
       "id": "HTTP-0034",
@@ -12132,7 +12218,7 @@
       "sources": [
         "final §10 / Outgoing HTTP Security / line 386"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Http/SafeHttpClient.php",
         "src/Http/StrictDestinationPolicy.php",
@@ -12150,9 +12236,10 @@
       ],
       "verification": [
         "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
-        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6.",
+        "Commit e9ce4d8b98cb12abd65f3cb2e2e4ac4dd6d2bff0: GitHub run 47470453340 passed all 34 jobs, including six real HTTP transport matrix jobs, both Larastan versions, all dependency audits, databases/Redis/installations. Remote coverage 370 tests / 1527 assertions, 91.40% (2180/2385)."
       ],
-      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification."
     },
     {
       "id": "HTTP-0035",
@@ -12160,7 +12247,7 @@
       "sources": [
         "final §10 / Outgoing HTTP Security / line 387"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Http/SafeHttpClient.php",
         "src/Http/StrictDestinationPolicy.php",
@@ -12178,9 +12265,10 @@
       ],
       "verification": [
         "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
-        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6.",
+        "Commit e9ce4d8b98cb12abd65f3cb2e2e4ac4dd6d2bff0: GitHub run 47470453340 passed all 34 jobs, including six real HTTP transport matrix jobs, both Larastan versions, all dependency audits, databases/Redis/installations. Remote coverage 370 tests / 1527 assertions, 91.40% (2180/2385)."
       ],
-      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification."
     },
     {
       "id": "HTTP-0036",
@@ -12188,7 +12276,7 @@
       "sources": [
         "final §10 / Outgoing HTTP Security / line 389"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Http/SafeHttpClient.php",
         "src/Http/StrictDestinationPolicy.php",
@@ -12206,9 +12294,10 @@
       ],
       "verification": [
         "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
-        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6.",
+        "Commit e9ce4d8b98cb12abd65f3cb2e2e4ac4dd6d2bff0: GitHub run 47470453340 passed all 34 jobs, including six real HTTP transport matrix jobs, both Larastan versions, all dependency audits, databases/Redis/installations. Remote coverage 370 tests / 1527 assertions, 91.40% (2180/2385)."
       ],
-      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification."
     },
     {
       "id": "HTTP-0037",
@@ -12216,7 +12305,7 @@
       "sources": [
         "final §10 / Outgoing HTTP Security / line 390"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Http/SafeHttpClient.php",
         "src/Http/StrictDestinationPolicy.php",
@@ -12234,9 +12323,10 @@
       ],
       "verification": [
         "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
-        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6.",
+        "Commit e9ce4d8b98cb12abd65f3cb2e2e4ac4dd6d2bff0: GitHub run 47470453340 passed all 34 jobs, including six real HTTP transport matrix jobs, both Larastan versions, all dependency audits, databases/Redis/installations. Remote coverage 370 tests / 1527 assertions, 91.40% (2180/2385)."
       ],
-      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification."
     },
     {
       "id": "HTTP-0038",
@@ -12244,7 +12334,7 @@
       "sources": [
         "final §10 / Outgoing HTTP Security / line 391"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Http/SafeHttpClient.php",
         "src/Http/StrictDestinationPolicy.php",
@@ -12262,9 +12352,10 @@
       ],
       "verification": [
         "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
-        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6.",
+        "Commit e9ce4d8b98cb12abd65f3cb2e2e4ac4dd6d2bff0: GitHub run 47470453340 passed all 34 jobs, including six real HTTP transport matrix jobs, both Larastan versions, all dependency audits, databases/Redis/installations. Remote coverage 370 tests / 1527 assertions, 91.40% (2180/2385)."
       ],
-      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification."
     },
     {
       "id": "HTTP-0039",
@@ -12272,7 +12363,7 @@
       "sources": [
         "final §10 / Outgoing HTTP Security / line 393"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Http/SafeHttpClient.php",
         "src/Http/StrictDestinationPolicy.php",
@@ -12290,9 +12381,10 @@
       ],
       "verification": [
         "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
-        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6.",
+        "Commit e9ce4d8b98cb12abd65f3cb2e2e4ac4dd6d2bff0: GitHub run 47470453340 passed all 34 jobs, including six real HTTP transport matrix jobs, both Larastan versions, all dependency audits, databases/Redis/installations. Remote coverage 370 tests / 1527 assertions, 91.40% (2180/2385)."
       ],
-      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification."
     },
     {
       "id": "HTTP-0040",
@@ -12300,7 +12392,7 @@
       "sources": [
         "final §10 / Outgoing HTTP Security / line 394"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Http/SafeHttpClient.php",
         "src/Http/StrictDestinationPolicy.php",
@@ -12318,9 +12410,10 @@
       ],
       "verification": [
         "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
-        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6.",
+        "Commit e9ce4d8b98cb12abd65f3cb2e2e4ac4dd6d2bff0: GitHub run 47470453340 passed all 34 jobs, including six real HTTP transport matrix jobs, both Larastan versions, all dependency audits, databases/Redis/installations. Remote coverage 370 tests / 1527 assertions, 91.40% (2180/2385)."
       ],
-      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification."
     },
     {
       "id": "HTTP-0041",
@@ -12328,7 +12421,7 @@
       "sources": [
         "final §10 / Outgoing HTTP Security / line 395"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Http/SafeHttpClient.php",
         "src/Http/StrictDestinationPolicy.php",
@@ -12346,9 +12439,10 @@
       ],
       "verification": [
         "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
-        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6.",
+        "Commit e9ce4d8b98cb12abd65f3cb2e2e4ac4dd6d2bff0: GitHub run 47470453340 passed all 34 jobs, including six real HTTP transport matrix jobs, both Larastan versions, all dependency audits, databases/Redis/installations. Remote coverage 370 tests / 1527 assertions, 91.40% (2180/2385)."
       ],
-      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification."
     },
     {
       "id": "HTTP-0042",
@@ -12356,7 +12450,7 @@
       "sources": [
         "final §10 / Outgoing HTTP Security / line 396"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Http/SafeHttpClient.php",
         "src/Http/StrictDestinationPolicy.php",
@@ -12374,9 +12468,10 @@
       ],
       "verification": [
         "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
-        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6.",
+        "Commit e9ce4d8b98cb12abd65f3cb2e2e4ac4dd6d2bff0: GitHub run 47470453340 passed all 34 jobs, including six real HTTP transport matrix jobs, both Larastan versions, all dependency audits, databases/Redis/installations. Remote coverage 370 tests / 1527 assertions, 91.40% (2180/2385)."
       ],
-      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification."
     },
     {
       "id": "HTTP-0043",
@@ -12384,7 +12479,7 @@
       "sources": [
         "final §10 / Outgoing HTTP Security / line 397"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Http/SafeHttpClient.php",
         "src/Http/StrictDestinationPolicy.php",
@@ -12402,9 +12497,10 @@
       ],
       "verification": [
         "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
-        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6.",
+        "Commit e9ce4d8b98cb12abd65f3cb2e2e4ac4dd6d2bff0: GitHub run 47470453340 passed all 34 jobs, including six real HTTP transport matrix jobs, both Larastan versions, all dependency audits, databases/Redis/installations. Remote coverage 370 tests / 1527 assertions, 91.40% (2180/2385)."
       ],
-      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification."
     },
     {
       "id": "HTTP-0044",
@@ -12412,7 +12508,7 @@
       "sources": [
         "final §10 / Outgoing HTTP Security / line 399"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Http/SafeHttpClient.php",
         "src/Http/StrictDestinationPolicy.php",
@@ -12430,9 +12526,10 @@
       ],
       "verification": [
         "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
-        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6.",
+        "Commit e9ce4d8b98cb12abd65f3cb2e2e4ac4dd6d2bff0: GitHub run 47470453340 passed all 34 jobs, including six real HTTP transport matrix jobs, both Larastan versions, all dependency audits, databases/Redis/installations. Remote coverage 370 tests / 1527 assertions, 91.40% (2180/2385)."
       ],
-      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification."
     },
     {
       "id": "HTTP-0045",
@@ -12440,7 +12537,7 @@
       "sources": [
         "final §10 / Outgoing HTTP Security / line 401"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Http/SafeHttpClient.php",
         "src/Http/StrictDestinationPolicy.php",
@@ -12458,9 +12555,10 @@
       ],
       "verification": [
         "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
-        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6.",
+        "Commit e9ce4d8b98cb12abd65f3cb2e2e4ac4dd6d2bff0: GitHub run 47470453340 passed all 34 jobs, including six real HTTP transport matrix jobs, both Larastan versions, all dependency audits, databases/Redis/installations. Remote coverage 370 tests / 1527 assertions, 91.40% (2180/2385)."
       ],
-      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification."
     },
     {
       "id": "FILE-0017",
@@ -16133,11 +16231,28 @@
       "sources": [
         "final §24 / Artisan Commands and Scheduling / line 966"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Services/State.php",
+        "src/Services/DatabaseRuntimeModeStore.php",
+        "src/Contracts/RuntimeModeStore.php",
+        "src/Commands/SecurityCommand.php",
+        "database/migrations/2026_12_05_000004_create_security_runtime_modes.php",
+        "docs/runtime-modes.md"
+      ],
+      "tests": [
+        "tests/Security/RuntimeModeTest.php",
+        "tests/Integration/RuntimeModeConcurrencyTest.php",
+        "tests/Feature/CommandTest.php",
+        "tests/Feature/MiddlewareTest.php",
+        "tests/Security/EnforcementBoundaryTest.php",
+        "tests/installation.php"
+      ],
+      "verification": [
+        "Final complete local suite: 391 tests / 6818 assertions, zero skips/warnings/risky/deprecations; 91.34% (2289/2506). Real PostgreSQL/Redis competing administrators, cache eviction, authenticated snapshot tampering/expiry/rollback, autonomous connection, atomic audit rollback and bounded mode history executed. Both fresh Laravel 12/13 hosts passed actual recovered Protect enforcement. Focused original/new regressions: 47 tests / 203 assertions; zero-error Larastan.",
+        "Final sequential MySQL/PostgreSQL each: 365 ordinary tests / 1257 assertions plus 5 required shared-storage concurrency tests / 129 assertions. Final fresh-host smoke checks and strict validation/live audit/fresh-cache Pint/zero-error Larastan passed."
+      ],
+      "limitations": "Mode authority only; full versioned rule/tenant policy management remains separate. Warm reads query no database; cold/expired five-second snapshots require authority. Central autonomous connection needed under host transactions/tenant connection switching. Explicit global exceptions and emergency Monitor remain application-owned. Legacy import requires prior unique prefixes and coordinated old-worker shutdown. Remote mode verification pending."
     },
     {
       "id": "CORE-0113",
@@ -16409,11 +16524,28 @@
       "sources": [
         "final §25 / Configuration and Safe Defaults / line 1003"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Services/State.php",
+        "src/Services/DatabaseRuntimeModeStore.php",
+        "src/Contracts/RuntimeModeStore.php",
+        "src/Commands/SecurityCommand.php",
+        "database/migrations/2026_12_05_000004_create_security_runtime_modes.php",
+        "docs/runtime-modes.md"
+      ],
+      "tests": [
+        "tests/Security/RuntimeModeTest.php",
+        "tests/Integration/RuntimeModeConcurrencyTest.php",
+        "tests/Feature/CommandTest.php",
+        "tests/Feature/MiddlewareTest.php",
+        "tests/Security/EnforcementBoundaryTest.php",
+        "tests/installation.php"
+      ],
+      "verification": [
+        "Final complete local suite: 391 tests / 6818 assertions, zero skips/warnings/risky/deprecations; 91.34% (2289/2506). Real PostgreSQL/Redis competing administrators, cache eviction, authenticated snapshot tampering/expiry/rollback, autonomous connection, atomic audit rollback and bounded mode history executed. Both fresh Laravel 12/13 hosts passed actual recovered Protect enforcement. Focused original/new regressions: 47 tests / 203 assertions; zero-error Larastan.",
+        "Final sequential MySQL/PostgreSQL each: 365 ordinary tests / 1257 assertions plus 5 required shared-storage concurrency tests / 129 assertions. Final fresh-host smoke checks and strict validation/live audit/fresh-cache Pint/zero-error Larastan passed."
+      ],
+      "limitations": "Mode authority only; full versioned rule/tenant policy management remains separate. Warm reads query no database; cold/expired five-second snapshots require authority. Central autonomous connection needed under host transactions/tenant connection switching. Explicit global exceptions and emergency Monitor remain application-owned. Legacy import requires prior unique prefixes and coordinated old-worker shutdown. Remote mode verification pending."
     },
     {
       "id": "CORE-0136",

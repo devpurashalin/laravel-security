@@ -1,6 +1,8 @@
 <?php
 
+use DevpuraShalin\Security\Contracts\RuntimeModeStore;
 use DevpuraShalin\Security\Firewall\Firewall;
+use DevpuraShalin\Security\Services\DatabaseRuntimeModeStore;
 use DevpuraShalin\Security\Services\State;
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Http\Request;
@@ -38,3 +40,21 @@ try {
     $firewall->unblock('ip', '198.51.100.50');
 }
 echo "Fresh installation durable firewall smoke check passed.\n";
+
+$app['config']->set('security.mode', 'monitor');
+$state->setMode('protect');
+try {
+    $state->cache()->forget($app->make(DatabaseRuntimeModeStore::class)->cacheKey());
+    if ($app->make(State::class)->mode() !== 'protect') {
+        throw new RuntimeException('Durable runtime mode did not survive snapshot eviction.');
+    }
+    $request = Request::create('https://localhost/.env');
+    $response = $kernel->handle($request);
+    if ($response->getStatusCode() !== 403) {
+        throw new RuntimeException('Recovered Protect mode did not enforce in the actual host.');
+    }
+    $kernel->terminate($request, $response);
+} finally {
+    $app->make(RuntimeModeStore::class)->change(null, 'installation-verifier');
+}
+echo "Fresh installation durable mode recovery and enforcement passed.\n";

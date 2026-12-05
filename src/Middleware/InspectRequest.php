@@ -150,7 +150,7 @@ final class InspectRequest
             if ($fallback !== null) {
                 return $fallback;
             }
-            if (config('security.failure') === 'closed' && ! config('security.emergency_disable')) {
+            if ((config('security.failure') === 'closed' || ($e instanceof ControlUnavailable && $e->control === 'mode')) && ! config('security.emergency_disable') && ! $request->attributes->get('_shield_exempt')) {
                 return new Response('Security service unavailable.', 503, ['Retry-After' => '60']);
             }
         }
@@ -342,6 +342,8 @@ final class InspectRequest
             $mode = config('security.emergency_disable') ? 'monitor' : ($global['mode'] ?? $request->attributes->get('_shield_effective_mode', config('security.mode')));
             foreach (config('security.except', []) as $pattern) {
                 if (PathMatcher::matches($pattern, $context->path)) {
+                    $request->attributes->set('_shield_exempt', true);
+
                     return null;
                 }
             }

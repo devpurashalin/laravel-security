@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace DevpuraShalin\Security\Services;
 
 use DevpuraShalin\Security\Contracts\RateLimiter;
+use DevpuraShalin\Security\Contracts\RuntimeModeStore;
 use DevpuraShalin\Security\Exceptions\ControlUnavailable;
 use Illuminate\Cache\RedisStore;
 use Illuminate\Contracts\Cache\LockProvider;
@@ -39,14 +40,14 @@ final class State
     public function mode(): string
     {
         try {
-            $mode = $this->read($this->key('mode'), config('security.mode'));
+            $mode = app(RuntimeModeStore::class)->snapshot()['mode'] ?? config('security.mode');
             if (! in_array($mode, ['disabled', 'monitor', 'protect', 'strict'], true)) {
                 throw new \UnexpectedValueException('Invalid mode state.');
             }
 
             return $mode;
         } catch (\Throwable $e) {
-            throw new ControlUnavailable('cache', $e);
+            throw new ControlUnavailable('mode', $e);
         }
     }
 
@@ -54,7 +55,8 @@ final class State
     {
         if (! in_array($mode, ['disabled', 'monitor', 'protect', 'strict'])) {
             throw new \InvalidArgumentException('Invalid security mode');
-        } $this->cache()->forever($this->key('mode'), $mode);
+        }
+        app(RuntimeModeStore::class)->change($mode, 'console-operator');
     }
 
     public function hit(string $identity, int $window): int

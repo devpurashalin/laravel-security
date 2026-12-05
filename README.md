@@ -29,7 +29,7 @@ php artisan security:mode monitor --force
 php artisan security:disable --force
 ```
 
-The mode override lives in the configured shared cache. Its loss restores the configured mode. `SECURITY_EMERGENCY_DISABLE=true` bypasses inspection; rebuild configuration cache and restart long-lived workers after changing configuration. Strict has the same base thresholds as Protect; supply explicit path policies for additional restrictions.
+[Runtime mode overrides](docs/runtime-modes.md) are database-authoritative, versioned and audited, with short-lived authenticated shared-cache snapshots. Run migrations before upgrading. Cache loss cannot silently restore Monitor. `SECURITY_EMERGENCY_DISABLE=true` disables enforcement while retaining Monitor visibility; rebuild configuration cache and restart long-lived workers after changing configuration. Strict has the same base thresholds as Protect; supply explicit path policies for additional restrictions.
 
 ## Implemented controls
 
