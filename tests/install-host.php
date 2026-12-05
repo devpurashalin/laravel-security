@@ -25,7 +25,7 @@ $manifest['require']['devpurashalin/laravel-security'] = '@dev';
 file_put_contents($target.'/composer.json', json_encode($manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
 copy($target.'/.env.example', $target.'/.env');
 touch($target.'/database/database.sqlite');
-$run(['composer', 'update', 'devpurashalin/laravel-security', '--no-interaction', '--prefer-dist'], $target);
+$run(['composer', 'update', 'devpurashalin/laravel-security', '--with-all-dependencies', '--no-interaction', '--prefer-dist'], $target);
 $run(['php', 'artisan', 'key:generate'], $target);
 foreach ([['security:install', '--no-interaction'], ['security:install', '--no-interaction'], ['migrate', '--force'], ['config:cache'], ['route:cache'], ['security:status', '--json']] as $arguments) {
     $run(array_merge(['php', 'artisan'], $arguments), $target);

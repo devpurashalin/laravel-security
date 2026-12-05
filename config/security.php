@@ -35,6 +35,6 @@ return [
     'notifications' => ['enabled' => false, 'mail' => [], 'webhooks' => [], 'cooldown' => 300, 'minimum_score' => 75],
     'dashboard' => ['enabled' => false, 'prefix' => 'security-shield', 'middleware' => ['web', 'auth'], 'gate' => 'viewSecurityShield'],
     'integrity' => ['paths' => ['app', 'config', 'routes'], 'exclude' => ['vendor', 'storage', 'bootstrap/cache', '.git'], 'max_files' => 20000, 'max_bytes' => 20971520],
-    'outgoing' => ['enabled' => false, 'allow' => [], 'deny' => [], 'timeout' => 10, 'max_bytes' => 2097152],
+    'outgoing' => ['enabled' => false, 'laravel_macro' => false, 'allow' => [], 'deny' => [], 'timeout' => 10, 'connect_timeout' => 3, 'read_timeout' => 5, 'max_bytes' => 2097152, 'request_max_bytes' => 1048576, 'redirects' => 0, 'ca_bundle' => null, 'metrics' => ['enabled' => false]],
     'central' => ['enabled' => false, 'url' => null, 'token' => null, 'public_key' => null],
 ];

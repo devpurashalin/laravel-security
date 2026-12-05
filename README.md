@@ -42,7 +42,7 @@ The mode override lives in the configured shared cache. Its loss restores the co
 - Sanitized incident logging or database aggregation; queued persistence and notifications; email and webhook adapters.
 - Optional Gate-protected Blade incident dashboard with tenant-scoped list, review and JSON export.
 - Configuration audit, approved integrity baselines, scheduled scan commands and Composer advisory auditing.
-- Explicit protected outgoing HTTP wrapper with destination allowlists, DNS pinning, reserved network denial and redirects disabled.
+- Optional [guarded outgoing HTTP client](docs/outgoing-http.md) with exact destination policies, bounded DNS, destination pinning, mandatory TLS verification, safe opt-in redirects, bounded streaming and private failure metrics. Native host HTTP behavior is preserved.
 - Webhook HMAC verification and replay protection. Signed remote-policy verification and health synchronization are opt-in; policies are staged for review.
 
 Heuristics identify indicators. They do not replace parameterized queries, escaping, Laravel authentication/authorization, CSRF, validation, storage isolation or infrastructure controls. Files directly served by a web server never enter Laravel middleware.

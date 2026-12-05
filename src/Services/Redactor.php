@@ -6,7 +6,7 @@ namespace DevpuraShalin\Security\Services;
 
 final class Redactor
 {
-    public function clean(mixed $value, int $depth = 0): mixed
+    public function clean(#[\SensitiveParameter] mixed $value, int $depth = 0): mixed
     {
         if ($depth > 8) {
             return '[depth limit]';
@@ -33,7 +33,7 @@ final class Redactor
         return is_scalar($value) || $value === null ? $value : '[object]';
     }
 
-    public function fingerprint(string $value): string
+    public function fingerprint(#[\SensitiveParameter] string $value): string
     {
         $key = (string) config('security.privacy.key');
         if ($key === '') {

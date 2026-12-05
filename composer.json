@@ -12,6 +12,8 @@
         "php": "^8.3",
         "php-64bit": "*",
         "ext-fileinfo": "*",
+        "guzzlehttp/guzzle": "^7.17.2 || ^8.6.2",
+        "guzzlehttp/psr7": "^2.13.6 || ^3.6",
         "illuminate/auth": "^12.0 || ^13.0",
         "illuminate/cache": "^12.0 || ^13.0",
         "illuminate/database": "^12.0 || ^13.0",
@@ -21,6 +23,7 @@
         "illuminate/routing": "^12.0 || ^13.0",
         "illuminate/support": "^12.0 || ^13.0",
         "opis/json-schema": "^2.6.3",
+        "psr/http-message": "^2.0",
         "symfony/http-foundation": "^7.2 || ^8.0",
         "symfony/process": "^7.2 || ^8.0",
         "webonyx/graphql-php": "^15.52.1"

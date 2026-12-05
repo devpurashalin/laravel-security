@@ -2187,7 +2187,7 @@
         "master §8 / Complete API Security / line 325",
         "final §9 / Complete API Security / line 358"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Contracts/WebhookVerifier.php",
         "src/Webhooks/HmacWebhookVerifier.php",
@@ -2201,7 +2201,8 @@
       ],
       "verification": [
         "Local full suite 281 tests / 6567 assertions, zero skips; 91.60% (1853/2023). Controlled GitHub public vector, Slack/Stripe raw-byte signatures, rotation, freshness, receipts and uncertainty/privacy regressions passed.",
-        "Final router/outcome corrected source: 286 tests / 6587 assertions, zero skips; 91.63% (1862/2032). MySQL/PostgreSQL each 274 ordinary tests / 1069 assertions plus 3 concurrency fixtures / 110 assertions; both final fresh Laravel hosts passed."
+        "Final router/outcome corrected source: 286 tests / 6587 assertions, zero skips; 91.63% (1862/2032). MySQL/PostgreSQL each 274 ordinary tests / 1069 assertions plus 3 concurrency fixtures / 110 assertions; both final fresh Laravel hosts passed.",
+        "Commit 7cd66be46b83e3af945e964874a2c38714eb1f02: GitHub run 47463799127 passed all 28 jobs; remote coverage 282 tests / 1376 assertions, 91.63% (1862/2032)."
       ],
       "limitations": "Controlled protocol verification only, no live provider deliveries/credentials. Finite retained receipts; GitHub has no signed timestamp and does not authenticate arbitrary delivery headers. Monitor does not enforce/reserve. Host business uniqueness and authorized reconciliation remain necessary. Legacy SDK now requires durable idempotency migration."
     },
@@ -2212,7 +2213,7 @@
         "master §8 / Complete API Security / line 326",
         "final §9 / Complete API Security / line 359"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Contracts/WebhookVerifier.php",
         "src/Webhooks/HmacWebhookVerifier.php",
@@ -2226,7 +2227,8 @@
       ],
       "verification": [
         "Local full suite 281 tests / 6567 assertions, zero skips; 91.60% (1853/2023). Controlled GitHub public vector, Slack/Stripe raw-byte signatures, rotation, freshness, receipts and uncertainty/privacy regressions passed.",
-        "Final router/outcome corrected source: 286 tests / 6587 assertions, zero skips; 91.63% (1862/2032). MySQL/PostgreSQL each 274 ordinary tests / 1069 assertions plus 3 concurrency fixtures / 110 assertions; both final fresh Laravel hosts passed."
+        "Final router/outcome corrected source: 286 tests / 6587 assertions, zero skips; 91.63% (1862/2032). MySQL/PostgreSQL each 274 ordinary tests / 1069 assertions plus 3 concurrency fixtures / 110 assertions; both final fresh Laravel hosts passed.",
+        "Commit 7cd66be46b83e3af945e964874a2c38714eb1f02: GitHub run 47463799127 passed all 28 jobs; remote coverage 282 tests / 1376 assertions, 91.63% (1862/2032)."
       ],
       "limitations": "Controlled protocol verification only, no live provider deliveries/credentials. Finite retained receipts; GitHub has no signed timestamp and does not authenticate arbitrary delivery headers. Monitor does not enforce/reserve. Host business uniqueness and authorized reconciliation remain necessary. Legacy SDK now requires durable idempotency migration."
     },
@@ -2308,11 +2310,27 @@
       "sources": [
         "master §9 / Outgoing HTTP and API Security / line 338"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Http/SafeHttpClient.php",
+        "src/Http/StrictDestinationPolicy.php",
+        "src/Http/LaravelHttpTransport.php",
+        "src/Http/HttpMetrics.php",
+        "src/Services/SystemDnsResolver.php",
+        "docs/outgoing-http.md"
+      ],
+      "tests": [
+        "tests/Security/OutgoingPolicyTest.php",
+        "tests/Security/OutgoingMetricsTest.php",
+        "tests/Feature/OutgoingMacroTest.php",
+        "tests/Unit/BoundedDnsTest.php",
+        "tests/Integration/HttpTransportTest.php"
+      ],
+      "verification": [
+        "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+      ],
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
     },
     {
       "id": "HTTP-0002",
@@ -2320,11 +2338,27 @@
       "sources": [
         "master §9 / Outgoing HTTP and API Security / line 342"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Http/SafeHttpClient.php",
+        "src/Http/StrictDestinationPolicy.php",
+        "src/Http/LaravelHttpTransport.php",
+        "src/Http/HttpMetrics.php",
+        "src/Services/SystemDnsResolver.php",
+        "docs/outgoing-http.md"
+      ],
+      "tests": [
+        "tests/Security/OutgoingPolicyTest.php",
+        "tests/Security/OutgoingMetricsTest.php",
+        "tests/Feature/OutgoingMacroTest.php",
+        "tests/Unit/BoundedDnsTest.php",
+        "tests/Integration/HttpTransportTest.php"
+      ],
+      "verification": [
+        "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+      ],
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
     },
     {
       "id": "HTTP-0003",
@@ -2332,11 +2366,27 @@
       "sources": [
         "master §9 / Outgoing HTTP and API Security / line 343"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Http/SafeHttpClient.php",
+        "src/Http/StrictDestinationPolicy.php",
+        "src/Http/LaravelHttpTransport.php",
+        "src/Http/HttpMetrics.php",
+        "src/Services/SystemDnsResolver.php",
+        "docs/outgoing-http.md"
+      ],
+      "tests": [
+        "tests/Security/OutgoingPolicyTest.php",
+        "tests/Security/OutgoingMetricsTest.php",
+        "tests/Feature/OutgoingMacroTest.php",
+        "tests/Unit/BoundedDnsTest.php",
+        "tests/Integration/HttpTransportTest.php"
+      ],
+      "verification": [
+        "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+      ],
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
     },
     {
       "id": "HTTP-0004",
@@ -2344,11 +2394,27 @@
       "sources": [
         "master §9 / Outgoing HTTP and API Security / line 344"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Http/SafeHttpClient.php",
+        "src/Http/StrictDestinationPolicy.php",
+        "src/Http/LaravelHttpTransport.php",
+        "src/Http/HttpMetrics.php",
+        "src/Services/SystemDnsResolver.php",
+        "docs/outgoing-http.md"
+      ],
+      "tests": [
+        "tests/Security/OutgoingPolicyTest.php",
+        "tests/Security/OutgoingMetricsTest.php",
+        "tests/Feature/OutgoingMacroTest.php",
+        "tests/Unit/BoundedDnsTest.php",
+        "tests/Integration/HttpTransportTest.php"
+      ],
+      "verification": [
+        "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+      ],
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
     },
     {
       "id": "HTTP-0005",
@@ -2357,11 +2423,27 @@
         "master §9 / Outgoing HTTP and API Security / line 345",
         "final §10 / Outgoing HTTP Security / line 388"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Http/SafeHttpClient.php",
+        "src/Http/StrictDestinationPolicy.php",
+        "src/Http/LaravelHttpTransport.php",
+        "src/Http/HttpMetrics.php",
+        "src/Services/SystemDnsResolver.php",
+        "docs/outgoing-http.md"
+      ],
+      "tests": [
+        "tests/Security/OutgoingPolicyTest.php",
+        "tests/Security/OutgoingMetricsTest.php",
+        "tests/Feature/OutgoingMacroTest.php",
+        "tests/Unit/BoundedDnsTest.php",
+        "tests/Integration/HttpTransportTest.php"
+      ],
+      "verification": [
+        "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+      ],
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
     },
     {
       "id": "HTTP-0006",
@@ -2369,11 +2451,27 @@
       "sources": [
         "master §9 / Outgoing HTTP and API Security / line 346"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Http/SafeHttpClient.php",
+        "src/Http/StrictDestinationPolicy.php",
+        "src/Http/LaravelHttpTransport.php",
+        "src/Http/HttpMetrics.php",
+        "src/Services/SystemDnsResolver.php",
+        "docs/outgoing-http.md"
+      ],
+      "tests": [
+        "tests/Security/OutgoingPolicyTest.php",
+        "tests/Security/OutgoingMetricsTest.php",
+        "tests/Feature/OutgoingMacroTest.php",
+        "tests/Unit/BoundedDnsTest.php",
+        "tests/Integration/HttpTransportTest.php"
+      ],
+      "verification": [
+        "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+      ],
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
     },
     {
       "id": "HTTP-0007",
@@ -2382,11 +2480,27 @@
         "master §9 / Outgoing HTTP and API Security / line 347",
         "final §10 / Outgoing HTTP Security / line 392"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Http/SafeHttpClient.php",
+        "src/Http/StrictDestinationPolicy.php",
+        "src/Http/LaravelHttpTransport.php",
+        "src/Http/HttpMetrics.php",
+        "src/Services/SystemDnsResolver.php",
+        "docs/outgoing-http.md"
+      ],
+      "tests": [
+        "tests/Security/OutgoingPolicyTest.php",
+        "tests/Security/OutgoingMetricsTest.php",
+        "tests/Feature/OutgoingMacroTest.php",
+        "tests/Unit/BoundedDnsTest.php",
+        "tests/Integration/HttpTransportTest.php"
+      ],
+      "verification": [
+        "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+      ],
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
     },
     {
       "id": "HTTP-0008",
@@ -2394,11 +2508,27 @@
       "sources": [
         "master §9 / Outgoing HTTP and API Security / line 348"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Http/SafeHttpClient.php",
+        "src/Http/StrictDestinationPolicy.php",
+        "src/Http/LaravelHttpTransport.php",
+        "src/Http/HttpMetrics.php",
+        "src/Services/SystemDnsResolver.php",
+        "docs/outgoing-http.md"
+      ],
+      "tests": [
+        "tests/Security/OutgoingPolicyTest.php",
+        "tests/Security/OutgoingMetricsTest.php",
+        "tests/Feature/OutgoingMacroTest.php",
+        "tests/Unit/BoundedDnsTest.php",
+        "tests/Integration/HttpTransportTest.php"
+      ],
+      "verification": [
+        "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+      ],
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
     },
     {
       "id": "HTTP-0009",
@@ -2406,11 +2536,27 @@
       "sources": [
         "master §9 / Outgoing HTTP and API Security / line 349"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Http/SafeHttpClient.php",
+        "src/Http/StrictDestinationPolicy.php",
+        "src/Http/LaravelHttpTransport.php",
+        "src/Http/HttpMetrics.php",
+        "src/Services/SystemDnsResolver.php",
+        "docs/outgoing-http.md"
+      ],
+      "tests": [
+        "tests/Security/OutgoingPolicyTest.php",
+        "tests/Security/OutgoingMetricsTest.php",
+        "tests/Feature/OutgoingMacroTest.php",
+        "tests/Unit/BoundedDnsTest.php",
+        "tests/Integration/HttpTransportTest.php"
+      ],
+      "verification": [
+        "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+      ],
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
     },
     {
       "id": "HTTP-0010",
@@ -2430,11 +2576,27 @@
       "sources": [
         "master §9 / Outgoing HTTP and API Security / line 351"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Http/SafeHttpClient.php",
+        "src/Http/StrictDestinationPolicy.php",
+        "src/Http/LaravelHttpTransport.php",
+        "src/Http/HttpMetrics.php",
+        "src/Services/SystemDnsResolver.php",
+        "docs/outgoing-http.md"
+      ],
+      "tests": [
+        "tests/Security/OutgoingPolicyTest.php",
+        "tests/Security/OutgoingMetricsTest.php",
+        "tests/Feature/OutgoingMacroTest.php",
+        "tests/Unit/BoundedDnsTest.php",
+        "tests/Integration/HttpTransportTest.php"
+      ],
+      "verification": [
+        "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+      ],
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
     },
     {
       "id": "HTTP-0012",
@@ -2442,11 +2604,27 @@
       "sources": [
         "master §9 / Outgoing HTTP and API Security / line 352"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Http/SafeHttpClient.php",
+        "src/Http/StrictDestinationPolicy.php",
+        "src/Http/LaravelHttpTransport.php",
+        "src/Http/HttpMetrics.php",
+        "src/Services/SystemDnsResolver.php",
+        "docs/outgoing-http.md"
+      ],
+      "tests": [
+        "tests/Security/OutgoingPolicyTest.php",
+        "tests/Security/OutgoingMetricsTest.php",
+        "tests/Feature/OutgoingMacroTest.php",
+        "tests/Unit/BoundedDnsTest.php",
+        "tests/Integration/HttpTransportTest.php"
+      ],
+      "verification": [
+        "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+      ],
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
     },
     {
       "id": "HTTP-0013",
@@ -2454,11 +2632,27 @@
       "sources": [
         "master §9 / Outgoing HTTP and API Security / line 354"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Http/SafeHttpClient.php",
+        "src/Http/StrictDestinationPolicy.php",
+        "src/Http/LaravelHttpTransport.php",
+        "src/Http/HttpMetrics.php",
+        "src/Services/SystemDnsResolver.php",
+        "docs/outgoing-http.md"
+      ],
+      "tests": [
+        "tests/Security/OutgoingPolicyTest.php",
+        "tests/Security/OutgoingMetricsTest.php",
+        "tests/Feature/OutgoingMacroTest.php",
+        "tests/Unit/BoundedDnsTest.php",
+        "tests/Integration/HttpTransportTest.php"
+      ],
+      "verification": [
+        "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+      ],
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
     },
     {
       "id": "HTTP-0014",
@@ -2466,11 +2660,27 @@
       "sources": [
         "master §9 / Outgoing HTTP and API Security / line 356"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Http/SafeHttpClient.php",
+        "src/Http/StrictDestinationPolicy.php",
+        "src/Http/LaravelHttpTransport.php",
+        "src/Http/HttpMetrics.php",
+        "src/Services/SystemDnsResolver.php",
+        "docs/outgoing-http.md"
+      ],
+      "tests": [
+        "tests/Security/OutgoingPolicyTest.php",
+        "tests/Security/OutgoingMetricsTest.php",
+        "tests/Feature/OutgoingMacroTest.php",
+        "tests/Unit/BoundedDnsTest.php",
+        "tests/Integration/HttpTransportTest.php"
+      ],
+      "verification": [
+        "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+      ],
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
     },
     {
       "id": "DET-0087",
@@ -11782,11 +11992,27 @@
       "sources": [
         "final §10 / Outgoing HTTP Security / line 378"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Http/SafeHttpClient.php",
+        "src/Http/StrictDestinationPolicy.php",
+        "src/Http/LaravelHttpTransport.php",
+        "src/Http/HttpMetrics.php",
+        "src/Services/SystemDnsResolver.php",
+        "docs/outgoing-http.md"
+      ],
+      "tests": [
+        "tests/Security/OutgoingPolicyTest.php",
+        "tests/Security/OutgoingMetricsTest.php",
+        "tests/Feature/OutgoingMacroTest.php",
+        "tests/Unit/BoundedDnsTest.php",
+        "tests/Integration/HttpTransportTest.php"
+      ],
+      "verification": [
+        "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+      ],
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
     },
     {
       "id": "HTTP-0030",
@@ -11794,11 +12020,27 @@
       "sources": [
         "final §10 / Outgoing HTTP Security / line 382"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Http/SafeHttpClient.php",
+        "src/Http/StrictDestinationPolicy.php",
+        "src/Http/LaravelHttpTransport.php",
+        "src/Http/HttpMetrics.php",
+        "src/Services/SystemDnsResolver.php",
+        "docs/outgoing-http.md"
+      ],
+      "tests": [
+        "tests/Security/OutgoingPolicyTest.php",
+        "tests/Security/OutgoingMetricsTest.php",
+        "tests/Feature/OutgoingMacroTest.php",
+        "tests/Unit/BoundedDnsTest.php",
+        "tests/Integration/HttpTransportTest.php"
+      ],
+      "verification": [
+        "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+      ],
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
     },
     {
       "id": "HTTP-0031",
@@ -11806,11 +12048,27 @@
       "sources": [
         "final §10 / Outgoing HTTP Security / line 383"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Http/SafeHttpClient.php",
+        "src/Http/StrictDestinationPolicy.php",
+        "src/Http/LaravelHttpTransport.php",
+        "src/Http/HttpMetrics.php",
+        "src/Services/SystemDnsResolver.php",
+        "docs/outgoing-http.md"
+      ],
+      "tests": [
+        "tests/Security/OutgoingPolicyTest.php",
+        "tests/Security/OutgoingMetricsTest.php",
+        "tests/Feature/OutgoingMacroTest.php",
+        "tests/Unit/BoundedDnsTest.php",
+        "tests/Integration/HttpTransportTest.php"
+      ],
+      "verification": [
+        "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+      ],
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
     },
     {
       "id": "HTTP-0032",
@@ -11818,11 +12076,27 @@
       "sources": [
         "final §10 / Outgoing HTTP Security / line 384"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Http/SafeHttpClient.php",
+        "src/Http/StrictDestinationPolicy.php",
+        "src/Http/LaravelHttpTransport.php",
+        "src/Http/HttpMetrics.php",
+        "src/Services/SystemDnsResolver.php",
+        "docs/outgoing-http.md"
+      ],
+      "tests": [
+        "tests/Security/OutgoingPolicyTest.php",
+        "tests/Security/OutgoingMetricsTest.php",
+        "tests/Feature/OutgoingMacroTest.php",
+        "tests/Unit/BoundedDnsTest.php",
+        "tests/Integration/HttpTransportTest.php"
+      ],
+      "verification": [
+        "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+      ],
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
     },
     {
       "id": "HTTP-0033",
@@ -11830,11 +12104,27 @@
       "sources": [
         "final §10 / Outgoing HTTP Security / line 385"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Http/SafeHttpClient.php",
+        "src/Http/StrictDestinationPolicy.php",
+        "src/Http/LaravelHttpTransport.php",
+        "src/Http/HttpMetrics.php",
+        "src/Services/SystemDnsResolver.php",
+        "docs/outgoing-http.md"
+      ],
+      "tests": [
+        "tests/Security/OutgoingPolicyTest.php",
+        "tests/Security/OutgoingMetricsTest.php",
+        "tests/Feature/OutgoingMacroTest.php",
+        "tests/Unit/BoundedDnsTest.php",
+        "tests/Integration/HttpTransportTest.php"
+      ],
+      "verification": [
+        "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+      ],
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
     },
     {
       "id": "HTTP-0034",
@@ -11842,11 +12132,27 @@
       "sources": [
         "final §10 / Outgoing HTTP Security / line 386"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Http/SafeHttpClient.php",
+        "src/Http/StrictDestinationPolicy.php",
+        "src/Http/LaravelHttpTransport.php",
+        "src/Http/HttpMetrics.php",
+        "src/Services/SystemDnsResolver.php",
+        "docs/outgoing-http.md"
+      ],
+      "tests": [
+        "tests/Security/OutgoingPolicyTest.php",
+        "tests/Security/OutgoingMetricsTest.php",
+        "tests/Feature/OutgoingMacroTest.php",
+        "tests/Unit/BoundedDnsTest.php",
+        "tests/Integration/HttpTransportTest.php"
+      ],
+      "verification": [
+        "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+      ],
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
     },
     {
       "id": "HTTP-0035",
@@ -11854,11 +12160,27 @@
       "sources": [
         "final §10 / Outgoing HTTP Security / line 387"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Http/SafeHttpClient.php",
+        "src/Http/StrictDestinationPolicy.php",
+        "src/Http/LaravelHttpTransport.php",
+        "src/Http/HttpMetrics.php",
+        "src/Services/SystemDnsResolver.php",
+        "docs/outgoing-http.md"
+      ],
+      "tests": [
+        "tests/Security/OutgoingPolicyTest.php",
+        "tests/Security/OutgoingMetricsTest.php",
+        "tests/Feature/OutgoingMacroTest.php",
+        "tests/Unit/BoundedDnsTest.php",
+        "tests/Integration/HttpTransportTest.php"
+      ],
+      "verification": [
+        "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+      ],
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
     },
     {
       "id": "HTTP-0036",
@@ -11866,11 +12188,27 @@
       "sources": [
         "final §10 / Outgoing HTTP Security / line 389"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Http/SafeHttpClient.php",
+        "src/Http/StrictDestinationPolicy.php",
+        "src/Http/LaravelHttpTransport.php",
+        "src/Http/HttpMetrics.php",
+        "src/Services/SystemDnsResolver.php",
+        "docs/outgoing-http.md"
+      ],
+      "tests": [
+        "tests/Security/OutgoingPolicyTest.php",
+        "tests/Security/OutgoingMetricsTest.php",
+        "tests/Feature/OutgoingMacroTest.php",
+        "tests/Unit/BoundedDnsTest.php",
+        "tests/Integration/HttpTransportTest.php"
+      ],
+      "verification": [
+        "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+      ],
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
     },
     {
       "id": "HTTP-0037",
@@ -11878,11 +12216,27 @@
       "sources": [
         "final §10 / Outgoing HTTP Security / line 390"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Http/SafeHttpClient.php",
+        "src/Http/StrictDestinationPolicy.php",
+        "src/Http/LaravelHttpTransport.php",
+        "src/Http/HttpMetrics.php",
+        "src/Services/SystemDnsResolver.php",
+        "docs/outgoing-http.md"
+      ],
+      "tests": [
+        "tests/Security/OutgoingPolicyTest.php",
+        "tests/Security/OutgoingMetricsTest.php",
+        "tests/Feature/OutgoingMacroTest.php",
+        "tests/Unit/BoundedDnsTest.php",
+        "tests/Integration/HttpTransportTest.php"
+      ],
+      "verification": [
+        "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+      ],
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
     },
     {
       "id": "HTTP-0038",
@@ -11890,11 +12244,27 @@
       "sources": [
         "final §10 / Outgoing HTTP Security / line 391"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Http/SafeHttpClient.php",
+        "src/Http/StrictDestinationPolicy.php",
+        "src/Http/LaravelHttpTransport.php",
+        "src/Http/HttpMetrics.php",
+        "src/Services/SystemDnsResolver.php",
+        "docs/outgoing-http.md"
+      ],
+      "tests": [
+        "tests/Security/OutgoingPolicyTest.php",
+        "tests/Security/OutgoingMetricsTest.php",
+        "tests/Feature/OutgoingMacroTest.php",
+        "tests/Unit/BoundedDnsTest.php",
+        "tests/Integration/HttpTransportTest.php"
+      ],
+      "verification": [
+        "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+      ],
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
     },
     {
       "id": "HTTP-0039",
@@ -11902,11 +12272,27 @@
       "sources": [
         "final §10 / Outgoing HTTP Security / line 393"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Http/SafeHttpClient.php",
+        "src/Http/StrictDestinationPolicy.php",
+        "src/Http/LaravelHttpTransport.php",
+        "src/Http/HttpMetrics.php",
+        "src/Services/SystemDnsResolver.php",
+        "docs/outgoing-http.md"
+      ],
+      "tests": [
+        "tests/Security/OutgoingPolicyTest.php",
+        "tests/Security/OutgoingMetricsTest.php",
+        "tests/Feature/OutgoingMacroTest.php",
+        "tests/Unit/BoundedDnsTest.php",
+        "tests/Integration/HttpTransportTest.php"
+      ],
+      "verification": [
+        "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+      ],
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
     },
     {
       "id": "HTTP-0040",
@@ -11914,11 +12300,27 @@
       "sources": [
         "final §10 / Outgoing HTTP Security / line 394"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Http/SafeHttpClient.php",
+        "src/Http/StrictDestinationPolicy.php",
+        "src/Http/LaravelHttpTransport.php",
+        "src/Http/HttpMetrics.php",
+        "src/Services/SystemDnsResolver.php",
+        "docs/outgoing-http.md"
+      ],
+      "tests": [
+        "tests/Security/OutgoingPolicyTest.php",
+        "tests/Security/OutgoingMetricsTest.php",
+        "tests/Feature/OutgoingMacroTest.php",
+        "tests/Unit/BoundedDnsTest.php",
+        "tests/Integration/HttpTransportTest.php"
+      ],
+      "verification": [
+        "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+      ],
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
     },
     {
       "id": "HTTP-0041",
@@ -11926,11 +12328,27 @@
       "sources": [
         "final §10 / Outgoing HTTP Security / line 395"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Http/SafeHttpClient.php",
+        "src/Http/StrictDestinationPolicy.php",
+        "src/Http/LaravelHttpTransport.php",
+        "src/Http/HttpMetrics.php",
+        "src/Services/SystemDnsResolver.php",
+        "docs/outgoing-http.md"
+      ],
+      "tests": [
+        "tests/Security/OutgoingPolicyTest.php",
+        "tests/Security/OutgoingMetricsTest.php",
+        "tests/Feature/OutgoingMacroTest.php",
+        "tests/Unit/BoundedDnsTest.php",
+        "tests/Integration/HttpTransportTest.php"
+      ],
+      "verification": [
+        "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+      ],
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
     },
     {
       "id": "HTTP-0042",
@@ -11938,11 +12356,27 @@
       "sources": [
         "final §10 / Outgoing HTTP Security / line 396"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Http/SafeHttpClient.php",
+        "src/Http/StrictDestinationPolicy.php",
+        "src/Http/LaravelHttpTransport.php",
+        "src/Http/HttpMetrics.php",
+        "src/Services/SystemDnsResolver.php",
+        "docs/outgoing-http.md"
+      ],
+      "tests": [
+        "tests/Security/OutgoingPolicyTest.php",
+        "tests/Security/OutgoingMetricsTest.php",
+        "tests/Feature/OutgoingMacroTest.php",
+        "tests/Unit/BoundedDnsTest.php",
+        "tests/Integration/HttpTransportTest.php"
+      ],
+      "verification": [
+        "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+      ],
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
     },
     {
       "id": "HTTP-0043",
@@ -11950,11 +12384,27 @@
       "sources": [
         "final §10 / Outgoing HTTP Security / line 397"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Http/SafeHttpClient.php",
+        "src/Http/StrictDestinationPolicy.php",
+        "src/Http/LaravelHttpTransport.php",
+        "src/Http/HttpMetrics.php",
+        "src/Services/SystemDnsResolver.php",
+        "docs/outgoing-http.md"
+      ],
+      "tests": [
+        "tests/Security/OutgoingPolicyTest.php",
+        "tests/Security/OutgoingMetricsTest.php",
+        "tests/Feature/OutgoingMacroTest.php",
+        "tests/Unit/BoundedDnsTest.php",
+        "tests/Integration/HttpTransportTest.php"
+      ],
+      "verification": [
+        "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+      ],
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
     },
     {
       "id": "HTTP-0044",
@@ -11962,11 +12412,27 @@
       "sources": [
         "final §10 / Outgoing HTTP Security / line 399"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Http/SafeHttpClient.php",
+        "src/Http/StrictDestinationPolicy.php",
+        "src/Http/LaravelHttpTransport.php",
+        "src/Http/HttpMetrics.php",
+        "src/Services/SystemDnsResolver.php",
+        "docs/outgoing-http.md"
+      ],
+      "tests": [
+        "tests/Security/OutgoingPolicyTest.php",
+        "tests/Security/OutgoingMetricsTest.php",
+        "tests/Feature/OutgoingMacroTest.php",
+        "tests/Unit/BoundedDnsTest.php",
+        "tests/Integration/HttpTransportTest.php"
+      ],
+      "verification": [
+        "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+      ],
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
     },
     {
       "id": "HTTP-0045",
@@ -11974,11 +12440,27 @@
       "sources": [
         "final §10 / Outgoing HTTP Security / line 401"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Http/SafeHttpClient.php",
+        "src/Http/StrictDestinationPolicy.php",
+        "src/Http/LaravelHttpTransport.php",
+        "src/Http/HttpMetrics.php",
+        "src/Services/SystemDnsResolver.php",
+        "docs/outgoing-http.md"
+      ],
+      "tests": [
+        "tests/Security/OutgoingPolicyTest.php",
+        "tests/Security/OutgoingMetricsTest.php",
+        "tests/Feature/OutgoingMacroTest.php",
+        "tests/Unit/BoundedDnsTest.php",
+        "tests/Integration/HttpTransportTest.php"
+      ],
+      "verification": [
+        "Local final full suite: 374 tests / 6738 assertions, zero skips, warnings, risky tests or deprecations; 91.40% (2180/2385). Real controlled HTTP/TLS, DNS pinning, chunk/header/body caps, deadlines, redirects, framework isolation and privacy/failure fixtures executed. Zero Larastan errors.",
+        "Final MySQL/PostgreSQL each 350 ordinary tests / 1196 assertions plus 3 concurrency tests / 110 assertions. Fresh Laravel 12/13 smoke tests passed. Separate actual Laravel 12/Testbench 10/PHPUnit 11 outgoing suite: 88 tests / 151 assertions on Guzzle 7.17.2 and PSR-7 2.13.6."
+      ],
+      "limitations": "Optional guarded client only; native host requests remain unchanged. Default public HTTPS443 exact allowlist; requires libcurl>=8.3 and isolated CLI DNS worker. Trusted extensions must preserve security/deadline contracts. Metrics bounded/current-hour/best-effort with visible dropped observations; no fleet-wide durability or throughput certification. No live public-provider qualification. Remote verification pending."
     },
     {
       "id": "FILE-0017",

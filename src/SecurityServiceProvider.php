@@ -5,17 +5,21 @@ declare(strict_types=1);
 namespace DevpuraShalin\Security;
 
 use DevpuraShalin\Security\Commands\SecurityCommand;
+use DevpuraShalin\Security\Contracts\Clock;
 use DevpuraShalin\Security\Contracts\DecisionPolicy;
 use DevpuraShalin\Security\Contracts\DnsResolver;
 use DevpuraShalin\Security\Contracts\FirewallStore;
 use DevpuraShalin\Security\Contracts\IdempotencyStore;
 use DevpuraShalin\Security\Contracts\IncidentStore;
+use DevpuraShalin\Security\Contracts\OutgoingDestinationPolicy;
+use DevpuraShalin\Security\Contracts\OutgoingTransport;
 use DevpuraShalin\Security\Contracts\ProcessRunner;
 use DevpuraShalin\Security\Contracts\RateClock;
 use DevpuraShalin\Security\Contracts\RateIdentityResolver;
 use DevpuraShalin\Security\Contracts\RateLimiter;
 use DevpuraShalin\Security\Contracts\RequestPolicyResolver;
 use DevpuraShalin\Security\Contracts\TenantResolver;
+use DevpuraShalin\Security\Contracts\TimedProcessRunner;
 use DevpuraShalin\Security\Contracts\UserIdentityResolver;
 use DevpuraShalin\Security\Contracts\WebhookClock;
 use DevpuraShalin\Security\Contracts\WebhookVerifier;
@@ -29,6 +33,9 @@ use DevpuraShalin\Security\Engine\Registry;
 use DevpuraShalin\Security\Engine\Scorer;
 use DevpuraShalin\Security\Events\IncidentRecorded;
 use DevpuraShalin\Security\Firewall\DatabaseFirewallStore;
+use DevpuraShalin\Security\Http\LaravelHttpTransport;
+use DevpuraShalin\Security\Http\SafeHttpClient;
+use DevpuraShalin\Security\Http\StrictDestinationPolicy;
 use DevpuraShalin\Security\Idempotency\DatabaseIdempotencyStore;
 use DevpuraShalin\Security\Middleware\EnforceIdentity;
 use DevpuraShalin\Security\Middleware\InspectRequest;
@@ -41,7 +48,9 @@ use DevpuraShalin\Security\Services\DefaultRequestPolicyResolver;
 use DevpuraShalin\Security\Services\DefaultTenantResolver;
 use DevpuraShalin\Security\Services\LaravelUserIdentityResolver;
 use DevpuraShalin\Security\Services\NotifyIncident;
+use DevpuraShalin\Security\Services\OperationalReporter;
 use DevpuraShalin\Security\Services\SymfonyProcessRunner;
+use DevpuraShalin\Security\Services\SystemClock;
 use DevpuraShalin\Security\Services\SystemDnsResolver;
 use DevpuraShalin\Security\Webhooks\HmacWebhookVerifier;
 use DevpuraShalin\Security\Webhooks\SystemWebhookClock;
@@ -51,12 +60,18 @@ use Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests;
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Routing\Events\RouteMatched;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\ServiceProvider;
 
 final class SecurityServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        $this->app->bind(Clock::class, SystemClock::class);
+        $this->app->singleton(OperationalReporter::class);
+        $this->app->bind(TimedProcessRunner::class, SymfonyProcessRunner::class);
+        $this->app->bind(OutgoingDestinationPolicy::class, StrictDestinationPolicy::class);
+        $this->app->bind(OutgoingTransport::class, fn () => new LaravelHttpTransport(config('security.outgoing.ca_bundle')));
         $this->app->bind(WebhookClock::class, SystemWebhookClock::class);
         $this->app->bind(WebhookVerifier::class, HmacWebhookVerifier::class);
         $this->app->bind(IdempotencyStore::class, DatabaseIdempotencyStore::class);
@@ -87,6 +102,12 @@ final class SecurityServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        if (config('security.outgoing.enabled') && config('security.outgoing.laravel_macro')) {
+            if (Http::hasMacro('securityShield')) {
+                throw new \LogicException('The protected HTTP macro name is already registered.');
+            }
+            Http::macro('securityShield', self::httpMacro());
+        }
         $this->publishes([__DIR__.'/../config/security.php' => config_path('security.php')], 'security-config');
         $this->publishes([__DIR__.'/../database/migrations' => database_path('migrations')], 'security-migrations');
         $this->loadViewsFrom(__DIR__.'/../resources/views', 'security');
@@ -112,5 +133,13 @@ final class SecurityServiceProvider extends ServiceProvider
         if ($this->app->runningInConsole()) {
             $this->commands(SecurityCommand::commands());
         }
+    }
+
+    private static function httpMacro(): \Closure
+    {
+        // Bindable for Laravel's macro API, without capturing this provider/application.
+        return function (): SafeHttpClient {
+            return app(SafeHttpClient::class);
+        };
     }
 }

@@ -4,11 +4,11 @@ This report is maintained during execution. It is not an acceptance, release-can
 
 ## 1. Executive summary
 
-The accepted pre-release and its independent CI architecture are preserved. New verified work hardens enforcement boundaries, structured detection, scoring, persistent firewall recovery, distributed budgets, native authenticated identity enforcement and bounded API validation. Durable idempotency passed all remote gates. Webhook adapters/replay completion are locally verified and awaiting remote checks after final database and fresh-host verification. Mandatory product implementation remains unfinished; green CI does not establish production readiness.
+The accepted pre-release and its independent CI architecture are preserved. New verified work hardens enforcement boundaries, structured detection, scoring, persistent firewall recovery, distributed budgets, native authenticated identity enforcement and bounded API validation. Durable idempotency passed all remote gates. Webhook adapters/replay completion passed all 28 remote checks. Outgoing HTTP hardening is locally verified; its expanded remote matrix is pending. Mandatory product implementation remains unfinished; green CI does not establish production readiness.
 
 ## 2. Initial and final Git revisions
 
-Accepted baseline: `2dd82a7fefa35047536f54c083b9e2553bc2b4de`. Latest remotely verified implementation: `49bc097b9f1ac56169375edcad7e46e048a81a57`. A final implementation SHA will be recorded after remaining implementation and verification. Published history has not been rewritten.
+Accepted baseline: `2dd82a7fefa35047536f54c083b9e2553bc2b4de`. Latest remotely verified implementation: `7cd66be46b83e3af945e964874a2c38714eb1f02`. A final implementation SHA will be recorded after remaining implementation and verification. Published history has not been rewritten.
 
 ## 3. Architecture
 
@@ -20,18 +20,18 @@ The canonical 1,532 rows retain both source briefs and unique source references.
 
 | Classification | Count |
 |---|---:|
-| Implemented and remotely verified | 92 |
-| Implemented and locally verified | 2 |
+| Implemented and remotely verified | 94 |
+| Implemented and locally verified | 30 |
 | Implemented but externally unverified | 0 |
 | Partially implemented | 22 |
-| Not implemented | 1411 |
+| Not implemented | 1381 |
 | Requires infrastructure configuration | 0 |
 | Requires third-party credentials | 2 |
 | Requires independent security certification | 3 |
 
 ## 5. Newly implemented functionality
 
-See [persistent progress](FINAL_PROGRESS.md) for each source revision and exact tests: emergency visibility; policy floors; structured/protocol indicators; contextual scores/explanations; durable encrypted restrictions/history; fixed/sliding/multiple/concurrency budgets; bounded identities; native post-authentication user/session/token enforcement; truthful report-only actions; local JSON Schema and GraphQL resource policies. Idempotency receipts, autonomous ledger connection, bounded admission and audited reconciliation passed remote verification. GitHub/Slack/Stripe signature/replay profiles and durable legacy nonces are the current uncommitted implementation.
+See [persistent progress](FINAL_PROGRESS.md) for each source revision and exact tests: emergency visibility; policy floors; structured/protocol indicators; contextual scores/explanations; durable encrypted restrictions/history; fixed/sliding/multiple/concurrency budgets; bounded identities; native post-authentication user/session/token enforcement; truthful report-only actions; local JSON Schema and GraphQL resource policies. Idempotency receipts, autonomous ledger connection, bounded admission and audited reconciliation passed remote verification. GitHub/Slack/Stripe signature/replay profiles, durable legacy nonces and router-equivalent path handling passed remote verification. Current outgoing work adds explicit guarded Laravel integration, bounded isolated DNS, exact destination policy, cURL pinning, real TLS verification, safe redirects, byte-bounded streaming and private bounded outcome aggregates. See outgoing-http.md for precise extension/runtime boundaries.
 
 ## 6. Security defects identified and fixed
 
@@ -55,15 +55,15 @@ Browser end-to-end qualification has not executed. Real staging-style sessions, 
 
 ## 11. Automated tests
 
-Latest full local webhook source: PHP 8.5.13, 286 tests / 6,587 assertions, zero skips with real PostgreSQL/Redis, worker concurrency, actual SIGKILL, file-cache workers and benchmark enabled. Latest remote idempotency revision: 264 tests / 1,296 assertions in the coverage job; dedicated database/concurrency and benchmark jobs execute additional assertions. Do not compare these counts as identical suite partitions. All six explicitly requested command gates have passed locally on the current implementation before the migration-only index adjustment; database checks verify that final index.
+Latest full local outgoing source: PHP 8.5.13, 374 tests / 6,738 assertions, zero skips, warnings, risky tests or deprecations with real PostgreSQL/Redis, worker concurrency, actual SIGKILL, file-cache workers and benchmark enabled. Latest remote webhook revision: 282 tests / 1,376 assertions in the coverage job; dedicated database/concurrency and benchmark jobs execute additional assertions. Do not compare these counts as identical suite partitions. Strict PHPUnit gates now reject warnings, risky tests, notices and deprecations. The exact full coverage command includes real controlled HTTP/TLS servers; dedicated six-platform HTTP jobs are added to the required aggregator. Final MySQL/PostgreSQL each passed 350 ordinary tests / 1,196 assertions and three concurrency fixtures / 110 assertions. Both fresh Laravel installations passed. Actual Laravel 12/Testbench 10/PHPUnit 11 additionally passed 88 outgoing tests / 151 assertions on Guzzle 7.17.2/PSR-7 2.13.6.
 
 ## 12. Coverage
 
-Mandatory gate remains 90%; target remains 95%. Latest local: 91.63% (1862/2032). Latest remote idempotency revision: 91.94% (1723/1874). Neither measurement proves all critical failure paths complete. Meaningful privacy, authorization, tenant and provider tests remain required.
+Mandatory gate remains 90%; target remains 95%. Latest local: 91.40% (2180/2385). Latest remote webhook revision: 91.63% (1862/2032). Neither measurement proves all critical failure paths complete. Meaningful privacy, authorization, tenant and provider tests remain required.
 
 ## 13. Static analysis
 
-Current local Larastan: zero errors, no added suppression/baseline. Latest remote Laravel 12/13 Larastan jobs both passed. Remote analysis of current uncommitted webhook work is pending.
+Current local Larastan: zero errors, no added suppression/baseline. Latest remote Laravel 12/13 Larastan jobs both passed. Current outgoing source also passes zero-error Larastan; its remote checks are pending.
 
 ## 14. Dependency audit
 
@@ -71,7 +71,7 @@ Strict Composer validation and locked audit passed locally; zero reported vulner
 
 ## 15. PHP/Laravel compatibility
 
-All six PHP 8.3/8.4/8.5 × Laravel 12/13 combinations passed the latest API revision remotely. Package requires 64-bit PHP 8.3+. Testbench major 10 accompanies Laravel 12 and major 11 accompanies Laravel 13; PHPUnit major 11/12 follows compatible dependency resolution. Laravel 13 on PHP 8.3 resolves Symfony 7.4, while compatible 8.4+ jobs can resolve Symfony 8.x. Local verification uses PHP 8.5.13 only. Exact resolved metadata is uploaded by each CI setup; previous verified version details are in ci-verification.md. No PHP platform emulation or ignored requirements is used.
+All six PHP 8.3/8.4/8.5 × Laravel 12/13 combinations passed the latest webhook revision remotely. Local actual Laravel 12 outgoing tests and both fresh installations pass; the new six-platform remote matrix is pending. Maintained Guzzle 7/8 and PSR-7 2/3 ranges preserve actual Laravel 12 requirements with security auditing enabled. Package requires 64-bit PHP 8.3+. Testbench major 10 accompanies Laravel 12 and major 11 accompanies Laravel 13; PHPUnit major 11/12 follows compatible dependency resolution. Laravel 13 on PHP 8.3 resolves Symfony 7.4, while compatible 8.4+ jobs can resolve Symfony 8.x. Local verification uses PHP 8.5.13 only. Exact resolved metadata is uploaded by each CI setup; previous verified version details are in ci-verification.md. No PHP platform emulation or ignored requirements is used.
 
 ## 16. Framework integration matrix
 
@@ -79,7 +79,7 @@ Fresh Laravel 12/13 discovery, idempotent installation, migrations, route/config
 
 ## 17. Database verification
 
-SQLite ordinary/coverage regression passes. Latest committed API revision passed all four real MySQL/PostgreSQL jobs. Current local webhook source passed PostgreSQL full coverage; final sequential MySQL and PostgreSQL each passed 274 ordinary tests / 1,069 assertions and three required concurrency tests / 110 assertions; both final fresh hosts passed. Local engine versions differ from CI's MySQL 8.4 and PostgreSQL 16; that distinction is preserved in artifacts.
+SQLite ordinary/coverage regression passes. Latest remotely committed webhook revision passed all four real MySQL/PostgreSQL jobs. Current local outgoing source passed PostgreSQL full coverage; final sequential MySQL and PostgreSQL each passed 350 ordinary tests / 1,196 assertions and three required concurrency tests / 110 assertions; both final fresh hosts passed. Local engine versions differ from CI's MySQL 8.4 and PostgreSQL 16; that distinction is preserved in artifacts.
 
 ## 18. Redis and distributed verification
 
@@ -87,11 +87,11 @@ Atomic Redis/file-cache budgets, bounded admission, exact competing-worker count
 
 ## 19. Performance benchmarks
 
-Latest non-Xdebug in-process pre-routing median/p95/p99: 0.318/0.355/0.435 ms, concurrency 1. This excludes network, host work, persistence and the late authentication/idempotency pipeline. Raw current serial artifact: benchmark.json. HTTP virtual-user workloads and production capacity qualification remain unfinished; no 5,000-user capacity claim is made.
+Latest non-Xdebug in-process pre-routing median/p95/p99: 0.358/0.599/1.476 ms, concurrency 1. This excludes network, host work, persistence and the late authentication/idempotency pipeline. Raw current serial artifact: benchmark.json. HTTP virtual-user workloads and production capacity qualification remain unfinished; no 5,000-user capacity claim is made.
 
 ## 20. Failure recovery
 
-Verified fixtures cover selected cache/database failures, cache eviction, permanent restriction restoration, optional detector failure, required identity/policy failure, duplicate occurrence retries, clock rollback, permit worker death, host exceptions and idempotency ownership/audit/completion failures. The complete requested failure matrix, queue saturation, disk exhaustion, provider outages and deployment restart qualification remain work.
+Verified fixtures cover selected cache/database failures, cache eviction, permanent restriction restoration, bounded DNS/process/HTTP failures, TLS identity rejection, redirect credential isolation, optional metrics/logging fallback, optional detector failure, required identity/policy failure, duplicate occurrence retries, clock rollback, permit worker death, host exceptions and idempotency ownership/audit/completion failures. The complete requested failure matrix, queue saturation, disk exhaustion, provider outages and deployment restart qualification remain work.
 
 ## 21. Notification provider verification
 
@@ -99,7 +99,7 @@ Live notification providers have not been qualified. Durable routing/batching/ou
 
 ## 22. GitHub Actions evidence
 
-Accepted baseline: [47383563486](https://github.com/devpurashalin/laravel-security/actions/runs/47383563486). Latest native identity revision: [47449748994](https://github.com/devpurashalin/laravel-security/actions/runs/47449748994). Latest API revision: [47451131307](https://github.com/devpurashalin/laravel-security/actions/runs/47451131307), all 28 jobs passed. Independent jobs preserve audits/compatibility execution after formatting failures, always upload available artifacts, enforce coverage and feed a required always-running aggregator. Idempotency CI [47453568194](https://github.com/devpurashalin/laravel-security/actions/runs/47453568194) passed all 28 jobs, including required claim concurrency in all database jobs. Remote webhook execution is pending commit.
+Accepted baseline: [47383563486](https://github.com/devpurashalin/laravel-security/actions/runs/47383563486). Latest native identity revision: [47449748994](https://github.com/devpurashalin/laravel-security/actions/runs/47449748994). Latest API revision: [47451131307](https://github.com/devpurashalin/laravel-security/actions/runs/47451131307), all 28 jobs passed. Independent jobs preserve audits/compatibility execution after formatting failures, always upload available artifacts, enforce coverage and feed a required always-running aggregator. Idempotency CI [47453568194](https://github.com/devpurashalin/laravel-security/actions/runs/47453568194) passed all 28 jobs, including required claim concurrency in all database jobs. Webhook CI [47463799127](https://github.com/devpurashalin/laravel-security/actions/runs/47463799127) passed all 28 jobs. Outgoing HTTP adds six independent required real-transport jobs (34 total expected); its remote run is pending commit.
 
 ## 23. Security review
 
@@ -107,7 +107,7 @@ Regression-driven internal review is ongoing. A completed package threat model a
 
 ## 24. Known limitations and unfinished implementation
 
-Mandatory feasible work remains: history/decay/correlation; durable runtime policies/mode and application namespaces; mapped-address equivalence; auth-provider/event integrations; outgoing HTTP completion; file quarantine/antivirus; incident lifecycle/privacy/export; log ingestion; notification delivery; integrity/dependency/configuration monitoring; complete tenancy/cloud/UI/SDK/commands/scheduling; framework/browser/upgrade tests; HTTP load/failure testing; threat model/security review; CI expansion and documentation. These are implementation gaps, not external certification excuses. The requirement register provides granular status.
+Mandatory feasible work remains: history/decay/correlation; durable runtime policies/mode and application namespaces; mapped-address equivalence; auth-provider/event integrations; outgoing HTTP remote qualification; file quarantine/antivirus; incident lifecycle/privacy/export; log ingestion; notification delivery; integrity/dependency/configuration monitoring; complete tenancy/cloud/UI/SDK/commands/scheduling; framework/browser/upgrade tests; HTTP load/failure testing; threat model/security review; CI expansion and documentation. These are implementation gaps, not external certification excuses. The requirement register provides granular status.
 
 ## 25. External certification blockers
 
