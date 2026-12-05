@@ -19,6 +19,7 @@ use DevpuraShalin\Security\Detectors\SensitiveResourceDetector;
 use DevpuraShalin\Security\Engine\Registry;
 use DevpuraShalin\Security\Exceptions\ControlUnavailable;
 use DevpuraShalin\Security\Firewall\Firewall;
+use DevpuraShalin\Security\Idempotency\IdempotentRequest;
 use DevpuraShalin\Security\RateLimiting\RequestRateLimiter;
 use DevpuraShalin\Security\Services\CredentialFingerprints;
 use DevpuraShalin\Security\Services\DefaultRequestPolicyResolver;
@@ -125,7 +126,11 @@ final class InspectRequest
             }
         }
 
-        return $next($request);
+        $trace = $request->attributes->get('_shield_trace');
+
+        return $trace instanceof InspectionTrace && array_key_exists('idempotency', $trace->settings)
+            ? app(IdempotentRequest::class)->handle($trace, $next)
+            : $next($request);
     }
 
     private function run(Request $request, Closure $next): Response

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace DevpuraShalin\Security\Commands;
 
+use DevpuraShalin\Security\Contracts\IdempotencyStore;
 use DevpuraShalin\Security\Firewall\Firewall;
 use DevpuraShalin\Security\Services\ConfigurationAuditor;
 use DevpuraShalin\Security\Services\DependencyAuditor;
@@ -14,11 +15,11 @@ use Illuminate\Support\Facades\DB;
 
 final class SecurityCommand extends Command
 {
-    private const OPERATIONS = ['install', 'status', 'enable', 'disable', 'mode', 'audit', 'health', 'block', 'blocked', 'unblock', 'trust', 'untrust', 'incidents', 'report', 'prune', 'rules', 'cache-clear', 'integrity-baseline', 'integrity-scan', 'dependencies-audit', 'diagnose'];
+    private const OPERATIONS = ['install', 'status', 'enable', 'disable', 'mode', 'audit', 'health', 'block', 'blocked', 'unblock', 'trust', 'untrust', 'incidents', 'report', 'prune', 'rules', 'cache-clear', 'integrity-baseline', 'integrity-scan', 'dependencies-audit', 'diagnose', 'idempotency-prune', 'idempotency-resolve'];
 
     public function __construct(private string $operation)
     {
-        $this->signature = 'security:'.$operation.' {value? : Mode, IP address, or rule identifier} {--seconds=900 : Restriction duration; zero means permanent} {--json : JSON output} {--force : Confirm a sensitive operation non-interactively}';
+        $this->signature = 'security:'.$operation.' {value? : Mode, IP address, or rule identifier} {--seconds=900 : Restriction duration; zero means permanent} {--status=201 : Reconciled HTTP outcome for idempotency resolution} {--json : JSON output} {--force : Confirm a sensitive operation non-interactively}';
         $this->description = 'Security Shield: '.$operation;
         parent::__construct();
     }
@@ -59,6 +60,24 @@ final class SecurityCommand extends Command
                 $this->call('vendor:publish', ['--tag' => 'security-config']);
                 $this->call('vendor:publish', ['--tag' => 'security-migrations']);
                 $this->info('Run php artisan migrate. Monitoring is the default. Configure a shared cache, privacy key, trusted proxies, and the public/ document root. No infrastructure files were changed.');
+
+                return 0;
+            case 'idempotency-prune':
+                $this->outputData(['pruned' => app(IdempotencyStore::class)->prune()]);
+
+                return 0;
+            case 'idempotency-resolve':
+                $status = filter_var($this->option('status'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 200, 'max_range' => 499]]);
+                if (! is_string($value) || ! preg_match('/^[a-f0-9]{64}$/D', $value) || $status === false) {
+                    $this->error('A claim fingerprint and valid reconciled HTTP outcome are required.');
+
+                    return 2;
+                }
+                if (! $this->approved()) {
+                    return 1;
+                }
+                app(IdempotencyStore::class)->resolve($value, $status, 'console-operator');
+                $this->outputData(['resolved' => $value, 'status' => $status]);
 
                 return 0;
             case 'status': $this->outputData(['enabled' => config('security.enabled'), 'mode' => $state->mode(), 'emergency_disable' => config('security.emergency_disable'), 'driver' => config('security.incidents.driver')]);

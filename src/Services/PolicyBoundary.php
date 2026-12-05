@@ -47,6 +47,20 @@ final class PolicyBoundary
             }
         }
 
+        if (isset($global['idempotency'])) {
+            if (! is_array($global['idempotency']) || ! is_array($effective['idempotency'] ?? null)) {
+                throw new ControlUnavailable('idempotency_policy');
+            }
+            foreach ([$global['idempotency'], $requested['idempotency'] ?? []] as $idempotency) {
+                if (! is_array($idempotency) || array_diff(array_keys($idempotency), ['required', 'seconds']) !== [] || (isset($idempotency['required']) && ! is_bool($idempotency['required'])) || (isset($idempotency['seconds']) && (! is_int($idempotency['seconds']) || $idempotency['seconds'] < 60 || $idempotency['seconds'] > 604800))) {
+                    throw new ControlUnavailable('idempotency_policy');
+                }
+            }
+            $effective['idempotency'] = array_replace($global['idempotency'], $effective['idempotency']);
+            $effective['idempotency']['required'] = ($global['idempotency']['required'] ?? true) || ($effective['idempotency']['required'] ?? true);
+            $effective['idempotency']['seconds'] = max($global['idempotency']['seconds'] ?? config('security.api.idempotency.seconds'), $effective['idempotency']['seconds'] ?? config('security.api.idempotency.seconds'));
+        }
+
         $effective['_security_schemas'] = [];
         $effective['_security_graphql'] = [];
         foreach ([$global, $requested] as $source) {

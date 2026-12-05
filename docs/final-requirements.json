@@ -2018,7 +2018,7 @@
         "master §8 / Complete API Security / line 313",
         "final §9 / Complete API Security / line 349"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Api/ApiRequestInspector.php",
         "src/Api/LocalJsonSchema.php",
@@ -2030,7 +2030,8 @@
         "tests/Security/ApiPolicyTest.php"
       ],
       "verification": [
-        "Local complete suite: 250 tests / 6417 assertions, zero skips; 92.34% (1580/1711). MySQL/PostgreSQL each 240 tests / 916 assertions plus 93-assertion concurrent fixture. Fresh Laravel 12/13 installations passed."
+        "Local complete suite: 250 tests / 6417 assertions, zero skips; 92.34% (1580/1711). MySQL/PostgreSQL each 240 tests / 916 assertions plus 93-assertion concurrent fixture. Fresh Laravel 12/13 installations passed.",
+        "Commit c591dd7ba1b1ccaf0ef322e482272e86372295e9; GitHub Actions 47451131307 all 28 jobs passed; 248 tests / 1224 assertions, 92.34% (1580/1711)."
       ],
       "limitations": "Bounded local nonrecursive JSON Schema profile; external/dynamic refs unavailable by design. GraphQL without a trusted schema provider measures syntax/depth/expanded selections, not resolver-specific cost. Persisted queries require trusted expansion; batch envelopes rejected. Live framework/provider certification remains separate."
     },
@@ -2211,11 +2212,22 @@
       "sources": [
         "master §8 / Complete API Security / line 327"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Contracts/IdempotencyStore.php",
+        "src/Idempotency/DatabaseIdempotencyStore.php",
+        "src/Idempotency/IdempotentRequest.php",
+        "database/migrations/2026_12_05_000003_create_security_idempotency.php",
+        "docs/idempotency.md"
+      ],
+      "tests": [
+        "tests/Security/IdempotencyTest.php",
+        "tests/Integration/IdempotencyConcurrencyTest.php"
+      ],
+      "verification": [
+        "Local full 268 tests / 6507 assertions, zero skips; 91.94% (1723/1874). MySQL/PostgreSQL each 256 ordinary tests / 989 assertions plus 3 concurrency tests / 110 assertions, including competing owners/capacity and autonomous ledger under a host transaction."
+      ],
+      "limitations": "Optional policy enforcement follows Protect/Strict; Monitor does not reserve work. No response body replay. Multipart HTTP requests rejected; SDK requires verified file fingerprints. Pending/uncertain work requires explicit authorized business reconciliation and is not automatically expired. Exactly-once external business side effects require host transaction/provider design. Load qualification remains outstanding."
     },
     {
       "id": "API-0020",
@@ -11390,7 +11402,7 @@
       "sources": [
         "final §9 / Complete API Security / line 343"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Api/ApiRequestInspector.php",
         "src/Api/LocalJsonSchema.php",
@@ -11402,7 +11414,8 @@
         "tests/Security/ApiPolicyTest.php"
       ],
       "verification": [
-        "Local complete suite: 250 tests / 6417 assertions, zero skips; 92.34% (1580/1711). MySQL/PostgreSQL each 240 tests / 916 assertions plus 93-assertion concurrent fixture. Fresh Laravel 12/13 installations passed."
+        "Local complete suite: 250 tests / 6417 assertions, zero skips; 92.34% (1580/1711). MySQL/PostgreSQL each 240 tests / 916 assertions plus 93-assertion concurrent fixture. Fresh Laravel 12/13 installations passed.",
+        "Commit c591dd7ba1b1ccaf0ef322e482272e86372295e9; GitHub Actions 47451131307 all 28 jobs passed; 248 tests / 1224 assertions, 92.34% (1580/1711)."
       ],
       "limitations": "Bounded local nonrecursive JSON Schema profile; external/dynamic refs unavailable by design. GraphQL without a trusted schema provider measures syntax/depth/expanded selections, not resolver-specific cost. Persisted queries require trusted expansion; batch envelopes rejected. Live framework/provider certification remains separate."
     },
@@ -11412,7 +11425,7 @@
       "sources": [
         "final §9 / Complete API Security / line 344"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Api/ApiRequestInspector.php",
         "src/Api/LocalJsonSchema.php",
@@ -11424,7 +11437,8 @@
         "tests/Security/ApiPolicyTest.php"
       ],
       "verification": [
-        "Local complete suite: 250 tests / 6417 assertions, zero skips; 92.34% (1580/1711). MySQL/PostgreSQL each 240 tests / 916 assertions plus 93-assertion concurrent fixture. Fresh Laravel 12/13 installations passed."
+        "Local complete suite: 250 tests / 6417 assertions, zero skips; 92.34% (1580/1711). MySQL/PostgreSQL each 240 tests / 916 assertions plus 93-assertion concurrent fixture. Fresh Laravel 12/13 installations passed.",
+        "Commit c591dd7ba1b1ccaf0ef322e482272e86372295e9; GitHub Actions 47451131307 all 28 jobs passed; 248 tests / 1224 assertions, 92.34% (1580/1711)."
       ],
       "limitations": "Bounded local nonrecursive JSON Schema profile; external/dynamic refs unavailable by design. GraphQL without a trusted schema provider measures syntax/depth/expanded selections, not resolver-specific cost. Persisted queries require trusted expansion; batch envelopes rejected. Live framework/provider certification remains separate."
     },
@@ -11434,7 +11448,7 @@
       "sources": [
         "final §9 / Complete API Security / line 345"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Api/ApiRequestInspector.php",
         "src/Api/LocalJsonSchema.php",
@@ -11446,7 +11460,8 @@
         "tests/Security/ApiPolicyTest.php"
       ],
       "verification": [
-        "Local complete suite: 250 tests / 6417 assertions, zero skips; 92.34% (1580/1711). MySQL/PostgreSQL each 240 tests / 916 assertions plus 93-assertion concurrent fixture. Fresh Laravel 12/13 installations passed."
+        "Local complete suite: 250 tests / 6417 assertions, zero skips; 92.34% (1580/1711). MySQL/PostgreSQL each 240 tests / 916 assertions plus 93-assertion concurrent fixture. Fresh Laravel 12/13 installations passed.",
+        "Commit c591dd7ba1b1ccaf0ef322e482272e86372295e9; GitHub Actions 47451131307 all 28 jobs passed; 248 tests / 1224 assertions, 92.34% (1580/1711)."
       ],
       "limitations": "Bounded local nonrecursive JSON Schema profile; external/dynamic refs unavailable by design. GraphQL without a trusted schema provider measures syntax/depth/expanded selections, not resolver-specific cost. Persisted queries require trusted expansion; batch envelopes rejected. Live framework/provider certification remains separate."
     },
@@ -11456,7 +11471,7 @@
       "sources": [
         "final §9 / Complete API Security / line 346"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Api/ApiRequestInspector.php",
         "src/Api/LocalJsonSchema.php",
@@ -11468,7 +11483,8 @@
         "tests/Security/ApiPolicyTest.php"
       ],
       "verification": [
-        "Local complete suite: 250 tests / 6417 assertions, zero skips; 92.34% (1580/1711). MySQL/PostgreSQL each 240 tests / 916 assertions plus 93-assertion concurrent fixture. Fresh Laravel 12/13 installations passed."
+        "Local complete suite: 250 tests / 6417 assertions, zero skips; 92.34% (1580/1711). MySQL/PostgreSQL each 240 tests / 916 assertions plus 93-assertion concurrent fixture. Fresh Laravel 12/13 installations passed.",
+        "Commit c591dd7ba1b1ccaf0ef322e482272e86372295e9; GitHub Actions 47451131307 all 28 jobs passed; 248 tests / 1224 assertions, 92.34% (1580/1711)."
       ],
       "limitations": "Bounded local nonrecursive JSON Schema profile; external/dynamic refs unavailable by design. GraphQL without a trusted schema provider measures syntax/depth/expanded selections, not resolver-specific cost. Persisted queries require trusted expansion; batch envelopes rejected. Live framework/provider certification remains separate."
     },
@@ -11514,7 +11530,7 @@
       "sources": [
         "final §9 / Complete API Security / line 351"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Api/ApiRequestInspector.php",
         "src/Api/LocalJsonSchema.php",
@@ -11526,7 +11542,8 @@
         "tests/Security/ApiPolicyTest.php"
       ],
       "verification": [
-        "Local complete suite: 250 tests / 6417 assertions, zero skips; 92.34% (1580/1711). MySQL/PostgreSQL each 240 tests / 916 assertions plus 93-assertion concurrent fixture. Fresh Laravel 12/13 installations passed."
+        "Local complete suite: 250 tests / 6417 assertions, zero skips; 92.34% (1580/1711). MySQL/PostgreSQL each 240 tests / 916 assertions plus 93-assertion concurrent fixture. Fresh Laravel 12/13 installations passed.",
+        "Commit c591dd7ba1b1ccaf0ef322e482272e86372295e9; GitHub Actions 47451131307 all 28 jobs passed; 248 tests / 1224 assertions, 92.34% (1580/1711)."
       ],
       "limitations": "Bounded local nonrecursive JSON Schema profile; external/dynamic refs unavailable by design. GraphQL without a trusted schema provider measures syntax/depth/expanded selections, not resolver-specific cost. Persisted queries require trusted expansion; batch envelopes rejected. Live framework/provider certification remains separate."
     },
@@ -11606,11 +11623,22 @@
       "sources": [
         "final §9 / Complete API Security / line 360"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Contracts/IdempotencyStore.php",
+        "src/Idempotency/DatabaseIdempotencyStore.php",
+        "src/Idempotency/IdempotentRequest.php",
+        "database/migrations/2026_12_05_000003_create_security_idempotency.php",
+        "docs/idempotency.md"
+      ],
+      "tests": [
+        "tests/Security/IdempotencyTest.php",
+        "tests/Integration/IdempotencyConcurrencyTest.php"
+      ],
+      "verification": [
+        "Local full 268 tests / 6507 assertions, zero skips; 91.94% (1723/1874). MySQL/PostgreSQL each 256 ordinary tests / 989 assertions plus 3 concurrency tests / 110 assertions, including competing owners/capacity and autonomous ledger under a host transaction."
+      ],
+      "limitations": "Optional policy enforcement follows Protect/Strict; Monitor does not reserve work. No response body replay. Multipart HTTP requests rejected; SDK requires verified file fingerprints. Pending/uncertain work requires explicit authorized business reconciliation and is not automatically expired. Exactly-once external business side effects require host transaction/provider design. Load qualification remains outstanding."
     },
     {
       "id": "API-0041",
@@ -11618,11 +11646,22 @@
       "sources": [
         "final §9 / Complete API Security / line 361"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Contracts/IdempotencyStore.php",
+        "src/Idempotency/DatabaseIdempotencyStore.php",
+        "src/Idempotency/IdempotentRequest.php",
+        "database/migrations/2026_12_05_000003_create_security_idempotency.php",
+        "docs/idempotency.md"
+      ],
+      "tests": [
+        "tests/Security/IdempotencyTest.php",
+        "tests/Integration/IdempotencyConcurrencyTest.php"
+      ],
+      "verification": [
+        "Local full 268 tests / 6507 assertions, zero skips; 91.94% (1723/1874). MySQL/PostgreSQL each 256 ordinary tests / 989 assertions plus 3 concurrency tests / 110 assertions, including competing owners/capacity and autonomous ledger under a host transaction."
+      ],
+      "limitations": "Optional policy enforcement follows Protect/Strict; Monitor does not reserve work. No response body replay. Multipart HTTP requests rejected; SDK requires verified file fingerprints. Pending/uncertain work requires explicit authorized business reconciliation and is not automatically expired. Exactly-once external business side effects require host transaction/provider design. Load qualification remains outstanding."
     },
     {
       "id": "API-0042",
@@ -15489,11 +15528,22 @@
       "sources": [
         "final §23 / Public API and Extension Architecture / line 947"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Contracts/IdempotencyStore.php",
+        "src/Idempotency/DatabaseIdempotencyStore.php",
+        "src/Idempotency/IdempotentRequest.php",
+        "database/migrations/2026_12_05_000003_create_security_idempotency.php",
+        "docs/idempotency.md"
+      ],
+      "tests": [
+        "tests/Security/IdempotencyTest.php",
+        "tests/Integration/IdempotencyConcurrencyTest.php"
+      ],
+      "verification": [
+        "Local full 268 tests / 6507 assertions, zero skips; 91.94% (1723/1874). MySQL/PostgreSQL each 256 ordinary tests / 989 assertions plus 3 concurrency tests / 110 assertions, including competing owners/capacity and autonomous ledger under a host transaction."
+      ],
+      "limitations": "Optional policy enforcement follows Protect/Strict; Monitor does not reserve work. No response body replay. Multipart HTTP requests rejected; SDK requires verified file fingerprints. Pending/uncertain work requires explicit authorized business reconciliation and is not automatically expired. Exactly-once external business side effects require host transaction/provider design. Load qualification remains outstanding."
     },
     {
       "id": "CORE-0106",
@@ -16155,11 +16205,22 @@
       "sources": [
         "final §26 / Database and Storage Architecture / line 1043"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Contracts/IdempotencyStore.php",
+        "src/Idempotency/DatabaseIdempotencyStore.php",
+        "src/Idempotency/IdempotentRequest.php",
+        "database/migrations/2026_12_05_000003_create_security_idempotency.php",
+        "docs/idempotency.md"
+      ],
+      "tests": [
+        "tests/Security/IdempotencyTest.php",
+        "tests/Integration/IdempotencyConcurrencyTest.php"
+      ],
+      "verification": [
+        "Local full 268 tests / 6507 assertions, zero skips; 91.94% (1723/1874). MySQL/PostgreSQL each 256 ordinary tests / 989 assertions plus 3 concurrency tests / 110 assertions, including competing owners/capacity and autonomous ledger under a host transaction."
+      ],
+      "limitations": "Optional policy enforcement follows Protect/Strict; Monitor does not reserve work. No response body replay. Multipart HTTP requests rejected; SDK requires verified file fingerprints. Pending/uncertain work requires explicit authorized business reconciliation and is not automatically expired. Exactly-once external business side effects require host transaction/provider design. Load qualification remains outstanding."
     },
     {
       "id": "CORE-0160",

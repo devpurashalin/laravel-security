@@ -8,6 +8,7 @@ use DevpuraShalin\Security\Commands\SecurityCommand;
 use DevpuraShalin\Security\Contracts\DecisionPolicy;
 use DevpuraShalin\Security\Contracts\DnsResolver;
 use DevpuraShalin\Security\Contracts\FirewallStore;
+use DevpuraShalin\Security\Contracts\IdempotencyStore;
 use DevpuraShalin\Security\Contracts\IncidentStore;
 use DevpuraShalin\Security\Contracts\ProcessRunner;
 use DevpuraShalin\Security\Contracts\RateClock;
@@ -26,6 +27,7 @@ use DevpuraShalin\Security\Engine\Registry;
 use DevpuraShalin\Security\Engine\Scorer;
 use DevpuraShalin\Security\Events\IncidentRecorded;
 use DevpuraShalin\Security\Firewall\DatabaseFirewallStore;
+use DevpuraShalin\Security\Idempotency\DatabaseIdempotencyStore;
 use DevpuraShalin\Security\Middleware\EnforceIdentity;
 use DevpuraShalin\Security\Middleware\InspectRequest;
 use DevpuraShalin\Security\RateLimiting\AdaptiveRateLimiter;
@@ -51,6 +53,7 @@ final class SecurityServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        $this->app->bind(IdempotencyStore::class, DatabaseIdempotencyStore::class);
         $this->app->bind(UserIdentityResolver::class, LaravelUserIdentityResolver::class);
         $this->app->bind(RateClock::class, SystemRateClock::class);
         $this->app->bind(RateIdentityResolver::class, DefaultRateIdentityResolver::class);

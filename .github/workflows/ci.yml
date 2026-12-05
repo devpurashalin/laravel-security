@@ -159,7 +159,7 @@ jobs:
           SHIELD_DB_USERNAME: shield
           SHIELD_DB_PASSWORD: shield_test_password
         run: vendor/bin/phpunit --exclude-group integration --exclude-group performance --fail-on-skipped --log-junit artifacts/junit.xml
-      - name: Concurrent durable firewall and cache eviction recovery
+      - name: Concurrent durable firewall, idempotency and cache recovery
         env:
           SHIELD_DB_DRIVER: ${{ matrix.driver }}
           SHIELD_DB_HOST: 127.0.0.1
@@ -167,7 +167,7 @@ jobs:
           SHIELD_DB_USERNAME: shield
           SHIELD_DB_PASSWORD: shield_test_password
           SHIELD_REDIS_HOST: 127.0.0.1
-        run: vendor/bin/phpunit --group firewall-concurrency --fail-on-skipped --log-junit artifacts/firewall-concurrency-junit.xml
+        run: vendor/bin/phpunit --group firewall-concurrency --group idempotency-concurrency --fail-on-skipped --log-junit artifacts/firewall-concurrency-junit.xml
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ always() && hashFiles('artifacts/**') != '' }}
         with:
@@ -249,7 +249,7 @@ jobs:
         env:
           SHIELD_REDIS_HOST: 127.0.0.1
           XDEBUG_MODE: coverage
-        run: vendor/bin/phpunit --exclude-group performance --exclude-group firewall-concurrency --fail-on-skipped --coverage-clover=coverage/clover.xml --log-junit artifacts/junit.xml
+        run: vendor/bin/phpunit --exclude-group performance --exclude-group firewall-concurrency --exclude-group idempotency-concurrency --fail-on-skipped --coverage-clover=coverage/clover.xml --log-junit artifacts/junit.xml
       - name: Enforce measured minimum
         if: ${{ !cancelled() && hashFiles('coverage/clover.xml') != '' }}
         run: php tests/coverage.php coverage/clover.xml 90
