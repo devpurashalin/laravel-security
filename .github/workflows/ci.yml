@@ -131,12 +131,59 @@ jobs:
           php -r '$curl = curl_version(); echo json_encode(["curl" => $curl["version"], "ssl" => $curl["ssl_version"], "protocols" => $curl["protocols"]], JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR);' > artifacts/http-runtime.json
           openssl version > artifacts/openssl-version.txt
           python3 --version > artifacts/python-version.txt
-      - name: Owned loopback HTTP and TLS, pinning, byte limits and deadlines
-        run: vendor/bin/phpunit --group http-transport --fail-on-skipped --log-junit artifacts/http-junit.xml
+      - name: Owned HTTP/TLS and scanner protocol, framing, byte limits and deadlines
+        run: vendor/bin/phpunit --group http-transport --group scanner-transport --fail-on-skipped --log-junit artifacts/http-junit.xml
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ always() && hashFiles('artifacts/**') != '' }}
         with:
           name: real-http-php${{ matrix.php }}-laravel${{ matrix.laravel }}
+          path: artifacts/
+          if-no-files-found: error
+
+  clamav:
+    name: Real ClamAV (Laravel ${{ matrix.laravel }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        laravel: ['12', '13']
+    services:
+      clamav:
+        image: clamav/clamav@sha256:cc5dfc094ba3afcec914ce00a860e9263d24ac6625131fc69c943cdd2bae5f56
+        env:
+          CLAMAV_NO_FRESHCLAMD: 'true'
+          CLAMAV_NO_MILTERD: 'true'
+        ports:
+          - 3310:3310
+        options: --cpus 2 --memory 3g --pids-limit 128 --health-interval 10s --health-timeout 5s --health-retries 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+        with:
+          framework: ${{ matrix.laravel }}
+      - name: Record actual engine and preloaded definition versions
+        env:
+          CLAMAV_FIXTURE: ${{ job.services.clamav.id }}
+        run: |
+          docker exec "$CLAMAV_FIXTURE" clamd --version > artifacts/clamav-version.txt
+          docker inspect "$CLAMAV_FIXTURE" --format '{{.Config.Image}}' > artifacts/clamav-image.txt
+      - name: Real clean/EICAR verdicts, middleware enforcement and daemon failure recovery
+        env:
+          SHIELD_CLAMAV_ENDPOINT: tcp://127.0.0.1:3310
+          SHIELD_CLAMAV_CONTAINER: ${{ job.services.clamav.id }}
+        run: vendor/bin/phpunit --group clamav --fail-on-skipped --log-junit artifacts/clamav-junit.xml
+      - name: Preserve owned daemon diagnostics after any outcome
+        if: ${{ always() }}
+        env:
+          CLAMAV_FIXTURE: ${{ job.services.clamav.id }}
+        run: |
+          mkdir -p artifacts
+          docker logs "$CLAMAV_FIXTURE" > artifacts/clamav-daemon.log 2>&1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ always() && hashFiles('artifacts/**') != '' }}
+        with:
+          name: real-clamav-laravel${{ matrix.laravel }}
           path: artifacts/
           if-no-files-found: error
 
@@ -196,7 +243,7 @@ jobs:
           SHIELD_DB_USERNAME: shield
           SHIELD_DB_PASSWORD: shield_test_password
           SHIELD_REDIS_HOST: 127.0.0.1
-        run: vendor/bin/phpunit --group firewall-concurrency --group idempotency-concurrency --group runtime-concurrency --fail-on-skipped --log-junit artifacts/firewall-concurrency-junit.xml
+        run: vendor/bin/phpunit --group firewall-concurrency --group idempotency-concurrency --group runtime-concurrency --group quarantine-concurrency --fail-on-skipped --log-junit artifacts/firewall-concurrency-junit.xml
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ always() && hashFiles('artifacts/**') != '' }}
         with:
@@ -246,7 +293,7 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.5'
-          extensions: pdo_sqlite, fileinfo, curl, mbstring
+          extensions: pdo_sqlite, fileinfo, curl, mbstring, sodium
           coverage: none
           tools: composer:v2
       - name: Discovery, idempotent install, migrate, config/route cache and HTTP smoke check
@@ -278,7 +325,7 @@ jobs:
         env:
           SHIELD_REDIS_HOST: 127.0.0.1
           XDEBUG_MODE: coverage
-        run: vendor/bin/phpunit --exclude-group performance --exclude-group firewall-concurrency --exclude-group idempotency-concurrency --exclude-group runtime-concurrency --fail-on-skipped --coverage-clover=coverage/clover.xml --log-junit artifacts/junit.xml
+        run: vendor/bin/phpunit --exclude-group performance --exclude-group firewall-concurrency --exclude-group idempotency-concurrency --exclude-group runtime-concurrency --exclude-group quarantine-concurrency --exclude-group clamav --fail-on-skipped --coverage-clover=coverage/clover.xml --log-junit artifacts/junit.xml
       - name: Enforce measured minimum
         if: ${{ !cancelled() && hashFiles('coverage/clover.xml') != '' }}
         run: php tests/coverage.php coverage/clover.xml 90
@@ -317,7 +364,7 @@ jobs:
   required:
     name: All required checks
     if: ${{ always() }}
-    needs: [validation, audit, formatting, analysis, compatibility, http, databases, redis, installation, coverage, benchmark]
+    needs: [validation, audit, formatting, analysis, compatibility, http, clamav, databases, redis, installation, coverage, benchmark]
     runs-on: ubuntu-latest
     steps:
       - name: Fail if any independent required job failed, was cancelled, or was skipped

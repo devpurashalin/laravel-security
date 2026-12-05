@@ -2890,7 +2890,7 @@
       "sources": [
         "master §11 / Security Operating Modes / line 393"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Services/State.php",
         "src/Services/DatabaseRuntimeModeStore.php",
@@ -2909,9 +2909,10 @@
       ],
       "verification": [
         "Final complete local suite: 391 tests / 6818 assertions, zero skips/warnings/risky/deprecations; 91.34% (2289/2506). Real PostgreSQL/Redis competing administrators, cache eviction, authenticated snapshot tampering/expiry/rollback, autonomous connection, atomic audit rollback and bounded mode history executed. Both fresh Laravel 12/13 hosts passed actual recovered Protect enforcement. Focused original/new regressions: 47 tests / 203 assertions; zero-error Larastan.",
-        "Final sequential MySQL/PostgreSQL each: 365 ordinary tests / 1257 assertions plus 5 required shared-storage concurrency tests / 129 assertions. Final fresh-host smoke checks and strict validation/live audit/fresh-cache Pint/zero-error Larastan passed."
+        "Final sequential MySQL/PostgreSQL each: 365 ordinary tests / 1257 assertions plus 5 required shared-storage concurrency tests / 129 assertions. Final fresh-host smoke checks and strict validation/live audit/fresh-cache Pint/zero-error Larastan passed.",
+        "Commit 9c32ebebd33860951f052010508e6360959fe85a: GitHub run 47472244441 passed all 34 jobs, including required runtime concurrency on MySQL/PostgreSQL Laravel12/13; remote coverage 385 tests / 1588 assertions, 91.30% (2288/2506)."
       ],
-      "limitations": "Mode authority only; full versioned rule/tenant policy management remains separate. Warm reads query no database; cold/expired five-second snapshots require authority. Central autonomous connection needed under host transactions/tenant connection switching. Explicit global exceptions and emergency Monitor remain application-owned. Legacy import requires prior unique prefixes and coordinated old-worker shutdown. Remote mode verification pending."
+      "limitations": "Mode authority only; full versioned rule/tenant policy management remains separate. Warm reads query no database; cold/expired five-second snapshots require authority. Central autonomous connection needed under host transactions/tenant connection switching. Explicit global exceptions and emergency Monitor remain application-owned. Legacy import requires prior unique prefixes and coordinated old-worker shutdown."
     },
     {
       "id": "CORE-0040",
@@ -2919,7 +2920,7 @@
       "sources": [
         "master §11 / Strict / line 411"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Services/State.php",
         "src/Services/DatabaseRuntimeModeStore.php",
@@ -2938,9 +2939,10 @@
       ],
       "verification": [
         "Final complete local suite: 391 tests / 6818 assertions, zero skips/warnings/risky/deprecations; 91.34% (2289/2506). Real PostgreSQL/Redis competing administrators, cache eviction, authenticated snapshot tampering/expiry/rollback, autonomous connection, atomic audit rollback and bounded mode history executed. Both fresh Laravel 12/13 hosts passed actual recovered Protect enforcement. Focused original/new regressions: 47 tests / 203 assertions; zero-error Larastan.",
-        "Final sequential MySQL/PostgreSQL each: 365 ordinary tests / 1257 assertions plus 5 required shared-storage concurrency tests / 129 assertions. Final fresh-host smoke checks and strict validation/live audit/fresh-cache Pint/zero-error Larastan passed."
+        "Final sequential MySQL/PostgreSQL each: 365 ordinary tests / 1257 assertions plus 5 required shared-storage concurrency tests / 129 assertions. Final fresh-host smoke checks and strict validation/live audit/fresh-cache Pint/zero-error Larastan passed.",
+        "Commit 9c32ebebd33860951f052010508e6360959fe85a: GitHub run 47472244441 passed all 34 jobs, including required runtime concurrency on MySQL/PostgreSQL Laravel12/13; remote coverage 385 tests / 1588 assertions, 91.30% (2288/2506)."
       ],
-      "limitations": "Mode authority only; full versioned rule/tenant policy management remains separate. Warm reads query no database; cold/expired five-second snapshots require authority. Central autonomous connection needed under host transactions/tenant connection switching. Explicit global exceptions and emergency Monitor remain application-owned. Legacy import requires prior unique prefixes and coordinated old-worker shutdown. Remote mode verification pending."
+      "limitations": "Mode authority only; full versioned rule/tenant policy management remains separate. Warm reads query no database; cold/expired five-second snapshots require authority. Central autonomous connection needed under host transactions/tenant connection switching. Explicit global exceptions and emergency Monitor remain application-owned. Legacy import requires prior unique prefixes and coordinated old-worker shutdown."
     },
     {
       "id": "CORE-0041",
@@ -3686,11 +3688,31 @@
       "sources": [
         "master §14 / File Upload Security / line 483"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "FILE-0002",
@@ -3699,11 +3721,31 @@
         "master §14 / File Upload Security / line 487",
         "final §11 / File Upload Security and Malware Scanning / line 409"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "FILE-0003",
@@ -3712,11 +3754,31 @@
         "master §14 / File Upload Security / line 488",
         "final §11 / File Upload Security and Malware Scanning / line 410"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "FILE-0004",
@@ -3724,11 +3786,31 @@
       "sources": [
         "master §14 / File Upload Security / line 489"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "FILE-0005",
@@ -3736,11 +3818,31 @@
       "sources": [
         "master §14 / File Upload Security / line 490"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "FILE-0006",
@@ -3749,11 +3851,31 @@
         "master §14 / File Upload Security / line 491",
         "final §11 / File Upload Security and Malware Scanning / line 413"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "FILE-0007",
@@ -3761,11 +3883,31 @@
       "sources": [
         "master §14 / File Upload Security / line 492"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "FILE-0008",
@@ -3774,11 +3916,31 @@
         "master §14 / File Upload Security / line 493",
         "final §11 / File Upload Security and Malware Scanning / line 414"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "FILE-0009",
@@ -3786,11 +3948,31 @@
       "sources": [
         "master §14 / File Upload Security / line 494"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "FILE-0010",
@@ -3798,11 +3980,31 @@
       "sources": [
         "master §14 / File Upload Security / line 495"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "FILE-0011",
@@ -3810,11 +4012,31 @@
       "sources": [
         "master §14 / File Upload Security / line 496"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Partially implemented",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Complete structural PDF/document validation remains unfinished; image and ZIP inspection are bounded, unsupported archive formats are rejected. Full file pipeline closure is not claimed."
     },
     {
       "id": "FILE-0012",
@@ -3822,11 +4044,31 @@
       "sources": [
         "master §14 / File Upload Security / line 497"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "FILE-0013",
@@ -3834,11 +4076,31 @@
       "sources": [
         "master §14 / File Upload Security / line 498"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "FILE-0014",
@@ -3846,11 +4108,31 @@
       "sources": [
         "master §14 / File Upload Security / line 499"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "FILE-0015",
@@ -3858,11 +4140,31 @@
       "sources": [
         "master §14 / File Upload Security / line 501"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "FILE-0016",
@@ -3870,11 +4172,31 @@
       "sources": [
         "master §14 / File Upload Security / line 503"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "HTTP-0015",
@@ -6022,7 +6344,7 @@
       "sources": [
         "master §23 / Configuration System / line 833"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Services/State.php",
         "src/Services/DatabaseRuntimeModeStore.php",
@@ -6041,9 +6363,10 @@
       ],
       "verification": [
         "Final complete local suite: 391 tests / 6818 assertions, zero skips/warnings/risky/deprecations; 91.34% (2289/2506). Real PostgreSQL/Redis competing administrators, cache eviction, authenticated snapshot tampering/expiry/rollback, autonomous connection, atomic audit rollback and bounded mode history executed. Both fresh Laravel 12/13 hosts passed actual recovered Protect enforcement. Focused original/new regressions: 47 tests / 203 assertions; zero-error Larastan.",
-        "Final sequential MySQL/PostgreSQL each: 365 ordinary tests / 1257 assertions plus 5 required shared-storage concurrency tests / 129 assertions. Final fresh-host smoke checks and strict validation/live audit/fresh-cache Pint/zero-error Larastan passed."
+        "Final sequential MySQL/PostgreSQL each: 365 ordinary tests / 1257 assertions plus 5 required shared-storage concurrency tests / 129 assertions. Final fresh-host smoke checks and strict validation/live audit/fresh-cache Pint/zero-error Larastan passed.",
+        "Commit 9c32ebebd33860951f052010508e6360959fe85a: GitHub run 47472244441 passed all 34 jobs, including required runtime concurrency on MySQL/PostgreSQL Laravel12/13; remote coverage 385 tests / 1588 assertions, 91.30% (2288/2506)."
       ],
-      "limitations": "Mode authority only; full versioned rule/tenant policy management remains separate. Warm reads query no database; cold/expired five-second snapshots require authority. Central autonomous connection needed under host transactions/tenant connection switching. Explicit global exceptions and emergency Monitor remain application-owned. Legacy import requires prior unique prefixes and coordinated old-worker shutdown. Remote mode verification pending."
+      "limitations": "Mode authority only; full versioned rule/tenant policy management remains separate. Warm reads query no database; cold/expired five-second snapshots require authority. Central autonomous connection needed under host transactions/tenant connection switching. Explicit global exceptions and emergency Monitor remain application-owned. Legacy import requires prior unique prefixes and coordinated old-worker shutdown."
     },
     {
       "id": "CORE-0052",
@@ -10750,7 +11073,7 @@
       "sources": [
         "final §6 / Advanced Threat Scoring / line 245"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Services/State.php",
         "src/Services/DatabaseRuntimeModeStore.php",
@@ -10769,9 +11092,10 @@
       ],
       "verification": [
         "Final complete local suite: 391 tests / 6818 assertions, zero skips/warnings/risky/deprecations; 91.34% (2289/2506). Real PostgreSQL/Redis competing administrators, cache eviction, authenticated snapshot tampering/expiry/rollback, autonomous connection, atomic audit rollback and bounded mode history executed. Both fresh Laravel 12/13 hosts passed actual recovered Protect enforcement. Focused original/new regressions: 47 tests / 203 assertions; zero-error Larastan.",
-        "Final sequential MySQL/PostgreSQL each: 365 ordinary tests / 1257 assertions plus 5 required shared-storage concurrency tests / 129 assertions. Final fresh-host smoke checks and strict validation/live audit/fresh-cache Pint/zero-error Larastan passed."
+        "Final sequential MySQL/PostgreSQL each: 365 ordinary tests / 1257 assertions plus 5 required shared-storage concurrency tests / 129 assertions. Final fresh-host smoke checks and strict validation/live audit/fresh-cache Pint/zero-error Larastan passed.",
+        "Commit 9c32ebebd33860951f052010508e6360959fe85a: GitHub run 47472244441 passed all 34 jobs, including required runtime concurrency on MySQL/PostgreSQL Laravel12/13; remote coverage 385 tests / 1588 assertions, 91.30% (2288/2506)."
       ],
-      "limitations": "Mode authority only; full versioned rule/tenant policy management remains separate. Warm reads query no database; cold/expired five-second snapshots require authority. Central autonomous connection needed under host transactions/tenant connection switching. Explicit global exceptions and emergency Monitor remain application-owned. Legacy import requires prior unique prefixes and coordinated old-worker shutdown. Remote mode verification pending."
+      "limitations": "Mode authority only; full versioned rule/tenant policy management remains separate. Warm reads query no database; cold/expired five-second snapshots require authority. Central autonomous connection needed under host transactions/tenant connection switching. Explicit global exceptions and emergency Monitor remain application-owned. Legacy import requires prior unique prefixes and coordinated old-worker shutdown."
     },
     {
       "id": "DET-0169",
@@ -12566,11 +12890,31 @@
       "sources": [
         "final §11 / File Upload Security and Malware Scanning / line 405"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Partially implemented",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Complete structural PDF/document validation remains unfinished; image and ZIP inspection are bounded, unsupported archive formats are rejected. Full file pipeline closure is not claimed."
     },
     {
       "id": "FILE-0018",
@@ -12578,11 +12922,31 @@
       "sources": [
         "final §11 / File Upload Security and Malware Scanning / line 411"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "FILE-0019",
@@ -12590,11 +12954,31 @@
       "sources": [
         "final §11 / File Upload Security and Malware Scanning / line 412"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "FILE-0020",
@@ -12602,11 +12986,31 @@
       "sources": [
         "final §11 / File Upload Security and Malware Scanning / line 415"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "FILE-0021",
@@ -12614,11 +13018,31 @@
       "sources": [
         "final §11 / File Upload Security and Malware Scanning / line 416"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "FILE-0022",
@@ -12626,11 +13050,31 @@
       "sources": [
         "final §11 / File Upload Security and Malware Scanning / line 417"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "FILE-0023",
@@ -12638,11 +13082,31 @@
       "sources": [
         "final §11 / File Upload Security and Malware Scanning / line 418"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "FILE-0024",
@@ -12650,11 +13114,31 @@
       "sources": [
         "final §11 / File Upload Security and Malware Scanning / line 419"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "FILE-0025",
@@ -12662,11 +13146,31 @@
       "sources": [
         "final §11 / File Upload Security and Malware Scanning / line 420"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Partially implemented",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Complete structural PDF/document validation remains unfinished; image and ZIP inspection are bounded, unsupported archive formats are rejected. Full file pipeline closure is not claimed."
     },
     {
       "id": "FILE-0026",
@@ -12674,11 +13178,31 @@
       "sources": [
         "final §11 / File Upload Security and Malware Scanning / line 421"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "FILE-0027",
@@ -12687,11 +13211,31 @@
         "final §11 / File Upload Security and Malware Scanning / line 422",
         "final §33 / GitHub Actions and Quality Gates / line 1312"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "FILE-0028",
@@ -12699,11 +13243,31 @@
       "sources": [
         "final §11 / File Upload Security and Malware Scanning / line 423"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "FILE-0029",
@@ -12711,11 +13275,31 @@
       "sources": [
         "final §11 / File Upload Security and Malware Scanning / line 424"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "FILE-0030",
@@ -12723,11 +13307,31 @@
       "sources": [
         "final §11 / Quarantine management / line 430"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "FILE-0031",
@@ -12735,11 +13339,31 @@
       "sources": [
         "final §11 / Quarantine management / line 431"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "FILE-0032",
@@ -12747,11 +13371,31 @@
       "sources": [
         "final §11 / Quarantine management / line 432"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "FILE-0033",
@@ -12759,11 +13403,31 @@
       "sources": [
         "final §11 / Quarantine management / line 433"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "FILE-0034",
@@ -12771,11 +13435,31 @@
       "sources": [
         "final §11 / Quarantine management / line 434"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "FILE-0035",
@@ -12783,11 +13467,31 @@
       "sources": [
         "final §11 / Quarantine management / line 435"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "FILE-0036",
@@ -12795,11 +13499,31 @@
       "sources": [
         "final §11 / Quarantine management / line 436"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "FILE-0037",
@@ -12807,11 +13531,31 @@
       "sources": [
         "final §11 / Quarantine management / line 437"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "FILE-0038",
@@ -12820,11 +13564,31 @@
         "final §11 / Quarantine management / line 438",
         "final §18 / File Integrity Monitoring / line 790"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "FILE-0039",
@@ -12832,11 +13596,31 @@
       "sources": [
         "final §11 / Quarantine management / line 439"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "FILE-0040",
@@ -12844,11 +13628,31 @@
       "sources": [
         "final §11 / Quarantine management / line 442"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "FILE-0041",
@@ -12856,11 +13660,31 @@
       "sources": [
         "final §11 / Quarantine management / line 444"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "FILE-0042",
@@ -12868,11 +13692,31 @@
       "sources": [
         "final §11 / Quarantine management / line 446"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Detectors/UploadDetector.php",
+        "src/Files/",
+        "src/Contracts/FileScanner.php",
+        "src/Contracts/QuarantineStore.php",
+        "database/migrations/2026_12_05_000005_create_security_quarantine.php",
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/Security/UploadPipelineTest.php",
+        "tests/Security/UploadFailureTest.php",
+        "tests/Security/ArchivePipelineTest.php",
+        "tests/Security/QuarantineDiskTest.php",
+        "tests/Security/QuarantineStoreTest.php",
+        "tests/Feature/QuarantineManagementTest.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Integration/ClamAvProtocolTest.php",
+        "tests/Integration/ClamAvIntegrationTest.php",
+        "tests/Integration/QuarantineConcurrencyTest.php"
+      ],
+      "verification": [
+        "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; GitHub Actions verification pending."
+      ],
+      "limitations": "Verified bounded package boundary; no guarantee of exploit-free content or deployment certification. Quarantine capture and scheduler are explicit opt-ins; custom scanner policy changes require policy_version increment. See file-security.md for supported formats, authorization, native dependencies and private-storage deployment requirements."
     },
     {
       "id": "HTTP-0046",
@@ -16231,7 +17075,7 @@
       "sources": [
         "final §24 / Artisan Commands and Scheduling / line 966"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Services/State.php",
         "src/Services/DatabaseRuntimeModeStore.php",
@@ -16250,9 +17094,10 @@
       ],
       "verification": [
         "Final complete local suite: 391 tests / 6818 assertions, zero skips/warnings/risky/deprecations; 91.34% (2289/2506). Real PostgreSQL/Redis competing administrators, cache eviction, authenticated snapshot tampering/expiry/rollback, autonomous connection, atomic audit rollback and bounded mode history executed. Both fresh Laravel 12/13 hosts passed actual recovered Protect enforcement. Focused original/new regressions: 47 tests / 203 assertions; zero-error Larastan.",
-        "Final sequential MySQL/PostgreSQL each: 365 ordinary tests / 1257 assertions plus 5 required shared-storage concurrency tests / 129 assertions. Final fresh-host smoke checks and strict validation/live audit/fresh-cache Pint/zero-error Larastan passed."
+        "Final sequential MySQL/PostgreSQL each: 365 ordinary tests / 1257 assertions plus 5 required shared-storage concurrency tests / 129 assertions. Final fresh-host smoke checks and strict validation/live audit/fresh-cache Pint/zero-error Larastan passed.",
+        "Commit 9c32ebebd33860951f052010508e6360959fe85a: GitHub run 47472244441 passed all 34 jobs, including required runtime concurrency on MySQL/PostgreSQL Laravel12/13; remote coverage 385 tests / 1588 assertions, 91.30% (2288/2506)."
       ],
-      "limitations": "Mode authority only; full versioned rule/tenant policy management remains separate. Warm reads query no database; cold/expired five-second snapshots require authority. Central autonomous connection needed under host transactions/tenant connection switching. Explicit global exceptions and emergency Monitor remain application-owned. Legacy import requires prior unique prefixes and coordinated old-worker shutdown. Remote mode verification pending."
+      "limitations": "Mode authority only; full versioned rule/tenant policy management remains separate. Warm reads query no database; cold/expired five-second snapshots require authority. Central autonomous connection needed under host transactions/tenant connection switching. Explicit global exceptions and emergency Monitor remain application-owned. Legacy import requires prior unique prefixes and coordinated old-worker shutdown."
     },
     {
       "id": "CORE-0113",
@@ -16524,7 +17369,7 @@
       "sources": [
         "final §25 / Configuration and Safe Defaults / line 1003"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Services/State.php",
         "src/Services/DatabaseRuntimeModeStore.php",
@@ -16543,9 +17388,10 @@
       ],
       "verification": [
         "Final complete local suite: 391 tests / 6818 assertions, zero skips/warnings/risky/deprecations; 91.34% (2289/2506). Real PostgreSQL/Redis competing administrators, cache eviction, authenticated snapshot tampering/expiry/rollback, autonomous connection, atomic audit rollback and bounded mode history executed. Both fresh Laravel 12/13 hosts passed actual recovered Protect enforcement. Focused original/new regressions: 47 tests / 203 assertions; zero-error Larastan.",
-        "Final sequential MySQL/PostgreSQL each: 365 ordinary tests / 1257 assertions plus 5 required shared-storage concurrency tests / 129 assertions. Final fresh-host smoke checks and strict validation/live audit/fresh-cache Pint/zero-error Larastan passed."
+        "Final sequential MySQL/PostgreSQL each: 365 ordinary tests / 1257 assertions plus 5 required shared-storage concurrency tests / 129 assertions. Final fresh-host smoke checks and strict validation/live audit/fresh-cache Pint/zero-error Larastan passed.",
+        "Commit 9c32ebebd33860951f052010508e6360959fe85a: GitHub run 47472244441 passed all 34 jobs, including required runtime concurrency on MySQL/PostgreSQL Laravel12/13; remote coverage 385 tests / 1588 assertions, 91.30% (2288/2506)."
       ],
-      "limitations": "Mode authority only; full versioned rule/tenant policy management remains separate. Warm reads query no database; cold/expired five-second snapshots require authority. Central autonomous connection needed under host transactions/tenant connection switching. Explicit global exceptions and emergency Monitor remain application-owned. Legacy import requires prior unique prefixes and coordinated old-worker shutdown. Remote mode verification pending."
+      "limitations": "Mode authority only; full versioned rule/tenant policy management remains separate. Warm reads query no database; cold/expired five-second snapshots require authority. Central autonomous connection needed under host transactions/tenant connection switching. Explicit global exceptions and emergency Monitor remain application-owned. Legacy import requires prior unique prefixes and coordinated old-worker shutdown."
     },
     {
       "id": "CORE-0136",
@@ -18830,11 +19676,19 @@
       "sources": [
         "final §34 / Documentation / line 1337"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "docs/file-security.md"
+      ],
+      "tests": [
+        "tests/installation.php",
+        "tests/Feature/QuarantineCommandTest.php",
+        "tests/Feature/QuarantineManagementTest.php"
+      ],
+      "verification": [
+        "Guide matches locally exercised API, commands, scheduling, private release and scanner behavior; remote verification pending."
+      ],
+      "limitations": "PDF structural validation and full quarantine dashboard remain incomplete and are documented explicitly."
     },
     {
       "id": "REL-0199",
