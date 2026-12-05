@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace DevpuraShalin\Security\Middleware;
 
 use Closure;
+use DevpuraShalin\Security\Api\ApiRequestInspector;
 use DevpuraShalin\Security\Contracts\ContextualDecisionPolicy;
 use DevpuraShalin\Security\Contracts\DecisionPolicy;
 use DevpuraShalin\Security\Contracts\RequestPolicyResolver;
@@ -268,15 +269,7 @@ final class InspectRequest
         if (isset($settings['content_types']) && ! in_array(strtolower(explode(';', (string) $request->header('Content-Type'))[0]), $settings['content_types'])) {
             $findings[] = new Finding('api.content_type', 'protocol', 80, 1, 'headers', true);
         }
-        if (isset($settings['required_json']) && strlen($c->body) <= config('security.limits.inspect_bytes')) {
-            $json = json_decode($c->body, true, (int) config('security.limits.json_depth'));
-            foreach ($settings['required_json'] as $key) {
-                if (! is_array($json) || ! array_key_exists($key, $json)) {
-                    $findings[] = new Finding('api.json_policy', 'structure', 80, 1, 'body', true);
-                    break;
-                }
-            }
-        }
+        $findings = array_merge($findings, app(ApiRequestInspector::class)->inspect($c, $settings));
 
         return $findings;
     }

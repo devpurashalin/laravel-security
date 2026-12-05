@@ -47,6 +47,25 @@ final class PolicyBoundary
             }
         }
 
+        $effective['_security_schemas'] = [];
+        $effective['_security_graphql'] = [];
+        foreach ([$global, $requested] as $source) {
+            if (array_key_exists('json_schema', $source) && ! in_array($source['json_schema'], $effective['_security_schemas'], true)) {
+                $effective['_security_schemas'][] = $source['json_schema'];
+            }
+            if (array_key_exists('graphql', $source)) {
+                if (! is_array($source['graphql'])) {
+                    throw new ControlUnavailable('api_policy');
+                }
+                if (! in_array($source['graphql'], $effective['_security_graphql'], true)) {
+                    $effective['_security_graphql'][] = $source['graphql'];
+                }
+            }
+        }
+        if (isset($global['api_versions'])) {
+            $effective['api_versions'] = array_values(array_intersect($global['api_versions'], $effective['api_versions'] ?? []));
+        }
+
         $effective['_security_endpoint'] = $global['_security_endpoint'] ?? $context->path;
         if (isset($global['rate_windows'])) {
             $windows = [];

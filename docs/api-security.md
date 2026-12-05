@@ -1,35 +1,35 @@
-# HTTP and API security
+# API request policies
 
-The global middleware covers requests reaching Laravel regardless of browser/client, path existence, web/API route groups, Inertia, Livewire or authentication library. It does not classify cURL/Postman/Python as malicious. It runs before route middleware; authenticated users, route names and tenant context might not yet be available. Configure server-side context resolution early or use ApplicationReporter after authentication for identity-dependent findings.
+Every eligible HTTP request is inspected independently of client identity. No rule treats a browser, mobile client, cURL or Postman as malicious merely because of its user agent. Laravel authentication and application authorization remain authoritative.
 
-Example path policies in published configuration:
+Configure path policies in `security.policies`. The default policy resolver uses canonical paths and the existing policy boundary preserves mandatory published global requirements when a trusted tenant resolver adds restrictions. Supported controls include `methods`, `content_types`, `max_bytes`, `pagination_max`, `required_json`, `api_versions`, `json_schema` and `graphql`. `api_versions` checks the configured `security.api.version_header` (default `X-API-Version`), and lists intersect across the global/tenant boundary. Size limits inspect actual bounded bytes as well as declared length, and rewind the stream for the application. An invalid required policy fails closed in Protect/Strict.
 
 ```php
 'policies' => [
-    '/api/v1/*' => ['rate'=>60, 'window'=>60, 'pagination_max'=>100],
-    '/api/v1/orders' => [
-        'mode'=>'protect', 'methods'=>['POST'],
-        'content_types'=>['application/json'], 'required_json'=>['items'],
+    '/api/orders' => [
+        'methods' => ['POST'],
+        'content_types' => ['application/json'],
+        'max_bytes' => 16384,
+        'api_versions' => ['v2'],
+        'json_schema' => [
+            'type' => 'object',
+            'properties' => ['quantity' => ['type' => 'integer', 'minimum' => 1, 'maximum' => 100]],
+            'required' => ['quantity'],
+            'additionalProperties' => false,
+        ],
     ],
+    '/graphql' => ['graphql' => ['max_depth' => 12, 'max_tokens' => 2000, 'max_complexity' => 500]],
 ],
 ```
 
-Required JSON keys are top-level presence checks on bounded JSON, not JSON Schema or GraphQL complexity validation. Pagination checks cover `per_page`. Business validation remains the host's responsibility. Endpoint rate groups share a bucket when their effective policy settings are identical. The global limit counts all paths together per resolved identity, preventing path randomization from bypassing that limit. Fixed windows can allow a burst across boundaries; they are not sliding windows or concurrency semaphores.
+JSON bodies are fully decoded within `api.json_max_bytes` (default 32,768 bytes) and `api.json_max_nodes` (default 2,000 values/containers), with the existing depth limit. Oversized or excessively wide JSON produces an explicit resource-policy finding; the package does not claim to scan an uninspected suffix. These resource policies reject in Protect/Strict and observe in Monitor. Increasing JSON budgets is an explicit capacity decision; the global body ceiling remains mandatory. The general lexical sample still has its separate inspection limit. Multipart uploads use their file inspection pipeline. Vendor `+json` media types are structurally recognized but must also be permitted by configured content-type policy.
 
-Global identity selects an available authenticated user, otherwise a non-secret bearer-token fingerprint, otherwise IP. An independent IP bucket (default 300/window) also constrains rotating unverified bearer strings. Use ingress limits and authentication integration for stronger anonymous-abuse controls. NAT users share an IP bucket. Existing host Laravel throttles remain independent.
+JSON Schema uses Opis 2.6.3 or newer in compliant mode. Schemas are trusted application configuration, never request-provided. No filesystem/network resolver or executable extension is registered. Supported references are nonrecursive local JSON pointers (`#/$defs/...`); external references, identifiers and dynamic/recursive references are rejected as configuration failures. Schema text is limited to 32 KiB and expansion to 256 nodes. Regex patterns are limited to 16 unique patterns and 256 bytes each; PCRE backtracking/recursion limits are temporarily bounded and restored in `finally`. Every request string/key is preflighted against configured patterns so a regex resource failure cannot be hidden in a negated/conditional branch. A resource failure is a visible unavailable-control response in enforcement modes, rather than an ignored validation failure. Use simple anchored patterns and application validation for detailed domain constraints. This is a deliberately bounded local schema profile, not support for every possible recursive schema.
 
-401/403/404/419 response counters detect repeated failures after the response. They cannot reverse a completed business action and do not identify invalid/revoked tokens independently. Integrate OTP failures, token revocation, password reset abuse, BOLA/BFLA, resource budgets and idempotency through custom detectors and ApplicationReporter. Sanctum and Passport are not required and their dedicated compatibility suites have not been run. REST/JSON requests work directly; GraphQL-specific cost analysis is not implemented.
+GraphQL uses webonyx/graphql-php 15.52.1 or newer with parser token and recursion limits. It accepts JSON envelopes, raw `application/graphql` bodies and GET `query`/JSON `variables` parameters. Batched envelopes and unresolved persisted queries are rejected when GraphQL policy is enabled: a trusted host integration must expand persisted queries before inspection. Fragment expansion has an explicit work budget and rejects recursive/missing fragments. Depth and conservative expanded selection count are enforced before any application resolver runs; directives are conservatively counted even when they might skip a selection.
 
-## Webhook verification
+Bind `Contracts\GraphqlSchemaProvider` to supply the actual trusted `GraphQL\Type\Schema`. The package then applies native document validation, depth and complexity rules, including host field complexity functions and variables, with one reported validation/coercion error. Complexity functions must be bounded, pure and free of database/network calls; application field resolvers are never executed by inspection. Without a provider, limits cover syntax and expanded selections; resolver-specific list cost and full schema semantics remain the host's responsibility. Package inspection does not replace server validation or authorization.
 
-```php
-$valid = app(\DevpuraShalin\Security\Http\WebhookVerifier::class)
-    ->verify('provider-a', $request->getContent(), $timestamp, $hexSignature, $secret);
-abort_unless($valid, 401);
-```
+Global and tenant schemas/GraphQL constraints are evaluated together: a tenant cannot replace a mandatory schema with `true` or remove the global depth budget. Native authentication phase integration is documented in authentication-enforcement.md. Signature verification, replay prevention, persistent idempotency and Sanctum/Passport qualification are separate outstanding requirements at this checkpoint.
 
-Protocol is hex HMAC-SHA256 of `timestamp.raw-body`, where the period is literal. Timestamp tolerance defaults to 300 seconds. The verified signature is atomically reserved for twice that tolerance, rejecting replay. Cache failure throws; fail closed in the webhook endpoint. Providers using another signing format need an adapter; never apply this verifier to a mismatched provider protocol. Supply tenant-qualified provider names when secrets are tenant-specific. Idempotency for successful business actions remains a separate application responsibility.
-
-## Outgoing HTTP
-
-Use `SafeHttpClient::get($url)` or `send($method,$url,$json,$headers)` explicitly. Ordinary Laravel Http calls are not changed. Only exact allowlisted HTTPS hostnames on port 443 pass. DNS results must all be public; one validated address is pinned with cURL. Redirects are never followed, proxies disabled, TLS verification required, automatic decompression disabled, and response size/timeout bounded. The response may remain compressed; consumers must not decompress untrusted data without their own expansion limit. Network egress controls are still necessary. Tests use fake transport and injected DNS; real TLS, DNS rebinding under live network conditions, and alternate HTTP transports require deployment testing.
+Maintainer references: [Opis compliant validator](https://opis.io/json-schema/2.x/php-validator.html), [GraphQL resource controls](https://webonyx.github.io/graphql-php/security/).

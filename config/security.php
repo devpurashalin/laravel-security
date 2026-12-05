@@ -13,6 +13,7 @@ return [
     'application' => env('APP_NAME', 'laravel'),
     'except' => [],
     'limits' => ['body_bytes' => 1048576, 'inspect_bytes' => 32768, 'path_bytes' => 4096, 'parameters' => 200, 'json_depth' => 32, 'headers' => 100, 'header_bytes' => 16384],
+    'api' => ['json_max_bytes' => 32768, 'json_max_nodes' => 2000, 'version_header' => 'X-API-Version'],
     'hosts' => [], // Exact names or fnmatch patterns; independent of trusted proxy headers.
     'methods' => ['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     'content_types' => ['application/json', 'application/x-www-form-urlencoded', 'multipart/form-data', 'text/plain', 'application/graphql'],

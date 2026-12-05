@@ -2018,11 +2018,21 @@
         "master §8 / Complete API Security / line 313",
         "final §9 / Complete API Security / line 349"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Api/ApiRequestInspector.php",
+        "src/Api/LocalJsonSchema.php",
+        "src/Api/GraphqlInspector.php",
+        "src/Contracts/GraphqlSchemaProvider.php",
+        "docs/api-security.md"
+      ],
+      "tests": [
+        "tests/Security/ApiPolicyTest.php"
+      ],
+      "verification": [
+        "Local complete suite: 250 tests / 6417 assertions, zero skips; 92.34% (1580/1711). MySQL/PostgreSQL each 240 tests / 916 assertions plus 93-assertion concurrent fixture. Fresh Laravel 12/13 installations passed."
+      ],
+      "limitations": "Bounded local nonrecursive JSON Schema profile; external/dynamic refs unavailable by design. GraphQL without a trusted schema provider measures syntax/depth/expanded selections, not resolver-specific cost. Persisted queries require trusted expansion; batch envelopes rejected. Live framework/provider certification remains separate."
     },
     {
       "id": "API-0006",
@@ -2080,7 +2090,7 @@
         "master §8 / Complete API Security / line 318",
         "final §7 / Complete Persistent Firewall / line 263"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Middleware/EnforceIdentity.php",
         "src/Services/LaravelUserIdentityResolver.php",
@@ -2091,7 +2101,8 @@
         "tests/Security/AuthenticatedIdentityTest.php"
       ],
       "verification": [
-        "Local PHP 8.5 / Laravel 13: full 238 tests / 6378 assertions; 92.63% line coverage, zero skips; fresh Laravel 12/13 installation checks passed."
+        "Local PHP 8.5 / Laravel 13: full 238 tests / 6378 assertions; 92.63% line coverage, zero skips; fresh Laravel 12/13 installation checks passed.",
+        "Commit 5e62677a61de3e51d5db4de9f120c8d085c58b69; GitHub run 47449748994: 28/28 jobs passed; 236 tests / 1184 assertions, 92.63% (1407/1519)."
       ],
       "limitations": "Native Laravel controlled guard and session flows verified. Sanctum, Passport and actual Octane runtime qualification remain outstanding; custom authentication and tenant middleware must establish trusted context before security.identity."
     },
@@ -10498,7 +10509,7 @@
       "sources": [
         "final §7 / Complete Persistent Firewall / line 265"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Middleware/EnforceIdentity.php",
         "src/Services/LaravelUserIdentityResolver.php",
@@ -10509,7 +10520,8 @@
         "tests/Security/AuthenticatedIdentityTest.php"
       ],
       "verification": [
-        "Local PHP 8.5 / Laravel 13: full 238 tests / 6378 assertions; 92.63% line coverage, zero skips; fresh Laravel 12/13 installation checks passed."
+        "Local PHP 8.5 / Laravel 13: full 238 tests / 6378 assertions; 92.63% line coverage, zero skips; fresh Laravel 12/13 installation checks passed.",
+        "Commit 5e62677a61de3e51d5db4de9f120c8d085c58b69; GitHub run 47449748994: 28/28 jobs passed; 236 tests / 1184 assertions, 92.63% (1407/1519)."
       ],
       "limitations": "Native Laravel controlled guard and session flows verified. Sanctum, Passport and actual Octane runtime qualification remain outstanding; custom authentication and tenant middleware must establish trusted context before security.identity."
     },
@@ -11074,7 +11086,7 @@
       "sources": [
         "final §8 / Distributed Rate Limiting / line 314"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Middleware/EnforceIdentity.php",
         "src/Services/LaravelUserIdentityResolver.php",
@@ -11085,7 +11097,8 @@
         "tests/Security/AuthenticatedIdentityTest.php"
       ],
       "verification": [
-        "Local PHP 8.5 / Laravel 13: full 238 tests / 6378 assertions; 92.63% line coverage, zero skips; fresh Laravel 12/13 installation checks passed."
+        "Local PHP 8.5 / Laravel 13: full 238 tests / 6378 assertions; 92.63% line coverage, zero skips; fresh Laravel 12/13 installation checks passed.",
+        "Commit 5e62677a61de3e51d5db4de9f120c8d085c58b69; GitHub run 47449748994: 28/28 jobs passed; 236 tests / 1184 assertions, 92.63% (1407/1519)."
       ],
       "limitations": "Native Laravel controlled guard and session flows verified. Sanctum, Passport and actual Octane runtime qualification remain outstanding; custom authentication and tenant middleware must establish trusted context before security.identity."
     },
@@ -11095,7 +11108,7 @@
       "sources": [
         "final §8 / Distributed Rate Limiting / line 315"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Middleware/EnforceIdentity.php",
         "src/Services/LaravelUserIdentityResolver.php",
@@ -11106,7 +11119,8 @@
         "tests/Security/AuthenticatedIdentityTest.php"
       ],
       "verification": [
-        "Local PHP 8.5 / Laravel 13: full 238 tests / 6378 assertions; 92.63% line coverage, zero skips; fresh Laravel 12/13 installation checks passed."
+        "Local PHP 8.5 / Laravel 13: full 238 tests / 6378 assertions; 92.63% line coverage, zero skips; fresh Laravel 12/13 installation checks passed.",
+        "Commit 5e62677a61de3e51d5db4de9f120c8d085c58b69; GitHub run 47449748994: 28/28 jobs passed; 236 tests / 1184 assertions, 92.63% (1407/1519)."
       ],
       "limitations": "Native Laravel controlled guard and session flows verified. Sanctum, Passport and actual Octane runtime qualification remain outstanding; custom authentication and tenant middleware must establish trusted context before security.identity."
     },
@@ -11116,7 +11130,7 @@
       "sources": [
         "final §8 / Distributed Rate Limiting / line 316"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Middleware/EnforceIdentity.php",
         "src/Services/LaravelUserIdentityResolver.php",
@@ -11127,7 +11141,8 @@
         "tests/Security/AuthenticatedIdentityTest.php"
       ],
       "verification": [
-        "Local PHP 8.5 / Laravel 13: full 238 tests / 6378 assertions; 92.63% line coverage, zero skips; fresh Laravel 12/13 installation checks passed."
+        "Local PHP 8.5 / Laravel 13: full 238 tests / 6378 assertions; 92.63% line coverage, zero skips; fresh Laravel 12/13 installation checks passed.",
+        "Commit 5e62677a61de3e51d5db4de9f120c8d085c58b69; GitHub run 47449748994: 28/28 jobs passed; 236 tests / 1184 assertions, 92.63% (1407/1519)."
       ],
       "limitations": "Native Laravel controlled guard and session flows verified. Sanctum, Passport and actual Octane runtime qualification remain outstanding; custom authentication and tenant middleware must establish trusted context before security.identity."
     },
@@ -11375,11 +11390,21 @@
       "sources": [
         "final §9 / Complete API Security / line 343"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Api/ApiRequestInspector.php",
+        "src/Api/LocalJsonSchema.php",
+        "src/Api/GraphqlInspector.php",
+        "src/Contracts/GraphqlSchemaProvider.php",
+        "docs/api-security.md"
+      ],
+      "tests": [
+        "tests/Security/ApiPolicyTest.php"
+      ],
+      "verification": [
+        "Local complete suite: 250 tests / 6417 assertions, zero skips; 92.34% (1580/1711). MySQL/PostgreSQL each 240 tests / 916 assertions plus 93-assertion concurrent fixture. Fresh Laravel 12/13 installations passed."
+      ],
+      "limitations": "Bounded local nonrecursive JSON Schema profile; external/dynamic refs unavailable by design. GraphQL without a trusted schema provider measures syntax/depth/expanded selections, not resolver-specific cost. Persisted queries require trusted expansion; batch envelopes rejected. Live framework/provider certification remains separate."
     },
     {
       "id": "API-0028",
@@ -11387,11 +11412,21 @@
       "sources": [
         "final §9 / Complete API Security / line 344"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Api/ApiRequestInspector.php",
+        "src/Api/LocalJsonSchema.php",
+        "src/Api/GraphqlInspector.php",
+        "src/Contracts/GraphqlSchemaProvider.php",
+        "docs/api-security.md"
+      ],
+      "tests": [
+        "tests/Security/ApiPolicyTest.php"
+      ],
+      "verification": [
+        "Local complete suite: 250 tests / 6417 assertions, zero skips; 92.34% (1580/1711). MySQL/PostgreSQL each 240 tests / 916 assertions plus 93-assertion concurrent fixture. Fresh Laravel 12/13 installations passed."
+      ],
+      "limitations": "Bounded local nonrecursive JSON Schema profile; external/dynamic refs unavailable by design. GraphQL without a trusted schema provider measures syntax/depth/expanded selections, not resolver-specific cost. Persisted queries require trusted expansion; batch envelopes rejected. Live framework/provider certification remains separate."
     },
     {
       "id": "API-0029",
@@ -11399,11 +11434,21 @@
       "sources": [
         "final §9 / Complete API Security / line 345"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Api/ApiRequestInspector.php",
+        "src/Api/LocalJsonSchema.php",
+        "src/Api/GraphqlInspector.php",
+        "src/Contracts/GraphqlSchemaProvider.php",
+        "docs/api-security.md"
+      ],
+      "tests": [
+        "tests/Security/ApiPolicyTest.php"
+      ],
+      "verification": [
+        "Local complete suite: 250 tests / 6417 assertions, zero skips; 92.34% (1580/1711). MySQL/PostgreSQL each 240 tests / 916 assertions plus 93-assertion concurrent fixture. Fresh Laravel 12/13 installations passed."
+      ],
+      "limitations": "Bounded local nonrecursive JSON Schema profile; external/dynamic refs unavailable by design. GraphQL without a trusted schema provider measures syntax/depth/expanded selections, not resolver-specific cost. Persisted queries require trusted expansion; batch envelopes rejected. Live framework/provider certification remains separate."
     },
     {
       "id": "API-0030",
@@ -11411,11 +11456,21 @@
       "sources": [
         "final §9 / Complete API Security / line 346"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Api/ApiRequestInspector.php",
+        "src/Api/LocalJsonSchema.php",
+        "src/Api/GraphqlInspector.php",
+        "src/Contracts/GraphqlSchemaProvider.php",
+        "docs/api-security.md"
+      ],
+      "tests": [
+        "tests/Security/ApiPolicyTest.php"
+      ],
+      "verification": [
+        "Local complete suite: 250 tests / 6417 assertions, zero skips; 92.34% (1580/1711). MySQL/PostgreSQL each 240 tests / 916 assertions plus 93-assertion concurrent fixture. Fresh Laravel 12/13 installations passed."
+      ],
+      "limitations": "Bounded local nonrecursive JSON Schema profile; external/dynamic refs unavailable by design. GraphQL without a trusted schema provider measures syntax/depth/expanded selections, not resolver-specific cost. Persisted queries require trusted expansion; batch envelopes rejected. Live framework/provider certification remains separate."
     },
     {
       "id": "API-0031",
@@ -11459,11 +11514,21 @@
       "sources": [
         "final §9 / Complete API Security / line 351"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Api/ApiRequestInspector.php",
+        "src/Api/LocalJsonSchema.php",
+        "src/Api/GraphqlInspector.php",
+        "src/Contracts/GraphqlSchemaProvider.php",
+        "docs/api-security.md"
+      ],
+      "tests": [
+        "tests/Security/ApiPolicyTest.php"
+      ],
+      "verification": [
+        "Local complete suite: 250 tests / 6417 assertions, zero skips; 92.34% (1580/1711). MySQL/PostgreSQL each 240 tests / 916 assertions plus 93-assertion concurrent fixture. Fresh Laravel 12/13 installations passed."
+      ],
+      "limitations": "Bounded local nonrecursive JSON Schema profile; external/dynamic refs unavailable by design. GraphQL without a trusted schema provider measures syntax/depth/expanded selections, not resolver-specific cost. Persisted queries require trusted expansion; batch envelopes rejected. Live framework/provider certification remains separate."
     },
     {
       "id": "API-0035",
@@ -11507,7 +11572,7 @@
       "sources": [
         "final §9 / Complete API Security / line 356"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Middleware/EnforceIdentity.php",
         "src/Services/LaravelUserIdentityResolver.php",
@@ -11518,7 +11583,8 @@
         "tests/Security/AuthenticatedIdentityTest.php"
       ],
       "verification": [
-        "Local PHP 8.5 / Laravel 13: full 238 tests / 6378 assertions; 92.63% line coverage, zero skips; fresh Laravel 12/13 installation checks passed."
+        "Local PHP 8.5 / Laravel 13: full 238 tests / 6378 assertions; 92.63% line coverage, zero skips; fresh Laravel 12/13 installation checks passed.",
+        "Commit 5e62677a61de3e51d5db4de9f120c8d085c58b69; GitHub run 47449748994: 28/28 jobs passed; 236 tests / 1184 assertions, 92.63% (1407/1519)."
       ],
       "limitations": "Native Laravel controlled guard and session flows verified. Sanctum, Passport and actual Octane runtime qualification remain outstanding; custom authentication and tenant middleware must establish trusted context before security.identity."
     },
