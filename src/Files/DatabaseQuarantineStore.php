@@ -440,9 +440,11 @@ final class DatabaseQuarantineStore implements QuarantineStore
         if (! is_array($uploads)) {
             throw new \RuntimeException('Upload policy is unavailable.');
         }
-        $fields = array_intersect_key($uploads, array_fill_keys(['max_bytes', 'image_pixels', 'allowed', 'archive_entries', 'archive_bytes', 'archive_entry_bytes', 'archive_ratio', 'scanner_required'], true));
+        $fields = array_intersect_key($uploads, array_fill_keys(['max_bytes', 'image_pixels', 'allowed', 'archive_entries', 'archive_bytes', 'archive_entry_bytes', 'archive_ratio', 'scanner_required', 'pdf'], true));
 
-        return hash('sha256', json_encode([1, $this->limit('policy_version', 1, 1000000000), $fields, config('security.uploads.clamav.enabled', false)], JSON_THROW_ON_ERROR));
+        // Version 2 requires structural document inspection, including hosts
+        // whose previously published configuration has no new PDF settings.
+        return hash('sha256', json_encode([2, $this->limit('policy_version', 1, 1000000000), $fields, config('security.uploads.clamav.enabled', false)], JSON_THROW_ON_ERROR));
     }
 
     private function rows(string $tenantKey): Builder

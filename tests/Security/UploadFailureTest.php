@@ -13,6 +13,23 @@ use Illuminate\Http\UploadedFile;
 
 final class UploadFailureTest extends TestCase
 {
+    public function test_allowed_alias_cannot_bypass_image_decoding_or_unsupported_document_rejection(): void
+    {
+        $image = UploadedFile::fake()->image('owned.png', 4, 5);
+        $truncated = substr(file_get_contents($image->getPathname()), 0, 32);
+        config(['security.uploads.allowed' => ['dat' => ['image/png']]]);
+        $result = app(UploadInspector::class)->inspect(UploadedFile::fake()->createWithContent('owned.dat', $truncated), hrtime(true) / 1e9 + 5);
+        self::assertSame('rejected', $result->status);
+        self::assertContains('upload.image', array_column($result->findings, 'rule'));
+        foreach (["\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1".str_repeat("\0", 512), '{\\rtf1\\ansi controlled fixture}'] as $bytes) {
+            $mime = (new \finfo(FILEINFO_MIME_TYPE))->buffer($bytes);
+            config(['security.uploads.allowed' => ['dat' => [$mime]]]);
+            $result = app(UploadInspector::class)->inspect(UploadedFile::fake()->createWithContent('owned.dat', $bytes), hrtime(true) / 1e9 + 5);
+            self::assertSame('rejected', $result->status);
+            self::assertContains('upload.document_unsupported', array_column($result->findings, 'rule'));
+        }
+    }
+
     public function test_invalid_policy_types_and_bounds_fail_closed_before_content_approval(): void
     {
         $original = config('security.uploads');

@@ -10,6 +10,9 @@ inputs:
   coverage:
     description: none or xdebug
     default: none
+  pdf:
+    description: Provision and require actual bounded native PDF inspection
+    default: 'false'
 runs:
   using: composite
   steps:
@@ -19,6 +22,21 @@ runs:
         extensions: mbstring, fileinfo, pdo_sqlite, pdo_mysql, pdo_pgsql, redis, sodium, zip, curl, gd, pcntl, posix
         coverage: ${{ inputs.coverage }}
         tools: composer:v2
+    - name: Provision required native PDF parser
+      if: ${{ inputs.pdf == 'true' }}
+      shell: bash
+      run: |
+        mkdir -p artifacts
+        sudo apt-get update
+        sudo apt-get install --no-install-recommends -y python3 cmake git g++ libjpeg-dev zlib1g-dev
+        SHIELD_QPDF_ROOT=$(mktemp -d "$RUNNER_TEMP/shield-qpdf.XXXXXX")
+        python3 tools/build-qpdf.py --prefix "$SHIELD_QPDF_ROOT/install" --work "$SHIELD_QPDF_ROOT/work"
+        cp "$SHIELD_QPDF_ROOT/install/build.json" artifacts/qpdf-build.json
+        SHIELD_QPDF_SHA=$(sha256sum "$SHIELD_QPDF_ROOT/install/bin/qpdf" | cut -d ' ' -f1)
+        echo "SECURITY_PDF_BINARY=$SHIELD_QPDF_ROOT/install/bin/qpdf" >> "$GITHUB_ENV"
+        echo "SECURITY_PDF_BINARY_SHA256=$SHIELD_QPDF_SHA" >> "$GITHUB_ENV"
+        echo "$SHIELD_QPDF_ROOT/install/bin" >> "$GITHUB_PATH"
+        echo 'SHIELD_PDF_REQUIRED=1' >> "$GITHUB_ENV"
     - name: Install dependencies
       shell: bash
       env:

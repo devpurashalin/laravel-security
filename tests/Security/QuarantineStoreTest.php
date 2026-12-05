@@ -10,6 +10,7 @@ use DevpuraShalin\Security\Exceptions\ControlUnavailable;
 use DevpuraShalin\Security\Files\QuarantineFile;
 use DevpuraShalin\Security\Tests\TestCase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
@@ -297,6 +298,26 @@ final class QuarantineStoreTest extends TestCase
         self::assertTrue($result['releasable']);
         $reader = $this->reader($store, $record['id'], null);
         self::assertSame('Controlled private file.', stream_get_contents($reader->stream()));
+    }
+
+    public function test_document_policy_upgrade_invalidates_old_receipts_with_legacy_published_configuration(): void
+    {
+        $uploads = config('security.uploads');
+        unset($uploads['pdf']);
+        config(['security.uploads' => $uploads]);
+        $store = app(QuarantineStore::class);
+        $record = $store->stage($this->upload(), null, 'operator');
+        self::assertTrue($store->inspect($record['id'], null, 'worker')['releasable']);
+        $row = DB::table('security_quarantine')->where('id', $record['id'])->first();
+        $receipt = json_decode(Crypt::decryptString($row->receipt), true, 16, JSON_THROW_ON_ERROR);
+        // Reproduce the signed policy-v1 envelope emitted by the previously
+        // verified implementation, without assuming new config was published.
+        $fields = array_intersect_key($uploads, array_fill_keys(['max_bytes', 'image_pixels', 'allowed', 'archive_entries', 'archive_bytes', 'archive_entry_bytes', 'archive_ratio', 'scanner_required'], true));
+        $receipt['policy'] = hash('sha256', json_encode([1, 1, $fields, false], JSON_THROW_ON_ERROR));
+        DB::table('security_quarantine')->where('id', $record['id'])->update(['receipt' => Crypt::encryptString(json_encode($receipt, JSON_THROW_ON_ERROR))]);
+        self::assertFalse($store->find($record['id'], null)['releasable']);
+        $store->review($record['id'], null, 'rescan', 'operator');
+        self::assertTrue($store->inspect($record['id'], null, 'worker')['releasable']);
     }
 
     public function test_pruning_waits_for_active_private_reader_then_frees_both_quotas_once(): void

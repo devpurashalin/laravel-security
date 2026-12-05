@@ -37,7 +37,7 @@ php artisan security:disable --force
 - Dedicated sensitive-resource detection, bounded heuristic input detectors, HTTP size/method/header/JSON/parameter checks.
 - Score deduplication, confidence and rule weighting, explicit sensitive-resource blocking in enforcing modes.
 - Fixed-window counters, configurable endpoint policies, IP/CIDR firewall, temporary/permanent/manual restrictions, opt-in temporary escalation.
-- [Bounded file inspection and private quarantine](docs/file-security.md): streamed bytes, names/MIME/signatures, native image decoding, actual ZIP decompression limits, optional local ClamAV and authorized encrypted storage. PDF structural validation remains incomplete.
+- [Bounded file inspection and private quarantine](docs/file-security.md): streamed bytes, names/MIME/signatures, native image decoding, actual ZIP decompression limits, optional local ClamAV and authorized encrypted storage. Conservative static PDF inspection requires Linux and an explicitly pinned, patched native tool; see the deployment prerequisites.
 - Response headers that preserve existing values; opt-in bounded text disclosure checks.
 - Sanitized incident logging or database aggregation; queued persistence and notifications; email and webhook adapters.
 - Optional Gate-protected Blade incident dashboard with tenant-scoped list, review and JSON export.

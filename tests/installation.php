@@ -2,9 +2,11 @@
 
 use DevpuraShalin\Security\Contracts\QuarantineStore;
 use DevpuraShalin\Security\Contracts\RuntimeModeStore;
+use DevpuraShalin\Security\Files\UploadInspector;
 use DevpuraShalin\Security\Firewall\Firewall;
 use DevpuraShalin\Security\Services\DatabaseRuntimeModeStore;
 use DevpuraShalin\Security\Services\State;
+use DevpuraShalin\Security\Tests\Fixtures\PdfDocument;
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -94,3 +96,22 @@ try {
     unlink($input);
 }
 echo "Fresh installation encrypted quarantine lifecycle and tenant isolation passed.\n";
+
+if (! is_array($app['config']->get('security.uploads.pdf'))) {
+    throw new RuntimeException('Fresh published configuration lacks the required PDF tool policy.');
+}
+require_once __DIR__.'/Fixtures/PdfDocument.php';
+$documentInput = tempnam(sys_get_temp_dir(), 'shield-install-pdf-');
+try {
+    file_put_contents($documentInput, PdfDocument::bytes());
+    $app['config']->set('security.uploads.allowed', ['pdf' => ['application/pdf']]);
+    $app['config']->set('security.uploads.pdf.binary_sha256', null);
+    $document = new UploadedFile($documentInput, 'controlled.pdf', null, UPLOAD_ERR_OK, true);
+    $result = $app->make(UploadInspector::class)->inspect($document, hrtime(true) / 1e9 + 5);
+    if ($result->status !== 'manual_review' || $result->scanner->status !== 'unavailable') {
+        throw new RuntimeException('Fresh host approved a PDF without an explicitly trusted parser.');
+    }
+} finally {
+    unlink($documentInput);
+}
+echo "Fresh installation published PDF policy and unapproved-tool failure passed.\n";

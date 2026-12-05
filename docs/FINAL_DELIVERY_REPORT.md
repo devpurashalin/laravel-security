@@ -8,7 +8,7 @@ The accepted pre-release and its independent CI architecture are preserved. New 
 
 ## 2. Initial and final Git revisions
 
-Accepted baseline: `2dd82a7fefa35047536f54c083b9e2553bc2b4de`. Latest remotely verified implementation: `9c32ebebd33860951f052010508e6360959fe85a`. A final implementation SHA will be recorded after remaining implementation and verification. Published history has not been rewritten.
+Accepted baseline: `2dd82a7fefa35047536f54c083b9e2553bc2b4de`. Latest remotely verified implementation/CI: `ebb0aab9a168b22ee500f306981b47fa0db0a827` / `7cd864eefe07b8db62fd51e2abbcaa102b38652b`. A final implementation SHA will be recorded after remaining implementation and verification. Published history has not been rewritten.
 
 ## 3. Architecture
 
@@ -20,8 +20,8 @@ The canonical 1,532 rows retain both source briefs and unique source references.
 
 | Classification | Count |
 |---|---:|
-| Implemented and remotely verified | 130 |
-| Implemented and locally verified | 40 |
+| Implemented and remotely verified | 170 |
+| Implemented and locally verified | 0 |
 | Implemented but externally unverified | 0 |
 | Partially implemented | 25 |
 | Not implemented | 1332 |
@@ -30,6 +30,8 @@ The canonical 1,532 rows retain both source briefs and unique source references.
 | Requires independent security certification | 3 |
 
 ## 5. Newly implemented functionality
+
+The current PDF extension adds bounded native syntax/decoded-stream/object checks, canonical-name/reference policies and mandatory executable approval. It builds pinned qpdf 12.4.2 with both maintainer security backports, statically links the parser core and verifies all three upstream security regressions. Actual patched Linux Laravel execution passed 35 tests / 266 assertions with genuine platform checks. Detected image/PDF content cannot evade structural checks through an allowed filename alias. The current full local and remote runs remain in progress; earlier remote file results below do not certify this extension. See file-security.md for supported formats, Linux/resource limits, mandatory digest and upgrade/reinspection requirements.
 
 Current file-security work adds bounded full-stream inspection, native image decoding, real ZIP decompression checks, local ClamAV INSTREAM and explicit encrypted quarantine with authenticated receipts, trusted tenant scope, authorized release, quotas, retention and opt-in scheduling. See [file-security boundaries](file-security.md). Quarantine dashboard workflows and complete structural PDF validation remain unfinished. Frozen-source full local verification passed 492 tests / 7,421 assertions, no skips, at 90.50% (3123/3451). Final MySQL verification passed 446 regression tests / 1,736 assertions plus eight concurrency tests / 170 assertions; the new 36-job remote workflow remains pending; these additions are not covered by the durable-mode remote result below.
 
@@ -75,6 +77,8 @@ Current local Larastan: zero errors, no added suppression/baseline. Latest remot
 
 ## 14. Dependency audit
 
+Native qpdf is separate from Composer auditing. The build pins base 4eba95899886e851cc41d76886483b347612f2a8 plus maintainer fixes 1894bd5a3e12aafe1624d92b5eff9ad1ca6024ee and 42e2c965d7d66220ae9d81c79acff5475f57baf3. The manifest records source/patch/binary hashes and actual upstream regression guards. The adapter rejects unpinned binaries; arbitrary system qpdf is not assumed safe from its version string. No advisory is ignored to enable this feature. Native OS library maintenance remains separate.
+
 Strict Composer validation and locked audit passed locally; zero reported vulnerability advisories. API revision passed all seven remote locked/resolved audit jobs. Opis 2.6.3 and webonyx/graphql-php 15.52.1 are resolved without ignored platform requirements. Advisory absence is not a supply-chain or security certification.
 
 ## 15. PHP/Laravel compatibility
@@ -108,6 +112,8 @@ Verified fixtures cover selected cache/database failures, cache eviction, perman
 Live notification providers have not been qualified. Durable routing/batching/outbox/failover completion and controlled protocol tests remain implementation tasks; live credential verification is separate. No messages were sent to real recipients for this task.
 
 ## 22. GitHub Actions evidence
+
+File-security [run 47507107678](https://github.com/devpurashalin/laravel-security/actions/runs/47507107678) passed all 36 jobs. Remote coverage: 479 tests / 2,129 assertions, 90.50% (3123/3451). Real ClamAV Laravel 12/13: four tests / 21 assertions each; all four SQL jobs passed eight concurrency tests / 170 assertions in addition to regression tests. Six compatibility and transport combinations, fresh installs, Redis, audits, Pint, static analysis and benchmark passed. This verifies the bounded implemented file scope; complete structural document validation and product certification remain unfinished.
 
 Accepted baseline: [47383563486](https://github.com/devpurashalin/laravel-security/actions/runs/47383563486). Latest native identity revision: [47449748994](https://github.com/devpurashalin/laravel-security/actions/runs/47449748994). Latest API revision: [47451131307](https://github.com/devpurashalin/laravel-security/actions/runs/47451131307), all 28 jobs passed. Independent jobs preserve audits/compatibility execution after formatting failures, always upload available artifacts, enforce coverage and feed a required always-running aggregator. Idempotency CI [47453568194](https://github.com/devpurashalin/laravel-security/actions/runs/47453568194) passed all 28 jobs, including required claim concurrency in all database jobs. Webhook CI [47463799127](https://github.com/devpurashalin/laravel-security/actions/runs/47463799127) passed all 28 jobs. Outgoing HTTP adds six independent required real-transport jobs (34 total); [run 47470453340](https://github.com/devpurashalin/laravel-security/actions/runs/47470453340) passed all 34 jobs. Durable-mode [run 47472244441](https://github.com/devpurashalin/laravel-security/actions/runs/47472244441) also passed all 34 jobs, including required competing mode updates/autonomous recovery in each database job.
 

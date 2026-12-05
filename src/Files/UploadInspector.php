@@ -15,7 +15,7 @@ use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 final class UploadInspector
 {
-    public function __construct(private FilenamePolicy $names, private ImageInspector $images, private ArchiveInspector $archives, private OperationalReporter $reporter, private RateLimiter $limiter) {}
+    public function __construct(private FilenamePolicy $names, private ImageInspector $images, private ArchiveInspector $archives, private OperationalReporter $reporter, private RateLimiter $limiter, private ?PdfInspector $pdf = null) {}
 
     public function inspect(#[\SensitiveParameter] UploadedFile $file, float $deadline, ?int $remainingBytes = null): FileInspection
     {
@@ -112,7 +112,7 @@ final class UploadInspector
             foreach ($probe->indicators() as $code) {
                 $findings[] = new Finding($code, 'upload', 100, .95, 'files');
             }
-            if (in_array($extension, ['png', 'jpg', 'jpeg', 'gif', 'webp'], true)) {
+            if (in_array($extension, ['png', 'jpg', 'jpeg', 'gif', 'webp'], true) || str_starts_with($mime, 'image/')) {
                 $image = $this->images->inspect($file->getPathname(), $maximum, $pixels, $deadline - hrtime(true) / 1e9);
                 if ($image === 'unavailable') {
                     throw new \RuntimeException('Required image structural inspection is unavailable.');
@@ -121,16 +121,28 @@ final class UploadInspector
                     $findings[] = $this->finding('upload.image');
                 }
             }
-            if ($extension === 'zip') {
+            if ($extension === 'zip' || in_array($mime, ['application/zip', 'application/x-zip-compressed'], true)) {
                 if (! class_exists(\ZipArchive::class)) {
                     throw new \RuntimeException('Required archive structural inspection is unavailable.');
                 }
                 if (! $this->archives->valid($file->getPathname(), $this->limit('archive_entries', 1000, 5000), $this->limit('archive_bytes', 104857600, 1073741824), $this->limit('archive_entry_bytes', 10485760, 104857600), $this->limit('archive_ratio', 100, 1000), $deadline)) {
                     $findings[] = $this->finding('upload.archive');
                 }
-            } elseif (ContentProbe::archive($prefix) || in_array($extension, ['tar', 'gz', 'bz2', 'xz', '7z', 'rar', 'zst', 'docx', 'xlsx', 'pptx', 'odt', 'ods'], true)) {
+            } elseif (ContentProbe::archive($prefix) || in_array($extension, ['tar', 'gz', 'bz2', 'xz', '7z', 'rar', 'zst', 'docx', 'xlsx', 'pptx', 'odt', 'ods'], true) || in_array($mime, ['application/x-tar', 'application/gzip', 'application/x-gzip', 'application/x-bzip2', 'application/x-xz', 'application/x-7z-compressed', 'application/vnd.rar', 'application/x-rar-compressed', 'application/zstd'], true)) {
                 // Unqualified container formats cannot silently bypass ZIP checks.
                 $findings[] = $this->finding('upload.archive_unsupported');
+            }
+            if (str_starts_with($prefix, "\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1") || strncasecmp($prefix, '{\\rtf', 5) === 0 || in_array($mime, ['application/msword', 'application/vnd.ms-excel', 'application/vnd.ms-powerpoint', 'application/rtf', 'text/rtf', 'application/postscript'], true)) {
+                $findings[] = $this->finding('upload.document_unsupported');
+            }
+            if (($extension === 'pdf' || $mime === 'application/pdf') && $findings === []) {
+                $document = ($this->pdf ?? app(PdfInspector::class))->inspect($file->getPathname(), $deadline - hrtime(true) / 1e9);
+                if ($document === 'unavailable') {
+                    throw new \RuntimeException('Required document structural inspection is unavailable.');
+                }
+                if ($document !== 'valid') {
+                    $findings[] = $this->finding('upload.document');
+                }
             }
             if ($findings !== []) {
                 return new FileInspection('rejected', $bytes, $mime, $digest, $scanner, $findings);
