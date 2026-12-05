@@ -2187,11 +2187,23 @@
         "master §8 / Complete API Security / line 325",
         "final §9 / Complete API Security / line 358"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Contracts/WebhookVerifier.php",
+        "src/Webhooks/HmacWebhookVerifier.php",
+        "src/Webhooks/InspectWebhook.php",
+        "src/Http/WebhookVerifier.php",
+        "docs/webhooks.md"
+      ],
+      "tests": [
+        "tests/Security/WebhookTest.php",
+        "tests/Integration/IdempotencyConcurrencyTest.php"
+      ],
+      "verification": [
+        "Local full suite 281 tests / 6567 assertions, zero skips; 91.60% (1853/2023). Controlled GitHub public vector, Slack/Stripe raw-byte signatures, rotation, freshness, receipts and uncertainty/privacy regressions passed.",
+        "Final router/outcome corrected source: 286 tests / 6587 assertions, zero skips; 91.63% (1862/2032). MySQL/PostgreSQL each 274 ordinary tests / 1069 assertions plus 3 concurrency fixtures / 110 assertions; both final fresh Laravel hosts passed."
+      ],
+      "limitations": "Controlled protocol verification only, no live provider deliveries/credentials. Finite retained receipts; GitHub has no signed timestamp and does not authenticate arbitrary delivery headers. Monitor does not enforce/reserve. Host business uniqueness and authorized reconciliation remain necessary. Legacy SDK now requires durable idempotency migration."
     },
     {
       "id": "API-0018",
@@ -2200,11 +2212,23 @@
         "master §8 / Complete API Security / line 326",
         "final §9 / Complete API Security / line 359"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and locally verified",
+      "implementation": [
+        "src/Contracts/WebhookVerifier.php",
+        "src/Webhooks/HmacWebhookVerifier.php",
+        "src/Webhooks/InspectWebhook.php",
+        "src/Http/WebhookVerifier.php",
+        "docs/webhooks.md"
+      ],
+      "tests": [
+        "tests/Security/WebhookTest.php",
+        "tests/Integration/IdempotencyConcurrencyTest.php"
+      ],
+      "verification": [
+        "Local full suite 281 tests / 6567 assertions, zero skips; 91.60% (1853/2023). Controlled GitHub public vector, Slack/Stripe raw-byte signatures, rotation, freshness, receipts and uncertainty/privacy regressions passed.",
+        "Final router/outcome corrected source: 286 tests / 6587 assertions, zero skips; 91.63% (1862/2032). MySQL/PostgreSQL each 274 ordinary tests / 1069 assertions plus 3 concurrency fixtures / 110 assertions; both final fresh Laravel hosts passed."
+      ],
+      "limitations": "Controlled protocol verification only, no live provider deliveries/credentials. Finite retained receipts; GitHub has no signed timestamp and does not authenticate arbitrary delivery headers. Monitor does not enforce/reserve. Host business uniqueness and authorized reconciliation remain necessary. Legacy SDK now requires durable idempotency migration."
     },
     {
       "id": "API-0019",
@@ -2212,7 +2236,7 @@
       "sources": [
         "master §8 / Complete API Security / line 327"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Contracts/IdempotencyStore.php",
         "src/Idempotency/DatabaseIdempotencyStore.php",
@@ -2225,7 +2249,8 @@
         "tests/Integration/IdempotencyConcurrencyTest.php"
       ],
       "verification": [
-        "Local full 268 tests / 6507 assertions, zero skips; 91.94% (1723/1874). MySQL/PostgreSQL each 256 ordinary tests / 989 assertions plus 3 concurrency tests / 110 assertions, including competing owners/capacity and autonomous ledger under a host transaction."
+        "Local full 268 tests / 6507 assertions, zero skips; 91.94% (1723/1874). MySQL/PostgreSQL each 256 ordinary tests / 989 assertions plus 3 concurrency tests / 110 assertions, including competing owners/capacity and autonomous ledger under a host transaction.",
+        "Commit 49bc097b9f1ac56169375edcad7e46e048a81a57; GitHub Actions 47453568194: all 28 jobs passed, coverage 91.94% (1723/1874), 264 tests / 1296 assertions; required database claim concurrency passed on all four jobs."
       ],
       "limitations": "Optional policy enforcement follows Protect/Strict; Monitor does not reserve work. No response body replay. Multipart HTTP requests rejected; SDK requires verified file fingerprints. Pending/uncertain work requires explicit authorized business reconciliation and is not automatically expired. Exactly-once external business side effects require host transaction/provider design. Load qualification remains outstanding."
     },
@@ -11623,7 +11648,7 @@
       "sources": [
         "final §9 / Complete API Security / line 360"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Contracts/IdempotencyStore.php",
         "src/Idempotency/DatabaseIdempotencyStore.php",
@@ -11636,7 +11661,8 @@
         "tests/Integration/IdempotencyConcurrencyTest.php"
       ],
       "verification": [
-        "Local full 268 tests / 6507 assertions, zero skips; 91.94% (1723/1874). MySQL/PostgreSQL each 256 ordinary tests / 989 assertions plus 3 concurrency tests / 110 assertions, including competing owners/capacity and autonomous ledger under a host transaction."
+        "Local full 268 tests / 6507 assertions, zero skips; 91.94% (1723/1874). MySQL/PostgreSQL each 256 ordinary tests / 989 assertions plus 3 concurrency tests / 110 assertions, including competing owners/capacity and autonomous ledger under a host transaction.",
+        "Commit 49bc097b9f1ac56169375edcad7e46e048a81a57; GitHub Actions 47453568194: all 28 jobs passed, coverage 91.94% (1723/1874), 264 tests / 1296 assertions; required database claim concurrency passed on all four jobs."
       ],
       "limitations": "Optional policy enforcement follows Protect/Strict; Monitor does not reserve work. No response body replay. Multipart HTTP requests rejected; SDK requires verified file fingerprints. Pending/uncertain work requires explicit authorized business reconciliation and is not automatically expired. Exactly-once external business side effects require host transaction/provider design. Load qualification remains outstanding."
     },
@@ -11646,7 +11672,7 @@
       "sources": [
         "final §9 / Complete API Security / line 361"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Contracts/IdempotencyStore.php",
         "src/Idempotency/DatabaseIdempotencyStore.php",
@@ -11659,7 +11685,8 @@
         "tests/Integration/IdempotencyConcurrencyTest.php"
       ],
       "verification": [
-        "Local full 268 tests / 6507 assertions, zero skips; 91.94% (1723/1874). MySQL/PostgreSQL each 256 ordinary tests / 989 assertions plus 3 concurrency tests / 110 assertions, including competing owners/capacity and autonomous ledger under a host transaction."
+        "Local full 268 tests / 6507 assertions, zero skips; 91.94% (1723/1874). MySQL/PostgreSQL each 256 ordinary tests / 989 assertions plus 3 concurrency tests / 110 assertions, including competing owners/capacity and autonomous ledger under a host transaction.",
+        "Commit 49bc097b9f1ac56169375edcad7e46e048a81a57; GitHub Actions 47453568194: all 28 jobs passed, coverage 91.94% (1723/1874), 264 tests / 1296 assertions; required database claim concurrency passed on all four jobs."
       ],
       "limitations": "Optional policy enforcement follows Protect/Strict; Monitor does not reserve work. No response body replay. Multipart HTTP requests rejected; SDK requires verified file fingerprints. Pending/uncertain work requires explicit authorized business reconciliation and is not automatically expired. Exactly-once external business side effects require host transaction/provider design. Load qualification remains outstanding."
     },
@@ -15528,7 +15555,7 @@
       "sources": [
         "final §23 / Public API and Extension Architecture / line 947"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Contracts/IdempotencyStore.php",
         "src/Idempotency/DatabaseIdempotencyStore.php",
@@ -15541,7 +15568,8 @@
         "tests/Integration/IdempotencyConcurrencyTest.php"
       ],
       "verification": [
-        "Local full 268 tests / 6507 assertions, zero skips; 91.94% (1723/1874). MySQL/PostgreSQL each 256 ordinary tests / 989 assertions plus 3 concurrency tests / 110 assertions, including competing owners/capacity and autonomous ledger under a host transaction."
+        "Local full 268 tests / 6507 assertions, zero skips; 91.94% (1723/1874). MySQL/PostgreSQL each 256 ordinary tests / 989 assertions plus 3 concurrency tests / 110 assertions, including competing owners/capacity and autonomous ledger under a host transaction.",
+        "Commit 49bc097b9f1ac56169375edcad7e46e048a81a57; GitHub Actions 47453568194: all 28 jobs passed, coverage 91.94% (1723/1874), 264 tests / 1296 assertions; required database claim concurrency passed on all four jobs."
       ],
       "limitations": "Optional policy enforcement follows Protect/Strict; Monitor does not reserve work. No response body replay. Multipart HTTP requests rejected; SDK requires verified file fingerprints. Pending/uncertain work requires explicit authorized business reconciliation and is not automatically expired. Exactly-once external business side effects require host transaction/provider design. Load qualification remains outstanding."
     },
@@ -16205,7 +16233,7 @@
       "sources": [
         "final §26 / Database and Storage Architecture / line 1043"
       ],
-      "status": "Implemented and locally verified",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Contracts/IdempotencyStore.php",
         "src/Idempotency/DatabaseIdempotencyStore.php",
@@ -16218,7 +16246,8 @@
         "tests/Integration/IdempotencyConcurrencyTest.php"
       ],
       "verification": [
-        "Local full 268 tests / 6507 assertions, zero skips; 91.94% (1723/1874). MySQL/PostgreSQL each 256 ordinary tests / 989 assertions plus 3 concurrency tests / 110 assertions, including competing owners/capacity and autonomous ledger under a host transaction."
+        "Local full 268 tests / 6507 assertions, zero skips; 91.94% (1723/1874). MySQL/PostgreSQL each 256 ordinary tests / 989 assertions plus 3 concurrency tests / 110 assertions, including competing owners/capacity and autonomous ledger under a host transaction.",
+        "Commit 49bc097b9f1ac56169375edcad7e46e048a81a57; GitHub Actions 47453568194: all 28 jobs passed, coverage 91.94% (1723/1874), 264 tests / 1296 assertions; required database claim concurrency passed on all four jobs."
       ],
       "limitations": "Optional policy enforcement follows Protect/Strict; Monitor does not reserve work. No response body replay. Multipart HTTP requests rejected; SDK requires verified file fingerprints. Pending/uncertain work requires explicit authorized business reconciliation and is not automatically expired. Exactly-once external business side effects require host transaction/provider design. Load qualification remains outstanding."
     },

@@ -8,6 +8,13 @@ final class PathMatcher
 {
     public static function matches(string $pattern, string $path): bool
     {
-        return ! str_contains($path, "\0") && fnmatch($pattern, $path);
+        if (str_contains($path, "\0")) {
+            return false;
+        }
+        $path = rtrim($path, '/') ?: '/';
+
+        // Preserve fnmatch syntax (including escaped/class-matched slashes), while
+        // treating URLs that Laravel routes identically as the same policy target.
+        return fnmatch($pattern, $path) || ($path !== '/' && fnmatch($pattern, $path.'/'));
     }
 }

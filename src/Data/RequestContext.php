@@ -78,7 +78,8 @@ final readonly class RequestContext
 
     private static function canonicalPath(Request $request): array
     {
-        $raw = explode('?', $request->getRequestUri(), 2)[0];
+        // Match Laravel's router-relative path, including installations under a base URL.
+        $raw = $request->getPathInfo();
         $ambiguous = strlen($raw) > config('security.limits.path_bytes');
         $path = substr($raw, 0, config('security.limits.path_bytes'));
         for ($i = 0; $i < 3; $i++) {
@@ -89,7 +90,7 @@ final readonly class RequestContext
         }
         $ambiguous = $ambiguous || preg_match('//u', $path) !== 1 || str_contains($path, '%') || (bool) preg_match('/[\x00-\x1f\x7f]/', $path);
         $path = str_replace('\\', '/', $path);
-        $path = '/'.ltrim(preg_replace('~/+~', '/', $path), '/');
+        $path = rtrim('/'.ltrim(preg_replace('~/+~', '/', $path), '/'), '/') ?: '/';
 
         return [$path, $ambiguous];
     }

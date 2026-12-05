@@ -17,6 +17,8 @@ use DevpuraShalin\Security\Contracts\RateLimiter;
 use DevpuraShalin\Security\Contracts\RequestPolicyResolver;
 use DevpuraShalin\Security\Contracts\TenantResolver;
 use DevpuraShalin\Security\Contracts\UserIdentityResolver;
+use DevpuraShalin\Security\Contracts\WebhookClock;
+use DevpuraShalin\Security\Contracts\WebhookVerifier;
 use DevpuraShalin\Security\Detectors\InputDetector;
 use DevpuraShalin\Security\Detectors\ProtocolDetector;
 use DevpuraShalin\Security\Detectors\ProtocolMetadataDetector;
@@ -41,6 +43,8 @@ use DevpuraShalin\Security\Services\LaravelUserIdentityResolver;
 use DevpuraShalin\Security\Services\NotifyIncident;
 use DevpuraShalin\Security\Services\SymfonyProcessRunner;
 use DevpuraShalin\Security\Services\SystemDnsResolver;
+use DevpuraShalin\Security\Webhooks\HmacWebhookVerifier;
+use DevpuraShalin\Security\Webhooks\SystemWebhookClock;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Middleware\AuthenticateWithBasicAuth;
 use Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests;
@@ -53,6 +57,8 @@ final class SecurityServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        $this->app->bind(WebhookClock::class, SystemWebhookClock::class);
+        $this->app->bind(WebhookVerifier::class, HmacWebhookVerifier::class);
         $this->app->bind(IdempotencyStore::class, DatabaseIdempotencyStore::class);
         $this->app->bind(UserIdentityResolver::class, LaravelUserIdentityResolver::class);
         $this->app->bind(RateClock::class, SystemRateClock::class);

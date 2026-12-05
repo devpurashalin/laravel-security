@@ -28,6 +28,7 @@ use DevpuraShalin\Security\Services\PolicyBoundary;
 use DevpuraShalin\Security\Services\Redactor;
 use DevpuraShalin\Security\Services\State;
 use DevpuraShalin\Security\Support\PathMatcher;
+use DevpuraShalin\Security\Webhooks\InspectWebhook;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
@@ -127,6 +128,10 @@ final class InspectRequest
         }
 
         $trace = $request->attributes->get('_shield_trace');
+
+        if ($trace instanceof InspectionTrace && array_key_exists('webhook', $trace->settings)) {
+            return app(InspectWebhook::class)->handle($trace, $next);
+        }
 
         return $trace instanceof InspectionTrace && array_key_exists('idempotency', $trace->settings)
             ? app(IdempotentRequest::class)->handle($trace, $next)

@@ -47,6 +47,12 @@ final class PolicyBoundary
             }
         }
 
+        if (isset($global['webhook'])) {
+            if (($effective['webhook'] ?? null) !== $global['webhook']) {
+                throw new ControlUnavailable('webhook_policy');
+            }
+        }
+
         if (isset($global['idempotency'])) {
             if (! is_array($global['idempotency']) || ! is_array($effective['idempotency'] ?? null)) {
                 throw new ControlUnavailable('idempotency_policy');

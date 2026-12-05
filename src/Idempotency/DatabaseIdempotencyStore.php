@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace DevpuraShalin\Security\Idempotency;
 
-use DevpuraShalin\Security\Contracts\IdempotencyStore;
+use DevpuraShalin\Security\Contracts\UncertainIdempotencyStore;
 use DevpuraShalin\Security\Data\IdempotencyClaim;
 use DevpuraShalin\Security\Exceptions\ControlUnavailable;
 use DevpuraShalin\Security\Services\Redactor;
 use Illuminate\Database\Connection;
 use Illuminate\Database\DatabaseManager;
 
-final class DatabaseIdempotencyStore implements IdempotencyStore
+final class DatabaseIdempotencyStore implements UncertainIdempotencyStore
 {
     private Connection $connection;
 
@@ -59,16 +59,27 @@ final class DatabaseIdempotencyStore implements IdempotencyStore
 
     public function finish(IdempotencyClaim $claim, int $responseStatus): void
     {
+        $this->complete($claim, $responseStatus, $responseStatus >= 500);
+    }
+
+    public function finishUncertain(IdempotencyClaim $claim, int $responseStatus): void
+    {
+        $this->complete($claim, $responseStatus, true);
+    }
+
+    private function complete(IdempotencyClaim $claim, int $responseStatus, bool $uncertain): void
+    {
         if ($claim->owner === null || $claim->state !== 'owned' || $responseStatus < 100 || $responseStatus > 599) {
             throw new \InvalidArgumentException('Invalid idempotency completion.');
         }
-        $this->transaction(function () use ($claim, $responseStatus) {
+        $this->transaction(function () use ($claim, $responseStatus, $uncertain) {
+            $state = $uncertain ? 'uncertain' : 'completed';
             $this->lock();
             $existing = $this->connection->table('security_idempotency')->where('id', $claim->id)->where('owner', $claim->owner)->lockForUpdate()->first();
-            if ($existing !== null && in_array($existing->state, ['completed', 'uncertain'], true) && (int) $existing->response_status === $responseStatus) {
+            if ($existing !== null && $existing->state === $state && (int) $existing->response_status === $responseStatus) {
                 return;
             }
-            $changed = $this->connection->table('security_idempotency')->where('id', $claim->id)->where('owner', $claim->owner)->where('state', 'pending')->update(['state' => $responseStatus >= 500 ? 'uncertain' : 'completed', 'response_status' => $responseStatus]);
+            $changed = $this->connection->table('security_idempotency')->where('id', $claim->id)->where('owner', $claim->owner)->where('state', 'pending')->update(['state' => $state, 'response_status' => $responseStatus]);
             if ($changed !== 1) {
                 throw new \RuntimeException('Idempotency ownership expired or was replaced.');
             }

@@ -4,7 +4,9 @@ namespace DevpuraShalin\Security\Tests\Security;
 
 use DevpuraShalin\Security\Contracts\GraphqlSchemaProvider;
 use DevpuraShalin\Security\Contracts\RequestPolicyResolver;
+use DevpuraShalin\Security\Contracts\TenantResolver;
 use DevpuraShalin\Security\Data\RequestContext;
+use DevpuraShalin\Security\Services\Redactor;
 use DevpuraShalin\Security\Tests\TestCase;
 use GraphQL\Type\Definition\ObjectType;
 use GraphQL\Type\Definition\Type;
@@ -147,5 +149,20 @@ final class ApiPolicyTest extends TestCase
         $this->postJson('/api/orders', ['amount' => 'abc'])->assertForbidden();
         $this->policy(['json_schema' => ['type' => 'object', 'properties' => ['amount' => ['type' => 'string', 'pattern' => '123']]]]);
         $this->postJson('/api/orders', ['amount' => '123'])->assertOk();
+    }
+
+    public function test_exact_api_policy_treats_router_equivalent_trailing_slashes_equally(): void
+    {
+        foreach (['/api/orders/', '/api/orders[/]', '/api/orders\\/'] as $pattern) {
+            config(['security.mode' => 'protect', 'security.policies' => [$pattern => ['json_schema' => ['type' => 'object', 'required' => ['amount']]]]]);
+            $this->postJson('/api/orders', ['other' => 1])->assertForbidden();
+            $this->postJson('/api/orders/', ['other' => 1])->assertForbidden();
+        }
+    }
+
+    public function test_canonical_context_uses_router_relative_path_for_subdirectory_installations(): void
+    {
+        $request = Request::create('/sub/index.php/api/orders/', 'POST', server: ['SCRIPT_NAME' => '/sub/index.php', 'SCRIPT_FILENAME' => '/srv/sub/index.php']);
+        self::assertSame('/api/orders', RequestContext::from($request, app(TenantResolver::class), app(Redactor::class), false)->path);
     }
 }

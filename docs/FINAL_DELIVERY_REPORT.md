@@ -4,11 +4,11 @@ This report is maintained during execution. It is not an acceptance, release-can
 
 ## 1. Executive summary
 
-The accepted pre-release and its independent CI architecture are preserved. New verified work hardens enforcement boundaries, structured detection, scoring, persistent firewall recovery, distributed budgets, native authenticated identity enforcement and bounded API validation. Durable idempotency is locally verified and awaiting remote checks after passing final database verification. Mandatory product implementation remains unfinished; green CI does not establish production readiness.
+The accepted pre-release and its independent CI architecture are preserved. New verified work hardens enforcement boundaries, structured detection, scoring, persistent firewall recovery, distributed budgets, native authenticated identity enforcement and bounded API validation. Durable idempotency passed all remote gates. Webhook adapters/replay completion are locally verified and awaiting remote checks after final database and fresh-host verification. Mandatory product implementation remains unfinished; green CI does not establish production readiness.
 
 ## 2. Initial and final Git revisions
 
-Accepted baseline: `2dd82a7fefa35047536f54c083b9e2553bc2b4de`. Latest remotely verified implementation: `c591dd7ba1b1ccaf0ef322e482272e86372295e9`. A final implementation SHA will be recorded after remaining implementation and verification. Published history has not been rewritten.
+Accepted baseline: `2dd82a7fefa35047536f54c083b9e2553bc2b4de`. Latest remotely verified implementation: `49bc097b9f1ac56169375edcad7e46e048a81a57`. A final implementation SHA will be recorded after remaining implementation and verification. Published history has not been rewritten.
 
 ## 3. Architecture
 
@@ -20,18 +20,18 @@ The canonical 1,532 rows retain both source briefs and unique source references.
 
 | Classification | Count |
 |---|---:|
-| Implemented and remotely verified | 87 |
-| Implemented and locally verified | 5 |
+| Implemented and remotely verified | 92 |
+| Implemented and locally verified | 2 |
 | Implemented but externally unverified | 0 |
 | Partially implemented | 22 |
-| Not implemented | 1413 |
+| Not implemented | 1411 |
 | Requires infrastructure configuration | 0 |
 | Requires third-party credentials | 2 |
 | Requires independent security certification | 3 |
 
 ## 5. Newly implemented functionality
 
-See [persistent progress](FINAL_PROGRESS.md) for each source revision and exact tests: emergency visibility; policy floors; structured/protocol indicators; contextual scores/explanations; durable encrypted restrictions/history; fixed/sliding/multiple/concurrency budgets; bounded identities; native post-authentication user/session/token enforcement; truthful report-only actions; local JSON Schema and GraphQL resource policies. Idempotency receipts, autonomous ledger connection, bounded admission and audited reconciliation are the current uncommitted implementation.
+See [persistent progress](FINAL_PROGRESS.md) for each source revision and exact tests: emergency visibility; policy floors; structured/protocol indicators; contextual scores/explanations; durable encrypted restrictions/history; fixed/sliding/multiple/concurrency budgets; bounded identities; native post-authentication user/session/token enforcement; truthful report-only actions; local JSON Schema and GraphQL resource policies. Idempotency receipts, autonomous ledger connection, bounded admission and audited reconciliation passed remote verification. GitHub/Slack/Stripe signature/replay profiles and durable legacy nonces are the current uncommitted implementation.
 
 ## 6. Security defects identified and fixed
 
@@ -43,7 +43,7 @@ Additive occurrence and encrypted firewall/revision migrations preserve legacy a
 
 ## 8. Public contracts and APIs
 
-Existing Detector, DecisionPolicy, RequestPolicyResolver, TenantResolver, IncidentStore and DNS/process contracts remain supported. Additions include ContextualDecisionPolicy, FirewallStore, RateLimiter/RateClock/RateIdentityResolver, UserIdentityResolver and GraphqlSchemaProvider. Current IdempotencyStore exposes claim, owner-checked finish, bounded prune and authorized reconciliation. See authentication-enforcement.md, rate-limiting.md, durable-firewall.md, api-security.md and idempotency.md for boundaries. Complete SDK documentation/remaining contracts are unfinished.
+Existing Detector, DecisionPolicy, RequestPolicyResolver, TenantResolver, IncidentStore and DNS/process contracts remain supported. Additions include ContextualDecisionPolicy, FirewallStore, RateLimiter/RateClock/RateIdentityResolver, UserIdentityResolver and GraphqlSchemaProvider. IdempotencyStore exposes claim, owner-checked finish, bounded prune and authorized reconciliation. See authentication-enforcement.md, rate-limiting.md, durable-firewall.md, api-security.md and idempotency.md for boundaries. Complete SDK documentation/remaining contracts are unfinished.
 
 ## 9. Dashboard screenshots
 
@@ -55,15 +55,15 @@ Browser end-to-end qualification has not executed. Real staging-style sessions, 
 
 ## 11. Automated tests
 
-Latest full local idempotency source: PHP 8.5.13, 268 tests / 6,507 assertions, zero skips with real PostgreSQL/Redis, worker concurrency, actual SIGKILL, file-cache workers and benchmark enabled. Latest remote API revision: 248 tests / 1,224 assertions in the coverage job; dedicated database/concurrency and benchmark jobs execute additional assertions. Do not compare these counts as identical suite partitions. All six explicitly requested command gates have passed locally on the current implementation before the migration-only index adjustment; database checks verify that final index.
+Latest full local webhook source: PHP 8.5.13, 286 tests / 6,587 assertions, zero skips with real PostgreSQL/Redis, worker concurrency, actual SIGKILL, file-cache workers and benchmark enabled. Latest remote idempotency revision: 264 tests / 1,296 assertions in the coverage job; dedicated database/concurrency and benchmark jobs execute additional assertions. Do not compare these counts as identical suite partitions. All six explicitly requested command gates have passed locally on the current implementation before the migration-only index adjustment; database checks verify that final index.
 
 ## 12. Coverage
 
-Mandatory gate remains 90%; target remains 95%. Latest local: 91.94% (1723/1874). Latest remote API revision: 92.34% (1580/1711). Neither measurement proves all critical failure paths complete. Meaningful privacy, authorization, tenant and provider tests remain required.
+Mandatory gate remains 90%; target remains 95%. Latest local: 91.63% (1862/2032). Latest remote idempotency revision: 91.94% (1723/1874). Neither measurement proves all critical failure paths complete. Meaningful privacy, authorization, tenant and provider tests remain required.
 
 ## 13. Static analysis
 
-Current local Larastan: zero errors, no added suppression/baseline. Latest remote Laravel 12/13 Larastan jobs both passed. Remote analysis of current uncommitted idempotency work is pending.
+Current local Larastan: zero errors, no added suppression/baseline. Latest remote Laravel 12/13 Larastan jobs both passed. Remote analysis of current uncommitted webhook work is pending.
 
 ## 14. Dependency audit
 
@@ -79,7 +79,7 @@ Fresh Laravel 12/13 discovery, idempotent installation, migrations, route/config
 
 ## 17. Database verification
 
-SQLite ordinary/coverage regression passes. Latest committed API revision passed all four real MySQL/PostgreSQL jobs. Current local idempotency source passed PostgreSQL full coverage; final sequential MySQL and PostgreSQL each passed 256 ordinary tests / 989 assertions and three required concurrency tests / 110 assertions. Local engine versions differ from CI's MySQL 8.4 and PostgreSQL 16; that distinction is preserved in artifacts.
+SQLite ordinary/coverage regression passes. Latest committed API revision passed all four real MySQL/PostgreSQL jobs. Current local webhook source passed PostgreSQL full coverage; final sequential MySQL and PostgreSQL each passed 274 ordinary tests / 1,069 assertions and three required concurrency tests / 110 assertions; both final fresh hosts passed. Local engine versions differ from CI's MySQL 8.4 and PostgreSQL 16; that distinction is preserved in artifacts.
 
 ## 18. Redis and distributed verification
 
@@ -87,7 +87,7 @@ Atomic Redis/file-cache budgets, bounded admission, exact competing-worker count
 
 ## 19. Performance benchmarks
 
-Latest non-Xdebug in-process pre-routing median/p95/p99: 0.318/0.355/0.427 ms, concurrency 1. This excludes network, host work, persistence and the late authentication/idempotency pipeline. Raw current serial artifact: benchmark.json. HTTP virtual-user workloads and production capacity qualification remain unfinished; no 5,000-user capacity claim is made.
+Latest non-Xdebug in-process pre-routing median/p95/p99: 0.318/0.355/0.435 ms, concurrency 1. This excludes network, host work, persistence and the late authentication/idempotency pipeline. Raw current serial artifact: benchmark.json. HTTP virtual-user workloads and production capacity qualification remain unfinished; no 5,000-user capacity claim is made.
 
 ## 20. Failure recovery
 
@@ -99,7 +99,7 @@ Live notification providers have not been qualified. Durable routing/batching/ou
 
 ## 22. GitHub Actions evidence
 
-Accepted baseline: [47383563486](https://github.com/devpurashalin/laravel-security/actions/runs/47383563486). Latest native identity revision: [47449748994](https://github.com/devpurashalin/laravel-security/actions/runs/47449748994). Latest API revision: [47451131307](https://github.com/devpurashalin/laravel-security/actions/runs/47451131307), all 28 jobs passed. Independent jobs preserve audits/compatibility execution after formatting failures, always upload available artifacts, enforce coverage and feed a required always-running aggregator. Current idempotency CI changes add required claim concurrency to all database jobs; remote execution is pending commit.
+Accepted baseline: [47383563486](https://github.com/devpurashalin/laravel-security/actions/runs/47383563486). Latest native identity revision: [47449748994](https://github.com/devpurashalin/laravel-security/actions/runs/47449748994). Latest API revision: [47451131307](https://github.com/devpurashalin/laravel-security/actions/runs/47451131307), all 28 jobs passed. Independent jobs preserve audits/compatibility execution after formatting failures, always upload available artifacts, enforce coverage and feed a required always-running aggregator. Idempotency CI [47453568194](https://github.com/devpurashalin/laravel-security/actions/runs/47453568194) passed all 28 jobs, including required claim concurrency in all database jobs. Remote webhook execution is pending commit.
 
 ## 23. Security review
 
@@ -107,7 +107,7 @@ Regression-driven internal review is ongoing. A completed package threat model a
 
 ## 24. Known limitations and unfinished implementation
 
-Mandatory feasible work remains: history/decay/correlation; durable runtime policies/mode and application namespaces; mapped-address equivalence; webhook signature/replay and auth-provider integrations; outgoing HTTP completion; file quarantine/antivirus; incident lifecycle/privacy/export; log ingestion; notification delivery; integrity/dependency/configuration monitoring; complete tenancy/cloud/UI/SDK/commands/scheduling; framework/browser/upgrade tests; HTTP load/failure testing; threat model/security review; CI expansion and documentation. These are implementation gaps, not external certification excuses. The requirement register provides granular status.
+Mandatory feasible work remains: history/decay/correlation; durable runtime policies/mode and application namespaces; mapped-address equivalence; auth-provider/event integrations; outgoing HTTP completion; file quarantine/antivirus; incident lifecycle/privacy/export; log ingestion; notification delivery; integrity/dependency/configuration monitoring; complete tenancy/cloud/UI/SDK/commands/scheduling; framework/browser/upgrade tests; HTTP load/failure testing; threat model/security review; CI expansion and documentation. These are implementation gaps, not external certification excuses. The requirement register provides granular status.
 
 ## 25. External certification blockers
 

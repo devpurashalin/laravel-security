@@ -267,4 +267,11 @@ final class IdempotencyTest extends TestCase
             DB::rollBack();
         }
     }
+
+    public function test_trailing_slash_cannot_bypass_an_exact_mutation_policy(): void
+    {
+        config(['security.mode' => 'protect', 'security.policies' => ['/payments' => ['idempotency' => []]]]);
+        $this->postJson('/payments/', [])->assertStatus(400);
+        self::assertSame(0, self::$executed);
+    }
 }
