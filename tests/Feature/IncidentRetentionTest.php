@@ -4,6 +4,7 @@ namespace DevpuraShalin\Security\Tests\Feature;
 
 use DevpuraShalin\Security\Contracts\IncidentArchiveStore;
 use DevpuraShalin\Security\Contracts\IncidentStore;
+use DevpuraShalin\Security\Services\IncidentArchiveManifest;
 use DevpuraShalin\Security\Services\IncidentArchiveWriter;
 use DevpuraShalin\Security\Services\IncidentDatabase;
 use DevpuraShalin\Security\Services\IncidentRetention;
@@ -13,6 +14,7 @@ use DevpuraShalin\Security\Services\Redactor;
 use DevpuraShalin\Security\Tests\TestCase;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Database\QueryException;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
@@ -451,6 +453,145 @@ final class IncidentRetentionTest extends TestCase
             self::assertNull($error->getPrevious());
             self::assertSame(1, DB::table('security_incidents')->count());
             self::assertSame(0, DB::table('security_incident_retention_batches')->count());
+        }
+    }
+
+    public function test_archive_manifest_cannot_forge_protocol_counts_or_duplicate_record_proofs(): void
+    {
+        $this->incident();
+        [$stream,$capture] = $this->capture();
+        try {
+            $base = $capture['manifest'];
+            $protocol = $base;
+            $protocol['protocol'] = 2;
+            $count = $base;
+            $count['records'][0]['history_rows'] = '1';
+            $duplicate = $base;
+            $duplicate['records'][] = $duplicate['records'][0];
+            $budget = $base;
+            $budget['records'][0]['history_rows'] = 10000;
+            $second = $budget['records'][0];
+            $second['id'] = 'other-record';
+            $budget['records'][] = $second;
+            foreach ([$protocol, $count, $duplicate, $budget] as $invalid) {
+                try {
+                    IncidentArchiveManifest::validate($invalid, null);
+                    self::fail('Forged manifest accepted.');
+                } catch (\InvalidArgumentException $error) {
+                    self::assertNotSame('', $error->getMessage());
+                }
+            }
+            try {
+                IncidentArchiveManifest::integer('-1');
+                self::fail('Negative persisted count accepted.');
+            } catch (\RuntimeException $error) {
+                self::assertSame('Invalid persisted incident counter.', $error->getMessage());
+            }
+        } finally {
+            fclose($stream);
+        }
+    }
+
+    public function test_archive_reader_cannot_be_serialized_or_debugged_into_private_material(): void
+    {
+        $this->incident();
+        $this->expire();
+        $result = app(IncidentRetention::class)->run();
+        $file = app(IncidentArchiveStore::class)->open($result['archive_id'], null, app(Redactor::class)->fingerprint('operator'));
+        try {
+            self::assertSame(['private_archive' => true], $file->__debugInfo());
+            foreach ([fn () => serialize($file), fn () => json_encode($file, JSON_THROW_ON_ERROR)] as $operation) {
+                try {
+                    $operation();
+                    self::fail('Private reader serialized.');
+                } catch (\LogicException $error) {
+                    self::assertNotSame('', $error->getMessage());
+                }
+            }
+        } finally {
+            $file->close();
+        }
+    }
+
+    public function test_expired_publication_lease_never_marks_an_archive_ready(): void
+    {
+        $this->incident();
+        [$stream,$capture] = $this->capture();
+        $encryptor = Crypt::getFacadeRoot();
+        Crypt::shouldReceive('encryptString')->once()->andReturnUsing(function ($value) use ($encryptor) {
+            DB::table('security_incident_archives')->update(['lease_until' => '2000-01-01 00:00:00']);
+
+            return $encryptor->encryptString($value);
+        });
+        try {
+            try {
+                app(IncidentArchiveStore::class)->put($stream, $capture['bytes'], $capture['digest'], $capture['manifest'], null, app(Redactor::class)->fingerprint('operator'));
+                self::fail('Expired publisher became ready.');
+            } catch (\RuntimeException $error) {
+                self::assertSame('Archive publication lease expired.', $error->getMessage());
+                self::assertSame('failed', DB::table('security_incident_archives')->value('state'));
+                self::assertSame(1, DB::table('security_incidents')->count());
+            }
+        } finally {
+            fclose($stream);
+        }
+    }
+
+    public function test_invalid_persisted_archive_metadata_is_rejected_without_raw_json_exception_arguments(): void
+    {
+        $this->incident();
+        [$stream,$capture] = $this->capture();
+        $store = app(IncidentArchiveStore::class);
+        try {
+            $archive = $store->put($stream, $capture['bytes'], $capture['digest'], $capture['manifest'], null, app(Redactor::class)->fingerprint('operator'));
+            foreach (['{"password":"controlled-private-value",', 'null'] as $bad) {
+                DB::table('security_incident_archives')->update(['manifest' => $bad]);
+                try {
+                    $store->find($archive['id'], null);
+                    self::fail('Corrupt metadata accepted.');
+                } catch (\RuntimeException $error) {
+                    self::assertSame('Invalid persisted archive manifest.', $error->getMessage());
+                    self::assertNull($error->getPrevious());
+                }
+            }
+        } finally {
+            fclose($stream);
+        }
+    }
+
+    public function test_capture_refuses_wrong_decision_missing_records_and_expired_deadline(): void
+    {
+        $this->incident();
+        $db = IncidentDatabase::connection(true);
+        $writer = app(IncidentArchiveWriter::class);
+        $id = $db->table('security_incidents')->value('id');
+        $stream = PrivateExportWorkspace::open();
+        try {
+            foreach ([[], ['../private'], [$id, $id]] as $ids) {
+                try {
+                    $writer->write($db, $ids, null, bin2hex(random_bytes(16)), $stream, hrtime(true) / 1e9 + 30);
+                    self::fail('Invalid capture admitted.');
+                } catch (\InvalidArgumentException $error) {
+                    self::assertNotSame('', $error->getMessage());
+                }
+            }
+            foreach ([[['missing'], 30], [[$id], -1]] as [$ids,$seconds]) {
+                try {
+                    $writer->write($db, $ids, null, bin2hex(random_bytes(16)), $stream, hrtime(true) / 1e9 + $seconds);
+                    self::fail('Incomplete capture accepted.');
+                } catch (\RuntimeException $error) {
+                    self::assertNotSame('', $error->getMessage());
+                }
+            }
+            DB::table('security_incidents')->update(['score' => 1]);
+            try {
+                $writer->write($db, [$id], null, bin2hex(random_bytes(16)), $stream, hrtime(true) / 1e9 + 30);
+                self::fail('Inconsistent decision accepted.');
+            } catch (\RuntimeException $error) {
+                self::assertSame('Archive aggregate decision invalid.',$error->getMessage());
+            }
+        } finally {
+            fclose($stream);
         }
     }
 }
