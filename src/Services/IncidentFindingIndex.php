@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace DevpuraShalin\Security\Services;
 
 use Illuminate\Database\Connection;
-use Illuminate\Support\Facades\DB;
 
 final class IncidentFindingIndex
 {
@@ -28,7 +27,7 @@ final class IncidentFindingIndex
         if ($limit < 1 || $limit > 1000 || $actor === '' || strlen($actor) > 255) {
             throw new \InvalidArgumentException('Invalid finding index rebuild arguments.');
         }
-        $db = DB::connection();
+        $db = IncidentDatabase::connection(true);
         if ($db->transactionLevel() !== 0) {
             throw new \RuntimeException('Finding index rebuild requires an autonomous operation.');
         }

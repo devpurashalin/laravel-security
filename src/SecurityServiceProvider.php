@@ -11,6 +11,7 @@ use DevpuraShalin\Security\Contracts\DecisionPolicy;
 use DevpuraShalin\Security\Contracts\DnsResolver;
 use DevpuraShalin\Security\Contracts\FirewallStore;
 use DevpuraShalin\Security\Contracts\IdempotencyStore;
+use DevpuraShalin\Security\Contracts\IncidentArchiveStore;
 use DevpuraShalin\Security\Contracts\IncidentExportStore;
 use DevpuraShalin\Security\Contracts\IncidentStore;
 use DevpuraShalin\Security\Contracts\OutgoingDestinationPolicy;
@@ -49,6 +50,7 @@ use DevpuraShalin\Security\RateLimiting\DefaultRateIdentityResolver;
 use DevpuraShalin\Security\RateLimiting\SystemRateClock;
 use DevpuraShalin\Security\Services\AuthenticationListener;
 use DevpuraShalin\Security\Services\ConfiguredIncidentStore;
+use DevpuraShalin\Security\Services\DatabaseIncidentArchiveStore;
 use DevpuraShalin\Security\Services\DatabaseIncidentExportStore;
 use DevpuraShalin\Security\Services\DatabaseRuntimeModeStore;
 use DevpuraShalin\Security\Services\DefaultCspNonceResolver;
@@ -105,6 +107,7 @@ final class SecurityServiceProvider extends ServiceProvider
         $this->app->bind(TenantResolver::class, DefaultTenantResolver::class);
         $this->app->bind(IncidentStore::class, ConfiguredIncidentStore::class);
         $this->app->bindIf(IncidentExportStore::class, DatabaseIncidentExportStore::class);
+        $this->app->bindIf(IncidentArchiveStore::class, DatabaseIncidentArchiveStore::class);
         $this->app->bind(DecisionPolicy::class, Scorer::class);
         $this->app->singleton(Registry::class, function ($app) {
             $registry = new Registry;

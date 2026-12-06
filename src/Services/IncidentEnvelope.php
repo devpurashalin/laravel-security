@@ -39,6 +39,10 @@ final class IncidentEnvelope
         if ($date['warning_count'] !== 0 || $date['error_count'] !== 0) {
             throw new \InvalidArgumentException('Invalid incident occurrence time.');
         }
+        $input['occurred_at'] = (new \DateTimeImmutable($input['occurred_at']))->setTimezone(new \DateTimeZone('UTC'))->format(DATE_ATOM);
+        if (! preg_match('/^\d{4}-/D', $input['occurred_at'])) {
+            throw new \InvalidArgumentException('Incident occurrence time is outside supported bounds.');
+        }
         $rules = $input['rules'] ?? null;
         if (! is_array($rules) || ! array_is_list($rules) || $rules === [] || count($rules) > 64) {
             throw new \InvalidArgumentException('Invalid incident findings.');

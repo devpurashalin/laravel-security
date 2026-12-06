@@ -31,6 +31,11 @@ final class ConfigurationAuditor
         } catch (\Throwable) {
             $check(true, 'security.response', 'Response security configuration is invalid.', 'Validate response header, CSP, HSTS and body-inspection settings.');
         }
+        try {
+            IncidentRetentionPolicy::load();
+        } catch (\Throwable) {
+            $check(true, 'security.incidents', 'Incident retention configuration is invalid.', 'Validate retention bounds, archive capacity and explicit schedule settings.');
+        }
         $check(true, 'infrastructure', 'Proxy trust, TLS, CDN rules and web server document root require deployment verification.', 'Use the deployment checklist.', 'medium', 'unverified');
 
         return $findings;

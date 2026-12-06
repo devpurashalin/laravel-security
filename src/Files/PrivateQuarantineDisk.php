@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace DevpuraShalin\Security\Files;
 
+use DevpuraShalin\Security\Services\PrivateExportWorkspace;
+
 /** Local private POSIX storage. No public disk, caller filename or URL is used. */
 final class PrivateQuarantineDisk
 {
@@ -38,6 +40,12 @@ final class PrivateQuarantineDisk
         }
 
         return strlen(self::MAGIC) + 24 + $bytes + max(1, intdiv($bytes + self::CHUNK - 1, self::CHUNK)) * 21;
+    }
+
+    /** Stable canonical-root binding without disclosing the private filesystem path. */
+    public function storageIdentity(): string
+    {
+        return hash('sha256', $this->root);
     }
 
     /** @return array{digest: string, stored_bytes: int} */
@@ -89,13 +97,13 @@ final class PrivateQuarantineDisk
         });
     }
 
-    /** @return array{stream: resource, path: string, digest: string} */
-    public function decrypt(string $scope, string $id, #[\SensitiveParameter] string $key, string $associatedData, int $bytes, float $deadline): array
+    /** @return array{stream: resource, path: string, digest: string, lock: resource|null} */
+    public function decrypt(string $scope, string $id, #[\SensitiveParameter] string $key, string $associatedData, int $bytes, float $deadline, bool $anonymous = false): array
     {
         $this->crypto($key, $associatedData);
         $expected = $this->storedSize($bytes);
 
-        return $this->io(function () use ($scope, $id, $key, $associatedData, $bytes, $deadline, $expected): array {
+        return $this->io(function () use ($scope, $id, $key, $associatedData, $bytes, $deadline, $expected, $anonymous): array {
             $path = $this->path($scope, $id);
             $plain = $this->path($scope, $id, true);
             if (is_link($path) || is_link($plain)) {
@@ -113,8 +121,8 @@ final class PrivateQuarantineDisk
                 if ($stat === false || ($stat['mode'] & 0170000) !== 0100000 || $stat['size'] !== $expected || ! flock($input, LOCK_SH | LOCK_NB)) {
                     throw new \RuntimeException('Quarantine object has invalid storage metadata.');
                 }
-                $output = fopen($plain, 'x+b');
-                if ($output === false || ! chmod($plain, 0600) || ! flock($output, LOCK_EX | LOCK_NB)) {
+                $output = $anonymous ? PrivateExportWorkspace::open() : fopen($plain, 'x+b');
+                if ($output === false || (! $anonymous && ! chmod($plain, 0600)) || ! flock($output, LOCK_EX | LOCK_NB)) {
                     throw new \RuntimeException('Quarantine working object is busy or unavailable.');
                 }
                 if ($this->readExact($input, strlen(self::MAGIC)) !== self::MAGIC) {
@@ -151,18 +159,32 @@ final class PrivateQuarantineDisk
                 }
                 $complete = true;
 
-                return ['stream' => $output, 'path' => $plain, 'digest' => hash_final($hash)];
+                return ['stream' => $output, 'path' => $anonymous ? '' : $plain, 'digest' => hash_final($hash), 'lock' => $anonymous ? $input : null];
             } finally {
-                fclose($input);
+                if (! $anonymous || ! $complete) {
+                    fclose($input);
+                }
                 if (is_string($state)) {
                     sodium_memzero($state);
                 }
                 if (! $complete && is_resource($output)) {
                     fclose($output);
-                    unlink($plain);
+                    if (! $anonymous) {
+                        unlink($plain);
+                    }
                 }
             }
         });
+    }
+
+    /** Anonymous readers retain a shared ciphertext lock until their private descriptor closes. */
+    public function closeAnonymous(#[\SensitiveParameter] array $opened): void
+    {
+        foreach (['stream', 'lock'] as $field) {
+            if (is_resource($opened[$field] ?? null)) {
+                fclose($opened[$field]);
+            }
+        }
     }
 
     public function closeWorking(string $scope, string $id, #[\SensitiveParameter] mixed $stream): void
@@ -251,16 +273,46 @@ final class PrivateQuarantineDisk
         });
     }
 
+    /** Archive publication also needs the new directory entries acknowledged by the filesystem. */
+    public function syncDirectory(string $scope): void
+    {
+        $this->io(function () use ($scope): void {
+            $directory = $this->scopeDirectory($scope);
+            foreach ([$directory, $this->root, dirname($this->root)] as $path) {
+                $stream = fopen($path, 'r');
+                if ($stream === false) {
+                    throw new \RuntimeException('Cannot open private storage directory for synchronization.');
+                }
+                try {
+                    if (! fsync($stream)) {
+                        throw new \RuntimeException('Private storage directory synchronization failed.');
+                    }
+                } finally {
+                    fclose($stream);
+                }
+            }
+        });
+    }
+
     private function path(string $scope, string $id, bool $working = false): string
     {
-        if (! preg_match('/^[a-f0-9]{64}$/D', $scope) || ! preg_match('/^[a-f0-9]{32}$/D', $id)) {
+        if (! preg_match('/^[a-f0-9]{32}$/D', $id)) {
+            throw new \InvalidArgumentException('Invalid quarantine storage identity.');
+        }
+
+        return $this->scopeDirectory($scope).'/'.$id.($working ? '.working' : '.qsf');
+    }
+
+    private function scopeDirectory(string $scope): string
+    {
+        if (! preg_match('/^[a-f0-9]{64}$/D', $scope)) {
             throw new \InvalidArgumentException('Invalid quarantine storage identity.');
         }
         $this->directory($this->root);
         $directory = $this->root.'/'.$scope;
         $this->directory($directory);
 
-        return $directory.'/'.$id.($working ? '.working' : '.qsf');
+        return $directory;
     }
 
     private function directory(string $path): void

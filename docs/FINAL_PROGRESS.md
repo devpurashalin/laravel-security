@@ -276,3 +276,19 @@ Final review replaced driver-buffered cursor reads with deterministic 25-row key
 
 
 Final snapshot/key-protected source passed local full PostgreSQL/Redis/ClamAV verification: 576 tests / 8089 assertions, zero skips, 90.34% (4012/4441). All six strict quality commands passed, including fresh/direct Pint, zero-advisory audit and zero-error Larastan (142 classes). MySQL final regression/concurrency and the next 36-job remote workflow remain pending. No further application edits are planned before this commit's verification; continued incident archival/adoption work will use a separate worktree.
+
+
+## Private exports and indexed search remote verification complete
+
+Commit 5938610e3d26de652b41d6b0bb2e34f7e61cb39f passed all 36 jobs in run 47616015164. Remote coverage: 560 tests / 2780 assertions, 90.39% (4014/4441). MySQL Laravel 13: 527 / 2387 and all 11 required concurrency tests / 203 assertions. Final local suite: 576 / 8089, zero skips, 90.34% (4012/4441); MySQL 527 / 2371 plus 11 / 203; serial benchmark 1 / 5101 (median/p95/p99 0.344/0.382/0.412 ms). Strict Composer validation/audit/Pint/Larastan passed. Both fresh installations and real native PDF checks passed remotely on final source. All six compatibility jobs, real transports, ClamAV, Redis, databases, installations and independent quality gates passed. Local fresh/native checks preceded the final snapshot helper; remote final-source evidence closes that distinction. No release or production certification is claimed.
+
+## Legacy adoption and retention work in progress
+
+Isolated worktree /private/tmp/shield-incident-retention, branch codex/incident-retention, starts at verified 5938610. Added explicit reviewed legacy adoption with a mandatory reason/ownership assertion and a separate unattributed-data flag. Foreign labels/mixed occurrence ownership fail atomically; accepted-baseline unknown individual occurrences are retained as uncertainty, never fabricated. Adopted old occurrence IDs deduplicate retries. Focused tests passed 13 / 36 and Larastan has zero errors (143 classes). Archival contracts, receipt-checked retention, actual event/receipt timestamps and remaining incident work continue before full verification/commit.
+
+
+## Retention failure boundaries and complete verification in progress
+
+Added UTC event/receipt timestamps, format-2 full redacted review notes, optional autonomous UTC incident connection, trusted archival contract and bounded encrypted local archive sink. Retention uses repeatable-read captures, durable batch manifests, maintenance leases, authenticated full readers and a final atomic proof/audit/delete/commit. Stale records are retained and recaptured; ready uncommitted archives do not expire. Archive removal commits audited intent before unlink and retains capacity until safe cleanup. Archive plaintext readers now use unlinked descriptors and hold ciphertext locks. Required exact incident retry/retention process races now execute in all SQL jobs. Existing named quarantine inspection behavior remains supported.
+
+First full PostgreSQL/Redis/ClamAV run passed 598 / 8208 with zero skips but correctly failed the unchanged 90% coverage gate at 89.41% (4509/5043). Added meaningful proof/budget/audit/corruption/history/configuration/reconnect tests; focused current retention/policy suite passed 22 / 109, existing quarantine/export/reader subset 45 / 251, Larastan zero errors (153 classes). Fresh Laravel 12/13 and patched PDF passed before the final anonymous-reader/database-clock refinements; final-source local/remote results remain pending. Fresh/direct Pint caught new test spacing while edits were ongoing; formatting corrected, final full checks follow. No failed gate is relabeled a pass.

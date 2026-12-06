@@ -7,7 +7,6 @@ namespace DevpuraShalin\Security\Services;
 use DevpuraShalin\Security\Contracts\TenantResolver;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Validator;
 
@@ -26,7 +25,7 @@ final class IncidentManager
             throw new \RuntimeException('Trusted incident tenant unavailable.');
         }
 
-        return DB::table('security_incidents')->where('application_scope', IncidentScope::application())->where('tenant', $tenant);
+        return IncidentDatabase::connection()->table('security_incidents')->where('application_scope', IncidentScope::application())->where('tenant', $tenant);
     }
 
     public function update(Request $request, string $id): void
@@ -43,7 +42,8 @@ final class IncidentManager
             // The host checks that the target belongs to the trusted tenant/application.
             Gate::forUser($request->user())->authorize(config('security.dashboard.incident_assign_gate', 'assignSecurityIncidents'), [$data['assignee']]);
         }
-        DB::transaction(function () use ($query, $data, $status, $actor, $id, $redactor) {
+        $db = IncidentDatabase::connection(true);
+        $db->transaction(function () use ($db, $query, $data, $status, $actor, $id, $redactor) {
             $before = (clone $query)->lockForUpdate()->first();
             abort_unless($before !== null, 404);
             abort_unless((int) $before->revision === (int) $data['revision'], 409, 'Incident revision changed.');
@@ -66,8 +66,10 @@ final class IncidentManager
             }
             abort_unless((clone $query)->where('revision', $before->revision)->update($changes) === 1, 409);
             $details = ['before' => $old, 'after' => $status, 'resolution' => $changes['resolution'], 'assignee' => $changes['assignee'] ?? $before->assignee];
-            DB::table('security_incident_history')->insert(['incident_id' => $id, 'application_scope' => $before->application_scope, 'revision' => $revision, 'actor' => $actor, 'status' => $status, 'details' => json_encode($redactor->clean($details), JSON_THROW_ON_ERROR), 'created_at' => now()]);
-            DB::table('security_audit_logs')->insert(['actor' => $actor, 'action' => 'incident.update', 'details' => json_encode(['scope' => $before->application_scope, 'id' => $id, 'revision' => $revision, 'before' => $old, 'after' => $status], JSON_THROW_ON_ERROR), 'created_at' => now()]);
+            $history = $redactor->clean(array_diff_key($details, ['resolution' => true]));
+            $history['resolution'] = $changes['resolution'];
+            $db->table('security_incident_history')->insert(['incident_id' => $id, 'application_scope' => $before->application_scope, 'revision' => $revision, 'actor' => $actor, 'status' => $status, 'details' => json_encode($history, JSON_THROW_ON_ERROR), 'format_version' => 2, 'created_at' => $db->raw('CURRENT_TIMESTAMP')]);
+            $db->table('security_audit_logs')->insert(['actor' => $actor, 'action' => 'incident.update', 'details' => json_encode(['scope' => $before->application_scope, 'id' => $id, 'revision' => $revision, 'before' => $old, 'after' => $status], JSON_THROW_ON_ERROR), 'created_at' => $db->raw('CURRENT_TIMESTAMP')]);
         });
     }
 

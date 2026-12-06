@@ -245,7 +245,7 @@ jobs:
           SHIELD_DB_USERNAME: shield
           SHIELD_DB_PASSWORD: shield_test_password
           SHIELD_REDIS_HOST: 127.0.0.1
-        run: vendor/bin/phpunit --group firewall-concurrency --group idempotency-concurrency --group runtime-concurrency --group quarantine-concurrency --group incident-export-concurrency --fail-on-skipped --log-junit artifacts/firewall-concurrency-junit.xml
+        run: vendor/bin/phpunit --group firewall-concurrency --group idempotency-concurrency --group runtime-concurrency --group quarantine-concurrency --group incident-export-concurrency --group incident-concurrency --fail-on-skipped --log-junit artifacts/firewall-concurrency-junit.xml
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ always() && hashFiles('artifacts/**') != '' }}
         with:
@@ -328,7 +328,7 @@ jobs:
         env:
           SHIELD_REDIS_HOST: 127.0.0.1
           XDEBUG_MODE: coverage
-        run: vendor/bin/phpunit --exclude-group performance --exclude-group firewall-concurrency --exclude-group idempotency-concurrency --exclude-group runtime-concurrency --exclude-group quarantine-concurrency --exclude-group incident-export-concurrency --exclude-group clamav --fail-on-skipped --coverage-clover=coverage/clover.xml --log-junit artifacts/junit.xml
+        run: vendor/bin/phpunit --exclude-group performance --exclude-group firewall-concurrency --exclude-group idempotency-concurrency --exclude-group runtime-concurrency --exclude-group quarantine-concurrency --exclude-group incident-export-concurrency --exclude-group incident-concurrency --exclude-group clamav --fail-on-skipped --coverage-clover=coverage/clover.xml --log-junit artifacts/junit.xml
       - name: Enforce measured minimum
         if: ${{ !cancelled() && hashFiles('coverage/clover.xml') != '' }}
         run: php tests/coverage.php coverage/clover.xml 90

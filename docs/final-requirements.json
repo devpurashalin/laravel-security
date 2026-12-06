@@ -5329,11 +5329,23 @@
       "sources": [
         "master §16 / Security Logging and Incident Management / line 594"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Partially implemented",
+      "implementation": [
+        "src/Services/IncidentRetention.php",
+        "src/Services/DatabaseIncidentArchiveStore.php",
+        "src/Contracts/IncidentArchiveStore.php",
+        "src/Services/IncidentSchedule.php",
+        "database/migrations/2026_12_05_000009_create_security_incident_archives.php"
+      ],
+      "tests": [
+        "tests/Feature/IncidentRetentionTest.php",
+        "tests/Security/IncidentRetentionPolicyTest.php",
+        "tests/Integration/IncidentConcurrencyTest.php"
+      ],
+      "verification": [
+        "Current focused retention/policy checks: 22 tests / 109 assertions; Larastan zero errors. First full integration source 598 / 8208, zero skips, failed the unchanged coverage gate at 89.41%. Final source/coverage/remote verification pending."
+      ],
+      "limitations": "Trusted SDK/console maintenance is bounded and opt-in; native archive UI and complete production upgrade/backup/recovery qualification remain unfinished. No complete incident subsystem or production certification is claimed."
     },
     {
       "id": "INC-0043",
@@ -15175,11 +15187,28 @@
       "sources": [
         "final §14 / Incident statuses / line 563"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and remotely verified",
+      "implementation": [
+        "src/Services/IncidentFilters.php",
+        "src/Services/IncidentFindingIndex.php",
+        "src/Services/IncidentExportWriter.php",
+        "src/Services/IncidentExportQuery.php",
+        "src/Contracts/IncidentExportStore.php",
+        "src/Services/DatabaseIncidentExportStore.php",
+        "src/Services/PrivateIncidentExports.php",
+        "docs/incident-management.md"
+      ],
+      "tests": [
+        "tests/Feature/IncidentSearchExportTest.php",
+        "tests/Feature/PrivateIncidentExportTest.php",
+        "tests/Feature/IncidentIndexUpgradeTest.php",
+        "tests/Integration/IncidentExportConcurrencyTest.php"
+      ],
+      "verification": [
+        "Commit 5938610e3d26de652b41d6b0bb2e34f7e61cb39f; GitHub Actions 47616015164: all 36 jobs passed. Remote coverage 560 / 2780, 90.39% (4014/4441); MySQL Laravel 13 527 / 2387 plus 11 / 203 concurrency.",
+        "Local full 576 / 8089, zero skips, 90.34% (4012/4441); MySQL 527 / 2371 plus 11 / 203. Native queue worker, multi-page sort/unique rows, SIGKILL recovery, quota races, tamper/audit/expiry/privacy/ownership failures verified."
+      ],
+      "limitations": "Exact incident/rule/correlation search and indexed category/severity/status/score/date filters, not arbitrary full-text SQL. Historical assigned rows require bounded reindexing; unassigned legacy rows remain hidden. Sync exports cap 10000 rows/32 MiB; queued artifacts cap 100000 rows/32 MiB and expire in one hour. Actual database queue consumption is verified; external broker credentials/production scale remain unqualified. Recognized secrets are scrubbed; arbitrary unlabeled secret detection is not claimed. Gate/tenant/owner checks apply at every release. Complete archival/product/load certification remains unfinished."
     },
     {
       "id": "INC-0060",
@@ -15187,11 +15216,28 @@
       "sources": [
         "final §14 / Incident statuses / line 564"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and remotely verified",
+      "implementation": [
+        "src/Services/IncidentFilters.php",
+        "src/Services/IncidentFindingIndex.php",
+        "src/Services/IncidentExportWriter.php",
+        "src/Services/IncidentExportQuery.php",
+        "src/Contracts/IncidentExportStore.php",
+        "src/Services/DatabaseIncidentExportStore.php",
+        "src/Services/PrivateIncidentExports.php",
+        "docs/incident-management.md"
+      ],
+      "tests": [
+        "tests/Feature/IncidentSearchExportTest.php",
+        "tests/Feature/PrivateIncidentExportTest.php",
+        "tests/Feature/IncidentIndexUpgradeTest.php",
+        "tests/Integration/IncidentExportConcurrencyTest.php"
+      ],
+      "verification": [
+        "Commit 5938610e3d26de652b41d6b0bb2e34f7e61cb39f; GitHub Actions 47616015164: all 36 jobs passed. Remote coverage 560 / 2780, 90.39% (4014/4441); MySQL Laravel 13 527 / 2387 plus 11 / 203 concurrency.",
+        "Local full 576 / 8089, zero skips, 90.34% (4012/4441); MySQL 527 / 2371 plus 11 / 203. Native queue worker, multi-page sort/unique rows, SIGKILL recovery, quota races, tamper/audit/expiry/privacy/ownership failures verified."
+      ],
+      "limitations": "Exact incident/rule/correlation search and indexed category/severity/status/score/date filters, not arbitrary full-text SQL. Historical assigned rows require bounded reindexing; unassigned legacy rows remain hidden. Sync exports cap 10000 rows/32 MiB; queued artifacts cap 100000 rows/32 MiB and expire in one hour. Actual database queue consumption is verified; external broker credentials/production scale remain unqualified. Recognized secrets are scrubbed; arbitrary unlabeled secret detection is not claimed. Gate/tenant/owner checks apply at every release. Complete archival/product/load certification remains unfinished."
     },
     {
       "id": "INC-0061",
@@ -15199,11 +15245,28 @@
       "sources": [
         "final §14 / Incident statuses / line 567"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and remotely verified",
+      "implementation": [
+        "src/Services/IncidentFilters.php",
+        "src/Services/IncidentFindingIndex.php",
+        "src/Services/IncidentExportWriter.php",
+        "src/Services/IncidentExportQuery.php",
+        "src/Contracts/IncidentExportStore.php",
+        "src/Services/DatabaseIncidentExportStore.php",
+        "src/Services/PrivateIncidentExports.php",
+        "docs/incident-management.md"
+      ],
+      "tests": [
+        "tests/Feature/IncidentSearchExportTest.php",
+        "tests/Feature/PrivateIncidentExportTest.php",
+        "tests/Feature/IncidentIndexUpgradeTest.php",
+        "tests/Integration/IncidentExportConcurrencyTest.php"
+      ],
+      "verification": [
+        "Commit 5938610e3d26de652b41d6b0bb2e34f7e61cb39f; GitHub Actions 47616015164: all 36 jobs passed. Remote coverage 560 / 2780, 90.39% (4014/4441); MySQL Laravel 13 527 / 2387 plus 11 / 203 concurrency.",
+        "Local full 576 / 8089, zero skips, 90.34% (4012/4441); MySQL 527 / 2371 plus 11 / 203. Native queue worker, multi-page sort/unique rows, SIGKILL recovery, quota races, tamper/audit/expiry/privacy/ownership failures verified."
+      ],
+      "limitations": "Exact incident/rule/correlation search and indexed category/severity/status/score/date filters, not arbitrary full-text SQL. Historical assigned rows require bounded reindexing; unassigned legacy rows remain hidden. Sync exports cap 10000 rows/32 MiB; queued artifacts cap 100000 rows/32 MiB and expire in one hour. Actual database queue consumption is verified; external broker credentials/production scale remain unqualified. Recognized secrets are scrubbed; arbitrary unlabeled secret detection is not claimed. Gate/tenant/owner checks apply at every release. Complete archival/product/load certification remains unfinished."
     },
     {
       "id": "INC-0062",
@@ -15211,11 +15274,28 @@
       "sources": [
         "final §14 / Incident statuses / line 568"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and remotely verified",
+      "implementation": [
+        "src/Services/IncidentFilters.php",
+        "src/Services/IncidentFindingIndex.php",
+        "src/Services/IncidentExportWriter.php",
+        "src/Services/IncidentExportQuery.php",
+        "src/Contracts/IncidentExportStore.php",
+        "src/Services/DatabaseIncidentExportStore.php",
+        "src/Services/PrivateIncidentExports.php",
+        "docs/incident-management.md"
+      ],
+      "tests": [
+        "tests/Feature/IncidentSearchExportTest.php",
+        "tests/Feature/PrivateIncidentExportTest.php",
+        "tests/Feature/IncidentIndexUpgradeTest.php",
+        "tests/Integration/IncidentExportConcurrencyTest.php"
+      ],
+      "verification": [
+        "Commit 5938610e3d26de652b41d6b0bb2e34f7e61cb39f; GitHub Actions 47616015164: all 36 jobs passed. Remote coverage 560 / 2780, 90.39% (4014/4441); MySQL Laravel 13 527 / 2387 plus 11 / 203 concurrency.",
+        "Local full 576 / 8089, zero skips, 90.34% (4012/4441); MySQL 527 / 2371 plus 11 / 203. Native queue worker, multi-page sort/unique rows, SIGKILL recovery, quota races, tamper/audit/expiry/privacy/ownership failures verified."
+      ],
+      "limitations": "Exact incident/rule/correlation search and indexed category/severity/status/score/date filters, not arbitrary full-text SQL. Historical assigned rows require bounded reindexing; unassigned legacy rows remain hidden. Sync exports cap 10000 rows/32 MiB; queued artifacts cap 100000 rows/32 MiB and expire in one hour. Actual database queue consumption is verified; external broker credentials/production scale remain unqualified. Recognized secrets are scrubbed; arbitrary unlabeled secret detection is not claimed. Gate/tenant/owner checks apply at every release. Complete archival/product/load certification remains unfinished."
     },
     {
       "id": "INC-0063",
@@ -15223,11 +15303,28 @@
       "sources": [
         "final §14 / Incident statuses / line 570"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and remotely verified",
+      "implementation": [
+        "src/Services/IncidentFilters.php",
+        "src/Services/IncidentFindingIndex.php",
+        "src/Services/IncidentExportWriter.php",
+        "src/Services/IncidentExportQuery.php",
+        "src/Contracts/IncidentExportStore.php",
+        "src/Services/DatabaseIncidentExportStore.php",
+        "src/Services/PrivateIncidentExports.php",
+        "docs/incident-management.md"
+      ],
+      "tests": [
+        "tests/Feature/IncidentSearchExportTest.php",
+        "tests/Feature/PrivateIncidentExportTest.php",
+        "tests/Feature/IncidentIndexUpgradeTest.php",
+        "tests/Integration/IncidentExportConcurrencyTest.php"
+      ],
+      "verification": [
+        "Commit 5938610e3d26de652b41d6b0bb2e34f7e61cb39f; GitHub Actions 47616015164: all 36 jobs passed. Remote coverage 560 / 2780, 90.39% (4014/4441); MySQL Laravel 13 527 / 2387 plus 11 / 203 concurrency.",
+        "Local full 576 / 8089, zero skips, 90.34% (4012/4441); MySQL 527 / 2371 plus 11 / 203. Native queue worker, multi-page sort/unique rows, SIGKILL recovery, quota races, tamper/audit/expiry/privacy/ownership failures verified."
+      ],
+      "limitations": "Exact incident/rule/correlation search and indexed category/severity/status/score/date filters, not arbitrary full-text SQL. Historical assigned rows require bounded reindexing; unassigned legacy rows remain hidden. Sync exports cap 10000 rows/32 MiB; queued artifacts cap 100000 rows/32 MiB and expire in one hour. Actual database queue consumption is verified; external broker credentials/production scale remain unqualified. Recognized secrets are scrubbed; arbitrary unlabeled secret detection is not claimed. Gate/tenant/owner checks apply at every release. Complete archival/product/load certification remains unfinished."
     },
     {
       "id": "INC-0064",
@@ -15235,11 +15332,28 @@
       "sources": [
         "final §14 / Incident statuses / line 571"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and remotely verified",
+      "implementation": [
+        "src/Services/IncidentFilters.php",
+        "src/Services/IncidentFindingIndex.php",
+        "src/Services/IncidentExportWriter.php",
+        "src/Services/IncidentExportQuery.php",
+        "src/Contracts/IncidentExportStore.php",
+        "src/Services/DatabaseIncidentExportStore.php",
+        "src/Services/PrivateIncidentExports.php",
+        "docs/incident-management.md"
+      ],
+      "tests": [
+        "tests/Feature/IncidentSearchExportTest.php",
+        "tests/Feature/PrivateIncidentExportTest.php",
+        "tests/Feature/IncidentIndexUpgradeTest.php",
+        "tests/Integration/IncidentExportConcurrencyTest.php"
+      ],
+      "verification": [
+        "Commit 5938610e3d26de652b41d6b0bb2e34f7e61cb39f; GitHub Actions 47616015164: all 36 jobs passed. Remote coverage 560 / 2780, 90.39% (4014/4441); MySQL Laravel 13 527 / 2387 plus 11 / 203 concurrency.",
+        "Local full 576 / 8089, zero skips, 90.34% (4012/4441); MySQL 527 / 2371 plus 11 / 203. Native queue worker, multi-page sort/unique rows, SIGKILL recovery, quota races, tamper/audit/expiry/privacy/ownership failures verified."
+      ],
+      "limitations": "Exact incident/rule/correlation search and indexed category/severity/status/score/date filters, not arbitrary full-text SQL. Historical assigned rows require bounded reindexing; unassigned legacy rows remain hidden. Sync exports cap 10000 rows/32 MiB; queued artifacts cap 100000 rows/32 MiB and expire in one hour. Actual database queue consumption is verified; external broker credentials/production scale remain unqualified. Recognized secrets are scrubbed; arbitrary unlabeled secret detection is not claimed. Gate/tenant/owner checks apply at every release. Complete archival/product/load certification remains unfinished."
     },
     {
       "id": "INC-0065",
@@ -15247,11 +15361,28 @@
       "sources": [
         "final §14 / Incident statuses / line 572"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and remotely verified",
+      "implementation": [
+        "src/Services/IncidentFilters.php",
+        "src/Services/IncidentFindingIndex.php",
+        "src/Services/IncidentExportWriter.php",
+        "src/Services/IncidentExportQuery.php",
+        "src/Contracts/IncidentExportStore.php",
+        "src/Services/DatabaseIncidentExportStore.php",
+        "src/Services/PrivateIncidentExports.php",
+        "docs/incident-management.md"
+      ],
+      "tests": [
+        "tests/Feature/IncidentSearchExportTest.php",
+        "tests/Feature/PrivateIncidentExportTest.php",
+        "tests/Feature/IncidentIndexUpgradeTest.php",
+        "tests/Integration/IncidentExportConcurrencyTest.php"
+      ],
+      "verification": [
+        "Commit 5938610e3d26de652b41d6b0bb2e34f7e61cb39f; GitHub Actions 47616015164: all 36 jobs passed. Remote coverage 560 / 2780, 90.39% (4014/4441); MySQL Laravel 13 527 / 2387 plus 11 / 203 concurrency.",
+        "Local full 576 / 8089, zero skips, 90.34% (4012/4441); MySQL 527 / 2371 plus 11 / 203. Native queue worker, multi-page sort/unique rows, SIGKILL recovery, quota races, tamper/audit/expiry/privacy/ownership failures verified."
+      ],
+      "limitations": "Exact incident/rule/correlation search and indexed category/severity/status/score/date filters, not arbitrary full-text SQL. Historical assigned rows require bounded reindexing; unassigned legacy rows remain hidden. Sync exports cap 10000 rows/32 MiB; queued artifacts cap 100000 rows/32 MiB and expire in one hour. Actual database queue consumption is verified; external broker credentials/production scale remain unqualified. Recognized secrets are scrubbed; arbitrary unlabeled secret detection is not claimed. Gate/tenant/owner checks apply at every release. Complete archival/product/load certification remains unfinished."
     },
     {
       "id": "INC-0066",
@@ -15259,11 +15390,23 @@
       "sources": [
         "final §14 / Incident statuses / line 573"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Partially implemented",
+      "implementation": [
+        "src/Services/IncidentRetention.php",
+        "src/Services/DatabaseIncidentArchiveStore.php",
+        "src/Contracts/IncidentArchiveStore.php",
+        "src/Services/IncidentSchedule.php",
+        "database/migrations/2026_12_05_000009_create_security_incident_archives.php"
+      ],
+      "tests": [
+        "tests/Feature/IncidentRetentionTest.php",
+        "tests/Security/IncidentRetentionPolicyTest.php",
+        "tests/Integration/IncidentConcurrencyTest.php"
+      ],
+      "verification": [
+        "Current focused retention/policy checks: 22 tests / 109 assertions; Larastan zero errors. First full integration source 598 / 8208, zero skips, failed the unchanged coverage gate at 89.41%. Final source/coverage/remote verification pending."
+      ],
+      "limitations": "Trusted SDK/console maintenance is bounded and opt-in; native archive UI and complete production upgrade/backup/recovery qualification remain unfinished. No complete incident subsystem or production certification is claimed."
     },
     {
       "id": "INC-0067",
@@ -15271,11 +15414,23 @@
       "sources": [
         "final §14 / Incident statuses / line 574"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Partially implemented",
+      "implementation": [
+        "src/Services/IncidentRetention.php",
+        "src/Services/DatabaseIncidentArchiveStore.php",
+        "src/Contracts/IncidentArchiveStore.php",
+        "src/Services/IncidentSchedule.php",
+        "database/migrations/2026_12_05_000009_create_security_incident_archives.php"
+      ],
+      "tests": [
+        "tests/Feature/IncidentRetentionTest.php",
+        "tests/Security/IncidentRetentionPolicyTest.php",
+        "tests/Integration/IncidentConcurrencyTest.php"
+      ],
+      "verification": [
+        "Current focused retention/policy checks: 22 tests / 109 assertions; Larastan zero errors. First full integration source 598 / 8208, zero skips, failed the unchanged coverage gate at 89.41%. Final source/coverage/remote verification pending."
+      ],
+      "limitations": "Trusted SDK/console maintenance is bounded and opt-in; native archive UI and complete production upgrade/backup/recovery qualification remain unfinished. No complete incident subsystem or production certification is claimed."
     },
     {
       "id": "INC-0068",
@@ -15283,11 +15438,23 @@
       "sources": [
         "final §14 / Incident statuses / line 575"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Partially implemented",
+      "implementation": [
+        "src/Services/IncidentRetention.php",
+        "src/Services/DatabaseIncidentArchiveStore.php",
+        "src/Contracts/IncidentArchiveStore.php",
+        "src/Services/IncidentSchedule.php",
+        "database/migrations/2026_12_05_000009_create_security_incident_archives.php"
+      ],
+      "tests": [
+        "tests/Feature/IncidentRetentionTest.php",
+        "tests/Security/IncidentRetentionPolicyTest.php",
+        "tests/Integration/IncidentConcurrencyTest.php"
+      ],
+      "verification": [
+        "Current focused retention/policy checks: 22 tests / 109 assertions; Larastan zero errors. First full integration source 598 / 8208, zero skips, failed the unchanged coverage gate at 89.41%. Final source/coverage/remote verification pending."
+      ],
+      "limitations": "Trusted SDK/console maintenance is bounded and opt-in; native archive UI and complete production upgrade/backup/recovery qualification remain unfinished. No complete incident subsystem or production certification is claimed."
     },
     {
       "id": "INC-0069",
@@ -15308,11 +15475,28 @@
       "sources": [
         "final §14 / Incident statuses / line 579"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and remotely verified",
+      "implementation": [
+        "src/Services/IncidentFilters.php",
+        "src/Services/IncidentFindingIndex.php",
+        "src/Services/IncidentExportWriter.php",
+        "src/Services/IncidentExportQuery.php",
+        "src/Contracts/IncidentExportStore.php",
+        "src/Services/DatabaseIncidentExportStore.php",
+        "src/Services/PrivateIncidentExports.php",
+        "docs/incident-management.md"
+      ],
+      "tests": [
+        "tests/Feature/IncidentSearchExportTest.php",
+        "tests/Feature/PrivateIncidentExportTest.php",
+        "tests/Feature/IncidentIndexUpgradeTest.php",
+        "tests/Integration/IncidentExportConcurrencyTest.php"
+      ],
+      "verification": [
+        "Commit 5938610e3d26de652b41d6b0bb2e34f7e61cb39f; GitHub Actions 47616015164: all 36 jobs passed. Remote coverage 560 / 2780, 90.39% (4014/4441); MySQL Laravel 13 527 / 2387 plus 11 / 203 concurrency.",
+        "Local full 576 / 8089, zero skips, 90.34% (4012/4441); MySQL 527 / 2371 plus 11 / 203. Native queue worker, multi-page sort/unique rows, SIGKILL recovery, quota races, tamper/audit/expiry/privacy/ownership failures verified."
+      ],
+      "limitations": "Exact incident/rule/correlation search and indexed category/severity/status/score/date filters, not arbitrary full-text SQL. Historical assigned rows require bounded reindexing; unassigned legacy rows remain hidden. Sync exports cap 10000 rows/32 MiB; queued artifacts cap 100000 rows/32 MiB and expire in one hour. Actual database queue consumption is verified; external broker credentials/production scale remain unqualified. Recognized secrets are scrubbed; arbitrary unlabeled secret detection is not claimed. Gate/tenant/owner checks apply at every release. Complete archival/product/load certification remains unfinished."
     },
     {
       "id": "SEC-0061",

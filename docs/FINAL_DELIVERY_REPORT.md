@@ -8,7 +8,7 @@ The accepted pre-release and its independent CI architecture are preserved. New 
 
 ## 2. Initial and final Git revisions
 
-Accepted baseline: `2dd82a7fefa35047536f54c083b9e2553bc2b4de`. Latest remotely verified implementation/CI: `b8b9be03aa6a546fabbc26cabe26a5de4401e58a`. A final implementation SHA will be recorded after remaining implementation and verification. Published history has not been rewritten.
+Accepted baseline: `2dd82a7fefa35047536f54c083b9e2553bc2b4de`. Latest remotely verified implementation/CI: `5938610e3d26de652b41d6b0bb2e34f7e61cb39f`. Retention/adoption changes are subsequent source under verification. A final implementation SHA will be recorded after remaining implementation and verification. Published history has not been rewritten.
 
 ## 3. Architecture
 
@@ -20,11 +20,11 @@ The canonical 1,532 rows retain both source briefs and unique source references.
 
 | Classification | Count |
 |---|---:|
-| Implemented and remotely verified | 222 |
+| Implemented and remotely verified | 230 |
 | Implemented and locally verified | 0 |
 | Implemented but externally unverified | 0 |
-| Partially implemented | 26 |
-| Not implemented | 1279 |
+| Partially implemented | 30 |
+| Not implemented | 1267 |
 | Requires infrastructure configuration | 0 |
 | Requires third-party credentials | 2 |
 | Requires independent security certification | 3 |
@@ -51,6 +51,8 @@ Additive occurrence and encrypted firewall/revision migrations preserve legacy a
 
 ## 8. Public contracts and APIs
 
+Current retention work adds trusted `IncidentArchiveStore` and a default private durable encrypted sink, typed manifests, receipt/event timestamp provenance, explicit reviewed legacy adoption and bounded optional scheduled retention. Publication authenticates the captured batch before deletion; removal commits an audit intent before unlink. Private archive readers unlink plaintext before bytes and retain ciphertext locks. These APIs do not substitute for host authorization or backup policy. See incident-management.md for migration/UTC/tenant/ownership prerequisites; full local/remote verification is pending.
+
 Additive file APIs include `FileScanner`, typed `FileScanResult`/`FileInspection`, `QuarantineStore` and the Gate-protected `QuarantineManager`. The original `UploadScanner` remains supported. Quarantine capture is explicit and disabled by default; no automatic copying of all host uploads or public storage URL is introduced. Rejected files cannot be manually approved.
 
 Existing Detector, DecisionPolicy, RequestPolicyResolver, TenantResolver, IncidentStore and DNS/process contracts remain supported. Additions include ContextualDecisionPolicy, FirewallStore, RateLimiter/RateClock/RateIdentityResolver, UserIdentityResolver and GraphqlSchemaProvider. IdempotencyStore exposes claim, owner-checked finish, bounded prune and authorized reconciliation. See authentication-enforcement.md, rate-limiting.md, durable-firewall.md, api-security.md and idempotency.md for boundaries. Complete SDK documentation/remaining contracts are unfinished.
@@ -65,15 +67,17 @@ Browser end-to-end qualification has not executed. Real staging-style sessions, 
 
 ## 11. Automated tests
 
+Latest accepted export source 5938610 passed 576 tests / 8089 assertions locally with zero skips, remote coverage partition 560 / 2780 and all 36 independent jobs. Current retention source first full run passed 598 / 8208 with zero skips but failed the unchanged 90% coverage requirement at 89.41% (4509/5043). Added real failure tests and anonymous archive readers are being rerun; that intermediate percentage is not a successful quality gate.
+
 Response-source local full suite passed 535 tests / 7,829 assertions with zero skips, warnings, risky tests or deprecations using real PostgreSQL, Redis and ClamAV. Remote coverage partition passed 522 / 2,553; separate compatibility, SQL/concurrency, transport, ClamAV and benchmark jobs also passed. Strict PHPUnit rejects risky tests, warnings, notices and deprecations. These partitions differ. Subsequent incident changes are under verification; intermediate failures and fixes are recorded in FINAL_PROGRESS.md.
 
 ## 12. Coverage
 
-Response-source local coverage is 90.69% (3486/3844); remote coverage is 90.79% (3490/3844) at e9d904b. Both exceed the unchanged 90% gate. The requested 95% target is not met. The committed incident source passed locally at 90.70% (3558/3923), remotely at 90.77% (3561/3923). Subsequent search/private-export source is under verification.
+Response-source local coverage is 90.69% (3486/3844); remote coverage is 90.79% (3490/3844) at e9d904b. Both exceed the unchanged 90% gate. The requested 95% target is not met. The committed incident source passed locally at 90.70% (3558/3923), remotely at 90.77% (3561/3923). Export source 5938610 passed 90.34% (4012/4441) locally and 90.39% (4014/4441) remotely. Subsequent retention source remains under verification.
 
 ## 13. Static analysis
 
-Local response and current incident source pass Larastan with zero errors and no added suppression/baseline. Both remote Laravel 12/13 analysis jobs passed at e9d904b. Both remote incident-source analysis jobs passed at b8b9be0; subsequent export source has zero local errors and remains under verification.
+Local response and current incident source pass Larastan with zero errors and no added suppression/baseline. Both remote Laravel 12/13 analysis jobs passed at e9d904b. Both remote export-source analysis jobs passed at 5938610; current retention source has zero local errors (153 classes) without suppression and remains under full verification.
 
 ## 14. Dependency audit
 
@@ -83,7 +87,7 @@ Strict Composer validation and locked audit passed locally; zero reported vulner
 
 ## 15. PHP/Laravel compatibility
 
-All six PHP 8.3/8.4/8.5 × Laravel 12/13 combinations passed at e9d904b. Testbench major 10 accompanies Laravel 12 and major 11 Laravel 13; PHPUnit major 11/12 follows compatible resolution. Laravel 13 on PHP 8.3 resolves Symfony 7.4; compatible PHP 8.4+ jobs can resolve Symfony 8.x. Larastan 3 supports the matrix. Guzzle 7/8 and PSR-7 2/3 ranges preserve actual framework requirements with security auditing enabled. The package requires 64-bit PHP 8.3+. Local PHP is 8.5.13 only. Exact resolved metadata is uploaded by each CI setup. No ignored platform requirements or emulation is used.
+All six PHP 8.3/8.4/8.5 × Laravel 12/13 combinations passed at 5938610. Testbench major 10 accompanies Laravel 12 and major 11 Laravel 13; PHPUnit major 11/12 follows compatible resolution. Laravel 13 on PHP 8.3 resolves Symfony 7.4; compatible PHP 8.4+ jobs can resolve Symfony 8.x. Larastan 3 supports the matrix. Guzzle 7/8 and PSR-7 2/3 ranges preserve actual framework requirements with security auditing enabled. The package requires 64-bit PHP 8.3+. Local PHP is 8.5.13 only. Exact resolved metadata is uploaded by each CI setup. No ignored platform requirements or emulation is used.
 
 ## 16. Framework integration matrix
 
@@ -91,7 +95,7 @@ Fresh Laravel 12/13 discovery, idempotent installation, migrations, route/config
 
 ## 17. Database verification
 
-At e9d904b all four real PostgreSQL 16/MySQL 8.4 jobs passed, including required concurrency checks. MySQL Laravel 12: 489 ordinary tests / 2,168 assertions plus 8 / 170 concurrency. Frozen response-source local PostgreSQL 16.16 full suite passed 535 / 7,829. Subsequent local MySQL 8.4.13 passed 489 / 2,144 plus 8 / 170, but its working tree included the start of the incident migration, so it is recorded as intermediate integration evidence. Final incident SQL reruns are pending. SQLite ordinary regressions and additive migration rollback are tested. Local native Redis is 8.10.3; CI uses Redis 7. Fixtures are isolated, loopback-only, have no host mounts and are removed by the harness.
+At e9d904b all four real PostgreSQL 16/MySQL 8.4 jobs passed, including required concurrency checks. MySQL Laravel 12: 489 ordinary tests / 2,168 assertions plus 8 / 170 concurrency. Frozen response-source local PostgreSQL 16.16 full suite passed 535 / 7,829. Subsequent local MySQL 8.4.13 passed 489 / 2,144 plus 8 / 170, but its working tree included the start of the incident migration, so it is recorded as intermediate integration evidence. Final export source passed local MySQL 527 / 2371 plus 11 / 203 concurrency, remotely MySQL Laravel 13 527 / 2387 plus 11 / 203. Retention source SQL reruns are ongoing. SQLite ordinary regressions and additive migration rollback are tested. Local native Redis is 8.10.3; CI uses Redis 7. Fixtures are isolated, loopback-only, have no host mounts and are removed by the harness.
 
 ## 18. Redis and distributed verification
 
@@ -110,6 +114,8 @@ Verified fixtures cover selected cache/database failures, cache eviction, perman
 Live notification providers have not been qualified. Durable routing/batching/outbox/failover completion and controlled protocol tests remain implementation tasks; live credential verification is separate. No messages were sent to real recipients for this task.
 
 ## 22. GitHub Actions evidence
+
+Private exports/indexed search [run 47616015164](https://github.com/devpurashalin/laravel-security/actions/runs/47616015164) passed all 36 jobs at `5938610`. Remote coverage 560 / 2780 at 90.39% (4014/4441); local full suite 576 / 8089 at 90.34% (4012/4441). MySQL Laravel 13 passed 527 / 2387 plus 11 / 203 concurrency. All six compatibility jobs, fresh installs, native PDF, audits, Pint and Larastan passed. Subsequent retention/adoption source adds required incident races to all SQL jobs and remains under verification.
 
 Incident isolation/review [run 47596990438](https://github.com/devpurashalin/laravel-security/actions/runs/47596990438) passed all 36 jobs at `b8b9be0`. Remote coverage 530 tests / 2605 assertions, 90.77% (3561/3923). MySQL Laravel 13 passed 497 / 2212 plus concurrency 8 / 170. Local full suite passed 543 / 7881, 90.70%; MySQL 497 / 2196 plus 8 / 170. Both fresh installs, patched PDF 35 / 266, strict quality and benchmark passed. Search/private exports are subsequent work.
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace DevpuraShalin\Security\Http;
 
+use DevpuraShalin\Security\Services\IncidentDatabase;
 use DevpuraShalin\Security\Services\IncidentExportQuery;
 use DevpuraShalin\Security\Services\IncidentFilters;
 use DevpuraShalin\Security\Services\IncidentManager;
@@ -13,7 +14,6 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -54,7 +54,7 @@ final class DashboardController
             $receipt = app(IncidentExportQuery::class)->write($query, $stream, $format, 10000, 33554432, hrtime(true) / 1e9 + 30);
             $actor = $request->user()?->getAuthIdentifier();
             abort_unless(is_int($actor) || is_string($actor), 403);
-            DB::table('security_audit_logs')->insert(['actor' => app(Redactor::class)->fingerprint((string) $actor), 'action' => 'incident.export', 'details' => json_encode($receipt + ['format' => $format], JSON_THROW_ON_ERROR), 'created_at' => now()]);
+            IncidentDatabase::connection(true)->table('security_audit_logs')->insert(['actor' => app(Redactor::class)->fingerprint((string) $actor), 'action' => 'incident.export', 'details' => json_encode($receipt + ['format' => $format], JSON_THROW_ON_ERROR), 'created_at' => IncidentDatabase::connection()->raw('CURRENT_TIMESTAMP')]);
             if (! rewind($stream)) {
                 throw new \RuntimeException('Cannot rewind private export.');
             }

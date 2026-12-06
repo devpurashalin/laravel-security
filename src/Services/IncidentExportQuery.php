@@ -22,27 +22,8 @@ final class IncidentExportQuery
         if (! $db instanceof Connection) {
             throw new \RuntimeException('Unsupported export snapshot connection.');
         }
-        if ($db->transactionLevel() !== 0 || ! in_array($db->getDriverName(), ['mysql', 'pgsql', 'sqlite'], true)) {
-            throw new \RuntimeException('Export requires a supported autonomous snapshot.');
-        }
-        try {
-            if ($db->getDriverName() === 'mysql') {
-                $db->statement('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ');
-            }
-            $db->beginTransaction();
-            if ($db->getDriverName() === 'pgsql') {
-                $db->statement('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY');
-            }
-            $receipt = app(IncidentExportWriter::class)->write($this->rows($query, $column, $direction, $maximumRows + 1, $deadline), $output, $format, $maximumRows, $maximumBytes, $deadline);
-            $db->commit();
 
-            return $receipt;
-        } catch (\Throwable $error) {
-            if ($db->transactionLevel() > 0) {
-                $db->rollBack();
-            }
-            throw $error;
-        }
+        return app(IncidentSnapshot::class)->read($db, fn () => app(IncidentExportWriter::class)->write($this->rows($query, $column, $direction, $maximumRows + 1, $deadline), $output, $format, $maximumRows, $maximumBytes, $deadline));
     }
 
     private function rows(Builder $query, string $column, string $direction, int $remaining, float $deadline): \Generator

@@ -5,26 +5,30 @@ declare(strict_types=1);
 namespace DevpuraShalin\Security\Commands;
 
 use DevpuraShalin\Security\Contracts\IdempotencyStore;
+use DevpuraShalin\Security\Contracts\IncidentArchiveStore;
 use DevpuraShalin\Security\Contracts\IncidentExportStore;
 use DevpuraShalin\Security\Contracts\QuarantineStore;
 use DevpuraShalin\Security\Contracts\RuntimeModeStore;
 use DevpuraShalin\Security\Firewall\Firewall;
 use DevpuraShalin\Security\Services\ConfigurationAuditor;
 use DevpuraShalin\Security\Services\DependencyAuditor;
+use DevpuraShalin\Security\Services\IncidentDatabase;
 use DevpuraShalin\Security\Services\IncidentFindingIndex;
+use DevpuraShalin\Security\Services\IncidentRetention;
 use DevpuraShalin\Security\Services\IncidentScope;
 use DevpuraShalin\Security\Services\IntegrityScanner;
+use DevpuraShalin\Security\Services\LegacyIncidentAdopter;
 use DevpuraShalin\Security\Services\State;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
 final class SecurityCommand extends Command
 {
-    private const OPERATIONS = ['install', 'status', 'enable', 'disable', 'mode', 'mode-history', 'mode-reset', 'audit', 'health', 'block', 'blocked', 'unblock', 'trust', 'untrust', 'incidents', 'report', 'prune', 'rules', 'cache-clear', 'integrity-baseline', 'integrity-scan', 'dependencies-audit', 'diagnose', 'idempotency-prune', 'idempotency-resolve', 'quarantine-list', 'quarantine-inspect', 'quarantine-reject', 'quarantine-rescan', 'quarantine-prune', 'incident-exports-prune', 'incident-export-build', 'incidents-reindex'];
+    private const OPERATIONS = ['install', 'status', 'enable', 'disable', 'mode', 'mode-history', 'mode-reset', 'audit', 'health', 'block', 'blocked', 'unblock', 'trust', 'untrust', 'incidents', 'report', 'prune', 'rules', 'cache-clear', 'integrity-baseline', 'integrity-scan', 'dependencies-audit', 'diagnose', 'idempotency-prune', 'idempotency-resolve', 'quarantine-list', 'quarantine-inspect', 'quarantine-reject', 'quarantine-rescan', 'quarantine-prune', 'incident-exports-prune', 'incident-export-build', 'incidents-reindex', 'incidents-adopt', 'incident-archives-prune'];
 
     public function __construct(private string $operation)
     {
-        $this->signature = 'security:'.$operation.' {value? : Mode, identity or opaque record identifier} {--seconds=900 : Restriction duration; zero means permanent} {--status=201 : Reconciled HTTP outcome for idempotency resolution} {--revision= : Expected runtime mode revision for administrative compare-and-set} {--tenant= : Trusted tenant identifier for console quarantine administration} {--all-tenants : Explicit application-wide quarantine maintenance scope} {--limit=25 : Bounded quarantine page or maintenance batch size} {--json : JSON output} {--force : Confirm a sensitive operation non-interactively}';
+        $this->signature = 'security:'.$operation.' {value? : Mode, identity or opaque record identifier} {--seconds=900 : Restriction duration; zero means permanent} {--status=201 : Reconciled HTTP outcome for idempotency resolution} {--revision= : Expected runtime mode revision for administrative compare-and-set} {--tenant= : Trusted tenant identifier for console quarantine administration} {--all-tenants : Explicit application-wide quarantine maintenance scope} {--limit=25 : Bounded quarantine page or maintenance batch size} {--confirm-legacy-ownership : Assert completed review of the whole legacy aggregate and its occurrences} {--allow-unattributed : Explicitly adopt reviewed legacy data without an application label} {--reason= : Bounded administrative review justification} {--json : JSON output} {--force : Confirm a sensitive operation non-interactively}';
         $this->description = 'Security Shield: '.$operation;
         parent::__construct();
     }
@@ -68,6 +72,28 @@ final class SecurityCommand extends Command
         }
         $firewall = app(Firewall::class);
         switch ($this->operation) {
+            case 'incident-archives-prune':
+                if (! $this->approved()) {
+                    return 1;
+                }
+                $limit = filter_var($this->option('limit'), FILTER_VALIDATE_INT);
+                if ($limit === false) {
+                    throw new \InvalidArgumentException('Invalid archive prune budget.');
+                }
+                $this->outputData(['deleted' => app(IncidentArchiveStore::class)->prune($limit)]);
+
+                return 0;
+            case 'incidents-adopt':
+                if (! $this->approved()) {
+                    return 1;
+                }
+                $reason = $this->option('reason');
+                if (! is_string($value) || ! is_string($reason)) {
+                    throw new \InvalidArgumentException('Missing legacy review arguments.');
+                }
+                $this->outputData(app(LegacyIncidentAdopter::class)->adopt($value, 'console', $reason, (bool) $this->option('confirm-legacy-ownership'), (bool) $this->option('allow-unattributed')));
+
+                return 0;
             case 'incidents-reindex':
                 if (! $this->approved()) {
                     return 1;
@@ -194,18 +220,22 @@ final class SecurityCommand extends Command
                 $this->outputData(['cache' => $ok, 'database' => $db, 'queue' => config('queue.default'), 'middleware' => config('security.middleware')]);
 
                 return $ok ? 0 : 1;
-            case 'incidents': $this->outputData(DB::table('security_incidents')->where('application_scope', IncidentScope::application())->orderByDesc('last_seen')->limit(100)->get());
+            case 'incidents': $this->outputData(IncidentDatabase::connection()->table('security_incidents')->where('application_scope', IncidentScope::application())->orderByDesc('last_seen')->limit(100)->get());
 
                 return 0;
-            case 'report': $this->outputData(DB::table('security_incidents')->where('application_scope', IncidentScope::application())->selectRaw('action, count(*) as incidents, sum(occurrences) as occurrences')->groupBy('action')->get());
+            case 'report': $this->outputData(IncidentDatabase::connection()->table('security_incidents')->where('application_scope', IncidentScope::application())->selectRaw('action, count(*) as incidents, sum(occurrences) as occurrences')->groupBy('action')->get());
 
                 return 0;
             case 'prune':
                 if (! $this->approved()) {
                     return 1;
                 }
-                $count = DB::table('security_incidents')->where('application_scope', IncidentScope::application())->where('last_seen', '<', now()->subDays(max(1, (int) config('security.incidents.retention_days'))))->delete();
-                $this->outputData(['deleted' => $count]);
+                $limit = filter_var($this->option('limit'), FILTER_VALIDATE_INT);
+                $tenant = $this->option('tenant');
+                if ($limit === false) {
+                    throw new \InvalidArgumentException('Invalid incident retention arguments.');
+                }
+                $this->outputData(app(IncidentRetention::class)->run($limit, $tenant, (bool) $this->option('all-tenants')));
 
                 return 0;
             case 'rules': $this->outputData(['disabled' => config('security.disabled_rules'), 'weights' => config('security.weights'), 'custom_detectors' => config('security.detectors')]);

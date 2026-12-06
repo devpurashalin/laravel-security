@@ -9,8 +9,6 @@ use DevpuraShalin\Security\Files\PrivateQuarantineDisk;
 use DevpuraShalin\Security\Files\QuarantineFile;
 use DevpuraShalin\Security\Jobs\BuildIncidentExport;
 use Illuminate\Database\Connection;
-use Illuminate\Support\Facades\Crypt;
-use Illuminate\Support\Facades\DB;
 
 /** Bounded, encrypted local artifacts; no public URLs or original filenames. */
 final class DatabaseIncidentExportStore implements IncidentExportStore
@@ -166,10 +164,7 @@ final class DatabaseIncidentExportStore implements IncidentExportStore
         if ($row === null || $row->state !== 'ready' || $row->expires_at <= $this->now($db)->format('Y-m-d H:i:s')) {
             throw new \RuntimeException('Private incident export unavailable.');
         }
-        $key = base64_decode(Crypt::decryptString($row->wrapped_key), true);
-        if (! is_string($key) || strlen($key) !== 32) {
-            throw new \RuntimeException('Invalid private export key.');
-        }
+        $key = app(ArtifactKeyWrapper::class)->unwrap($row->wrapped_key);
         $disk = $this->disk();
         $opened = null;
         try {
@@ -264,7 +259,7 @@ final class DatabaseIncidentExportStore implements IncidentExportStore
         if (config('security.incidents.exports.enabled') !== true || ! function_exists('sodium_crypto_secretstream_xchacha20poly1305_init_push')) {
             throw new \RuntimeException('Private incident exports are unavailable.');
         }
-        $db = DB::connection();
+        $db = IncidentDatabase::connection(true);
         if ($db->transactionLevel() !== 0) {
             throw new \RuntimeException('Private incident exports require an autonomous database operation.');
         }
@@ -308,11 +303,7 @@ final class DatabaseIncidentExportStore implements IncidentExportStore
 
     private function wrap(#[\SensitiveParameter] string $key): string
     {
-        try {
-            return Crypt::encryptString(base64_encode($key));
-        } catch (\Throwable) {
-            throw new \RuntimeException('Private export key wrapping unavailable.');
-        }
+        return app(ArtifactKeyWrapper::class)->wrap($key);
     }
 
     private function receipt(object $row, #[\SensitiveParameter] string $key): string

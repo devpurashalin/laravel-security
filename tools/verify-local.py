@@ -104,7 +104,7 @@ def main():
                     (artifacts / 'local-fixtures.json').write_text(json.dumps(metadata, indent=2) + '\n')
                     if args.export_concurrency_only:
                         check(driver + '-export-concurrency', ['vendor/bin/phpunit', '--group',
-                              'incident-export-concurrency', '--fail-on-skipped'], dict(database_env, XDEBUG_MODE='off'))
+                              'incident-export-concurrency', '--group', 'incident-concurrency', '--fail-on-skipped'], dict(database_env, XDEBUG_MODE='off'))
                     elif driver == 'pgsql':
                         check('full-coverage', ['vendor/bin/phpunit', '--coverage-clover=coverage/clover.xml',
                                                '--fail-on-skipped', '--log-junit', 'artifacts/local-full-junit.xml'], database_env)
@@ -115,7 +115,7 @@ def main():
                                                   '--log-junit', 'artifacts/local-mysql-junit.xml'], database_env)
                         check('mysql-concurrency', ['vendor/bin/phpunit', '--group', 'firewall-concurrency',
                                                    '--group', 'idempotency-concurrency', '--group', 'runtime-concurrency',
-                                                   '--group', 'quarantine-concurrency', '--group', 'incident-export-concurrency', '--fail-on-skipped'], database_env)
+                                                   '--group', 'quarantine-concurrency', '--group', 'incident-export-concurrency', '--group', 'incident-concurrency', '--fail-on-skipped'], database_env)
                 finally:
                     capture(docker + ['rm', '-f', identifier])
                     containers.remove(identifier)
