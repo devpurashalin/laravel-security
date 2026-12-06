@@ -4,11 +4,11 @@
     "iterations": 5000,
     "concurrency": 1,
     "cache": "array",
-    "median_ms": 2.835667,
-    "p95_ms": 3.374792,
-    "p99_ms": 4.164209,
-    "requests_per_second": 338.54682626136025,
-    "memory_growth_bytes": 2097152,
-    "peak_memory_bytes": 86507520,
+    "median_ms": 2.818542,
+    "p95_ms": 3.149125,
+    "p99_ms": 3.609167,
+    "requests_per_second": 345.33159991567476,
+    "memory_growth_bytes": 4194304,
+    "peak_memory_bytes": 84410368,
     "scope": "In-process middleware only; request construction, network, database persistence, Redis and real application work excluded."
 }

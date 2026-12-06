@@ -35,7 +35,7 @@ return [
     'incidents' => ['driver' => 'log', 'queue' => false, 'connection' => null, 'queue_name' => 'security', 'retention_days' => 30],
     'privacy' => ['ip' => 'hash', 'key' => env('APP_KEY'), 'redact' => ['password', 'secret', 'token', 'authorization', 'cookie', 'otp', 'credit', 'card', 'session', 'api_key', 'private_key']],
     'notifications' => ['enabled' => false, 'mail' => [], 'webhooks' => [], 'cooldown' => 300, 'minimum_score' => 75],
-    'dashboard' => ['enabled' => false, 'prefix' => 'security-shield', 'middleware' => ['web', 'auth'], 'gate' => 'viewSecurityShield'],
+    'dashboard' => ['enabled' => false, 'prefix' => 'security-shield', 'middleware' => ['web', 'auth'], 'gate' => 'viewSecurityShield', 'incident_manage_gate' => 'manageSecurityIncidents', 'incident_export_gate' => 'exportSecurityIncidents', 'incident_assign_gate' => 'assignSecurityIncidents'],
     'integrity' => ['paths' => ['app', 'config', 'routes'], 'exclude' => ['vendor', 'storage', 'bootstrap/cache', '.git'], 'max_files' => 20000, 'max_bytes' => 20971520],
     'outgoing' => ['enabled' => false, 'laravel_macro' => false, 'allow' => [], 'deny' => [], 'timeout' => 10, 'connect_timeout' => 3, 'read_timeout' => 5, 'max_bytes' => 2097152, 'request_max_bytes' => 1048576, 'redirects' => 0, 'ca_bundle' => null, 'metrics' => ['enabled' => false]],
     'central' => ['enabled' => false, 'url' => null, 'token' => null, 'public_key' => null],

@@ -8,7 +8,7 @@ The accepted pre-release and its independent CI architecture are preserved. New 
 
 ## 2. Initial and final Git revisions
 
-Accepted baseline: `2dd82a7fefa35047536f54c083b9e2553bc2b4de`. Latest remotely verified implementation/CI: `606df92accf8f41ff56a5a48956a4bd57053ef5b`. A final implementation SHA will be recorded after remaining implementation and verification. Published history has not been rewritten.
+Accepted baseline: `2dd82a7fefa35047536f54c083b9e2553bc2b4de`. Latest remotely verified implementation/CI: `e9d904bb75f31f4ebaa151af4fdd0ce00ebb9ca6`. A final implementation SHA will be recorded after remaining implementation and verification. Published history has not been rewritten.
 
 ## 3. Architecture
 
@@ -20,11 +20,11 @@ The canonical 1,532 rows retain both source briefs and unique source references.
 
 | Classification | Count |
 |---|---:|
-| Implemented and remotely verified | 173 |
+| Implemented and remotely verified | 195 |
 | Implemented and locally verified | 0 |
 | Implemented but externally unverified | 0 |
-| Partially implemented | 22 |
-| Not implemented | 1332 |
+| Partially implemented | 26 |
+| Not implemented | 1306 |
 | Requires infrastructure configuration | 0 |
 | Requires third-party credentials | 2 |
 | Requires independent security certification | 3 |
@@ -35,7 +35,7 @@ PDF hardening is remotely verified at `606df92` in all 36 jobs. The implementati
 
 File inspection, local ClamAV INSTREAM and encrypted quarantine are verified within their documented boundaries. Final PDF-source local PostgreSQL/Redis/ClamAV suite passed 510 tests / 7,540 assertions, zero skips, at 90.49% (3234/3574); MySQL passed 464 / 1,855 plus eight concurrency tests / 170 assertions. Remote coverage passed 497 / 2,264 at 90.60% (3238/3574). Quarantine dashboard workflows remain unfinished.
 
-Current response/redaction additions are under verification: trusted request/native Vite nonce reuse, CSP, HTTPS HSTS, sensitive cache controls, header auditing and bounded buffered response observations, including native rendered errors. Mandatory recursive redaction now handles credentials, keys, payment patterns and malformed text with explicit budgets. Focused response/redaction/legacy tests passed 47 / 250; hostile configuration coverage with response/redaction tests passed 25 / 289. Full-suite and GitHub verification for these additions are pending. See [response security](response-security.md).
+Response/redaction additions passed all 36 jobs at `e9d904b`: trusted request/native Vite nonce reuse, CSP, HTTPS HSTS, sensitive cache controls, header auditing and bounded buffered response observations, including native rendered errors. Mandatory recursive redaction now handles credentials, keys, payment patterns and malformed text with explicit budgets. Focused response/redaction/legacy tests passed 47 / 250; hostile configuration coverage with response/redaction tests passed 25 / 289. Local full suite passed 535 / 7829 at 90.69%; remote coverage passed 522 / 2553 at 90.79%. Incident lifecycle changes are now under verification. See [response security](response-security.md).
 
 See [persistent progress](FINAL_PROGRESS.md) for each source revision and exact tests: emergency visibility; policy floors; structured/protocol indicators; contextual scores/explanations; durable encrypted restrictions/history; fixed/sliding/multiple/concurrency budgets; bounded identities; native post-authentication user/session/token enforcement; truthful report-only actions; local JSON Schema and GraphQL resource policies. Idempotency receipts, autonomous ledger connection, bounded admission and audited reconciliation passed remote verification. GitHub/Slack/Stripe signature/replay profiles, durable legacy nonces and router-equivalent path handling passed remote verification. Current outgoing work adds explicit guarded Laravel integration, bounded isolated DNS, exact destination policy, cURL pinning, real TLS verification, safe redirects, byte-bounded streaming and private bounded outcome aggregates. See outgoing-http.md for precise extension/runtime boundaries.
 
@@ -65,17 +65,15 @@ Browser end-to-end qualification has not executed. Real staging-style sessions, 
 
 ## 11. Automated tests
 
-Latest full local durable-mode source: PHP 8.5.13, 391 tests / 6,818 assertions, zero skips, warnings, risky tests or deprecations with real PostgreSQL/Redis, worker concurrency, actual SIGKILL, file-cache workers and benchmark enabled. Latest remote durable-mode revision: 385 tests / 1,588 assertions in the coverage job; dedicated database/concurrency and benchmark jobs execute additional assertions. Do not compare these counts as identical suite partitions. Strict PHPUnit gates now reject warnings, risky tests, notices and deprecations. The exact full coverage command includes real controlled HTTP/TLS servers; dedicated six-platform HTTP jobs are added to the required aggregator. Final durable-mode MySQL/PostgreSQL each passed 365 ordinary tests / 1,257 assertions and five concurrency fixtures / 129 assertions. Both fresh Laravel installations passed. Actual Laravel 12/Testbench 10/PHPUnit 11 additionally passed 88 outgoing tests / 151 assertions on Guzzle 7.17.2/PSR-7 2.13.6.
+Response-source local full suite passed 535 tests / 7,829 assertions with zero skips, warnings, risky tests or deprecations using real PostgreSQL, Redis and ClamAV. Remote coverage partition passed 522 / 2,553; separate compatibility, SQL/concurrency, transport, ClamAV and benchmark jobs also passed. Strict PHPUnit rejects risky tests, warnings, notices and deprecations. These partitions differ. Subsequent incident changes are under verification; intermediate failures and fixes are recorded in FINAL_PROGRESS.md.
 
 ## 12. Coverage
 
-Intermediate file verification: the first full local run passed tests but correctly failed at 89.42%. Added failure/recovery/concurrency tests raised the next local measurement to 90.29% (3116/3451). Final frozen-source local measurement: 90.50% (3123/3451), including actual clean/EICAR encrypted-quarantine and reader cleanup failures. Remote measurement follows; the 90% gate has not been reduced.
-
-Mandatory gate remains 90%; target remains 95%. Latest file-source local: 90.50% (3123/3451); the earlier durable-mode local measurement was 91.34% (2289/2506). Latest remote durable-mode revision: 91.30% (2288/2506). Neither measurement proves all critical failure paths complete. Meaningful privacy, authorization, tenant and provider tests remain required.
+Response-source local coverage is 90.69% (3486/3844); remote coverage is 90.79% (3490/3844) at e9d904b. Both exceed the unchanged 90% gate. The requested 95% target is not met. Incident-source coverage is pending; prior percentages are not attributed to new source.
 
 ## 13. Static analysis
 
-Current local Larastan: zero errors, no added suppression/baseline. Latest remote Laravel 12/13 Larastan jobs both passed. Current durable-mode source passes zero-error Larastan; both remote framework analysis jobs passed.
+Local response and current incident source pass Larastan with zero errors and no added suppression/baseline. Both remote Laravel 12/13 analysis jobs passed at e9d904b. Incident-source remote analysis is pending.
 
 ## 14. Dependency audit
 
@@ -85,17 +83,15 @@ Strict Composer validation and locked audit passed locally; zero reported vulner
 
 ## 15. PHP/Laravel compatibility
 
-All six PHP 8.3/8.4/8.5 × Laravel 12/13 combinations passed the latest outgoing revision remotely. Local actual Laravel 12 outgoing tests and both fresh installations pass; the new six-platform remote matrix passed. Maintained Guzzle 7/8 and PSR-7 2/3 ranges preserve actual Laravel 12 requirements with security auditing enabled. Package requires 64-bit PHP 8.3+. Testbench major 10 accompanies Laravel 12 and major 11 accompanies Laravel 13; PHPUnit major 11/12 follows compatible dependency resolution. Laravel 13 on PHP 8.3 resolves Symfony 7.4, while compatible 8.4+ jobs can resolve Symfony 8.x. Local verification uses PHP 8.5.13 only. Exact resolved metadata is uploaded by each CI setup; previous verified version details are in ci-verification.md. No PHP platform emulation or ignored requirements is used.
+All six PHP 8.3/8.4/8.5 × Laravel 12/13 combinations passed at e9d904b. Testbench major 10 accompanies Laravel 12 and major 11 Laravel 13; PHPUnit major 11/12 follows compatible resolution. Laravel 13 on PHP 8.3 resolves Symfony 7.4; compatible PHP 8.4+ jobs can resolve Symfony 8.x. Larastan 3 supports the matrix. Guzzle 7/8 and PSR-7 2/3 ranges preserve actual framework requirements with security auditing enabled. The package requires 64-bit PHP 8.3+. Local PHP is 8.5.13 only. Exact resolved metadata is uploaded by each CI setup. No ignored platform requirements or emulation is used.
 
 ## 16. Framework integration matrix
 
-Fresh Laravel 12/13 discovery, idempotent installation, migrations, route/config caches and HTTP smoke checks pass locally/remotely at the API revision. Controlled native RequestGuard, Basic authentication and web-session lifecycle regressions pass across the compatibility jobs. These do not certify Sanctum, Passport, Horizon, Octane runtimes, Livewire or Inertia; actual disposable framework hosts and long-running worker qualification remain unfinished.
+Fresh Laravel 12/13 discovery, idempotent installation, migrations, route/config caches and HTTP smoke checks pass locally/remotely at e9d904b. Actual Blade and native Vite nonce tests pass in the compatibility matrix. Controlled RequestGuard, Basic authentication and web-session regressions also pass. These do not certify Sanctum, Passport, Horizon, Octane, Livewire or Inertia. Actual disposable framework hosts, browser security checks and long-running worker qualification remain unfinished.
 
 ## 17. Database verification
 
-For current file work, local fixtures now match CI's major versions: PostgreSQL 16.16 and MySQL 8.4.13 in isolated containers, no host mounts. The intermediate full PostgreSQL run passed 488 tests / 7,400 assertions. MySQL passed 443 regression tests / 1,722 assertions and eight shared-storage tests / 170 assertions, including competing quarantine admission/inspection and autonomous capture. Final frozen-source PostgreSQL full suite passed 492 tests / 7,421 assertions; final MySQL passed 446 ordinary tests / 1,736 assertions and eight concurrency tests / 170 assertions. Native Redis is 8.10.3 locally; the required remote Redis service remains version 7.
-
-SQLite ordinary/coverage regression passes. Latest remotely committed outgoing revision passed all four real MySQL/PostgreSQL jobs. Current local durable-mode source passed PostgreSQL full coverage; final sequential MySQL and PostgreSQL each passed 365 ordinary tests / 1,257 assertions and five required concurrency tests / 129 assertions; both final fresh hosts passed. Local engine versions differ from CI's MySQL 8.4 and PostgreSQL 16; that distinction is preserved in artifacts.
+At e9d904b all four real PostgreSQL 16/MySQL 8.4 jobs passed, including required concurrency checks. MySQL Laravel 12: 489 ordinary tests / 2,168 assertions plus 8 / 170 concurrency. Frozen response-source local PostgreSQL 16.16 full suite passed 535 / 7,829. Subsequent local MySQL 8.4.13 passed 489 / 2,144 plus 8 / 170, but its working tree included the start of the incident migration, so it is recorded as intermediate integration evidence. Final incident SQL reruns are pending. SQLite ordinary regressions and additive migration rollback are tested. Local native Redis is 8.10.3; CI uses Redis 7. Fixtures are isolated, loopback-only, have no host mounts and are removed by the harness.
 
 ## 18. Redis and distributed verification
 
@@ -103,7 +99,7 @@ Atomic Redis/file-cache budgets, bounded admission, exact competing-worker count
 
 ## 19. Performance benchmarks
 
-Latest non-Xdebug in-process pre-routing median/p95/p99: 0.341/0.367/0.420 ms, concurrency 1. This excludes network, host work, persistence and the late authentication/idempotency pipeline. Raw current serial artifact: benchmark.json. HTTP virtual-user workloads and production capacity qualification remain unfinished; no 5,000-user capacity claim is made.
+The serial in-process benchmark passed remotely at e9d904b. The latest local working-tree rerun passed one test / 5,101 assertions with Xdebug off; median/p95/p99 0.366/0.499/1.106 ms, concurrency 1. Raw artifact: benchmark.json. This excludes network, host work, persistence and the late authentication/idempotency pipeline. HTTP virtual-user workloads and production capacity qualification remain unfinished; no 5,000-user capacity claim is made.
 
 ## 20. Failure recovery
 
@@ -114,6 +110,8 @@ Verified fixtures cover selected cache/database failures, cache eviction, perman
 Live notification providers have not been qualified. Durable routing/batching/outbox/failover completion and controlled protocol tests remain implementation tasks; live credential verification is separate. No messages were sent to real recipients for this task.
 
 ## 22. GitHub Actions evidence
+
+Response/privacy [run 47595767332](https://github.com/devpurashalin/laravel-security/actions/runs/47595767332) passed all 36 jobs at `e9d904b`. Remote coverage: 522 tests / 2553 assertions, 90.79% (3490/3844). All six compatibility jobs, database/Redis/ClamAV tests, installations, audits, Pint, Larastan and benchmark passed. Local full response-source suite: 535 / 7829, zero skips, 90.69% (3486/3844). Subsequent incident changes are not covered by this result.
 
 PDF hardening [run 47546871132](https://github.com/devpurashalin/laravel-security/actions/runs/47546871132) passed all 36 jobs. Remote coverage: 497 tests / 2,264 assertions, 90.60% (3238/3574). All six compatibility jobs executed the real approved parser and required security backports; SQL regression/concurrency, fresh installs, ClamAV, audits, formatting and analysis passed. Final local full suite: 510 / 7,540 and 90.49%; local patched Linux SDK: 35 / 266. These measurements cover different partitions and runtimes and are not production certification.
 

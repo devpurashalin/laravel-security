@@ -10,6 +10,7 @@ use DevpuraShalin\Security\Contracts\RuntimeModeStore;
 use DevpuraShalin\Security\Firewall\Firewall;
 use DevpuraShalin\Security\Services\ConfigurationAuditor;
 use DevpuraShalin\Security\Services\DependencyAuditor;
+use DevpuraShalin\Security\Services\IncidentScope;
 use DevpuraShalin\Security\Services\IntegrityScanner;
 use DevpuraShalin\Security\Services\State;
 use Illuminate\Console\Command;
@@ -158,17 +159,17 @@ final class SecurityCommand extends Command
                 $this->outputData(['cache' => $ok, 'database' => $db, 'queue' => config('queue.default'), 'middleware' => config('security.middleware')]);
 
                 return $ok ? 0 : 1;
-            case 'incidents': $this->outputData(DB::table('security_incidents')->orderByDesc('last_seen')->limit(100)->get());
+            case 'incidents': $this->outputData(DB::table('security_incidents')->where('application_scope', IncidentScope::application())->orderByDesc('last_seen')->limit(100)->get());
 
                 return 0;
-            case 'report': $this->outputData(DB::table('security_incidents')->selectRaw('action, count(*) as incidents, sum(occurrences) as occurrences')->groupBy('action')->get());
+            case 'report': $this->outputData(DB::table('security_incidents')->where('application_scope', IncidentScope::application())->selectRaw('action, count(*) as incidents, sum(occurrences) as occurrences')->groupBy('action')->get());
 
                 return 0;
             case 'prune':
                 if (! $this->approved()) {
                     return 1;
                 }
-                $count = DB::table('security_incidents')->where('last_seen', '<', now()->subDays(max(1, (int) config('security.incidents.retention_days'))))->delete();
+                $count = DB::table('security_incidents')->where('application_scope', IncidentScope::application())->where('last_seen', '<', now()->subDays(max(1, (int) config('security.incidents.retention_days'))))->delete();
                 $this->outputData(['deleted' => $count]);
 
                 return 0;

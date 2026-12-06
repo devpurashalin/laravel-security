@@ -4,6 +4,7 @@ namespace DevpuraShalin\Security\Tests\Feature;
 
 use DevpuraShalin\Security\Firewall\Firewall;
 use DevpuraShalin\Security\Services\ConfigurationAuditor;
+use DevpuraShalin\Security\Services\IncidentScope;
 use DevpuraShalin\Security\Services\IntegrityScanner;
 use DevpuraShalin\Security\Tests\TestCase;
 use Illuminate\Support\Facades\DB;
@@ -67,7 +68,7 @@ final class OperationsTest extends TestCase
 
     public function test_pruning_requires_force_and_preserves_recent_rows(): void
     {
-        DB::table('security_incidents')->insert(['id' => 'old', 'score' => 20, 'action' => 'monitor', 'payload' => '{}', 'status' => 'open', 'first_seen' => now()->subDays(40), 'last_seen' => now()->subDays(40)]);
+        DB::table('security_incidents')->insert(['id' => 'old', 'application_scope' => IncidentScope::application(), 'score' => 20, 'action' => 'monitor', 'payload' => '{}', 'status' => 'open', 'first_seen' => now()->subDays(40), 'last_seen' => now()->subDays(40)]);
         $this->artisan('security:prune')->expectsConfirmation('Confirm prune?', false)->assertExitCode(1);
         self::assertSame(1, DB::table('security_incidents')->count());
         $this->artisan('security:prune', ['--force' => true])->assertExitCode(0);
