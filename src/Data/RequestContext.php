@@ -76,6 +76,12 @@ final readonly class RequestContext
         return $value;
     }
 
+    /** Shared metadata-only path normalization; never reads a body or identity. */
+    public static function canonicalPathFor(Request $request): string
+    {
+        return self::canonicalPath($request)[0];
+    }
+
     private static function canonicalPath(Request $request): array
     {
         // Match Laravel's router-relative path, including installations under a base URL.

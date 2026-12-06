@@ -4022,7 +4022,7 @@
       "sources": [
         "master §14 / File Upload Security / line 496"
       ],
-      "status": "Partially implemented",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Detectors/UploadDetector.php",
         "src/Files/",
@@ -4054,9 +4054,10 @@
       "verification": [
         "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; Subsequently remotely verified as recorded below.",
         "Commit 7cd864eefe07b8db62fd51e2abbcaa102b38652b; GitHub Actions 47507107678: all 36 jobs succeeded, six PHP/Laravel combinations, real ClamAV 12/13 (4 tests / 21 assertions each), SQL concurrency (8 / 170 each), remote coverage 90.50% (3123/3451), 479 tests / 2129 assertions; https://github.com/devpurashalin/laravel-security/actions/runs/47507107678",
-        "2026-12-05 actual patched Linux Laravel PDF/quarantine suite: 35 tests / 266 assertions, genuine Composer platform checks, inherited kernel caps, three upstream security regression guards; final whole-source and remote verification in progress."
+        "2026-12-05 actual patched Linux Laravel PDF/quarantine suite: 35 tests / 266 assertions, genuine Composer platform checks, inherited kernel caps, three upstream security regression guards; final whole-source and remote verification in progress.",
+        "Commit 606df92accf8f41ff56a5a48956a4bd57053ef5b; run 47546871132 all 36 jobs passed, six real PHP/Laravel/native-PDF combinations, mandatory source backports and three upstream security guards, remote coverage 90.60% (3238/3574), 497 tests / 2264 assertions; https://github.com/devpurashalin/laravel-security/actions/runs/47546871132"
       ],
-      "limitations": "Bounded static PDF inspection is implemented and locally exercised. Final current-source/full remote verification is pending. Native PDF inspection requires Linux and an explicitly pinned patched build; unsupported formats are rejected. This is not content disarm or PDF renderer/exploit certification."
+      "limitations": "Verified conservative static PDF/image/ZIP pipeline; explicit unsupported formats are rejected. Native PDF requires Linux and an approved patched executable pin. This is not content disarm or certification of downstream PDF renderers, codecs or the complete product."
     },
     {
       "id": "FILE-0012",
@@ -12915,7 +12916,7 @@
       "sources": [
         "final §11 / File Upload Security and Malware Scanning / line 405"
       ],
-      "status": "Partially implemented",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Detectors/UploadDetector.php",
         "src/Files/",
@@ -12947,9 +12948,10 @@
       "verification": [
         "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; Subsequently remotely verified as recorded below.",
         "Commit 7cd864eefe07b8db62fd51e2abbcaa102b38652b; GitHub Actions 47507107678: all 36 jobs succeeded, six PHP/Laravel combinations, real ClamAV 12/13 (4 tests / 21 assertions each), SQL concurrency (8 / 170 each), remote coverage 90.50% (3123/3451), 479 tests / 2129 assertions; https://github.com/devpurashalin/laravel-security/actions/runs/47507107678",
-        "2026-12-05 actual patched Linux Laravel PDF/quarantine suite: 35 tests / 266 assertions, genuine Composer platform checks, inherited kernel caps, three upstream security regression guards; final whole-source and remote verification in progress."
+        "2026-12-05 actual patched Linux Laravel PDF/quarantine suite: 35 tests / 266 assertions, genuine Composer platform checks, inherited kernel caps, three upstream security regression guards; final whole-source and remote verification in progress.",
+        "Commit 606df92accf8f41ff56a5a48956a4bd57053ef5b; run 47546871132 all 36 jobs passed, six real PHP/Laravel/native-PDF combinations, mandatory source backports and three upstream security guards, remote coverage 90.60% (3238/3574), 497 tests / 2264 assertions; https://github.com/devpurashalin/laravel-security/actions/runs/47546871132"
       ],
-      "limitations": "Bounded static PDF inspection is implemented and locally exercised. Final current-source/full remote verification is pending. Native PDF inspection requires Linux and an explicitly pinned patched build; unsupported formats are rejected. This is not content disarm or PDF renderer/exploit certification."
+      "limitations": "Verified conservative static PDF/image/ZIP pipeline; explicit unsupported formats are rejected. Native PDF requires Linux and an approved patched executable pin. This is not content disarm or certification of downstream PDF renderers, codecs or the complete product."
     },
     {
       "id": "FILE-0018",
@@ -13188,7 +13190,7 @@
       "sources": [
         "final §11 / File Upload Security and Malware Scanning / line 420"
       ],
-      "status": "Partially implemented",
+      "status": "Implemented and remotely verified",
       "implementation": [
         "src/Detectors/UploadDetector.php",
         "src/Files/",
@@ -13220,9 +13222,10 @@
       "verification": [
         "2026-12-05 frozen-source full local PostgreSQL 16.16 + Redis 8.10.3 + ClamAV 1.5.5/28202: 492 tests / 7421 assertions, zero skips, 90.50% (3123/3451); fresh Laravel 12/13 quarantine lifecycle passed; Subsequently remotely verified as recorded below.",
         "Commit 7cd864eefe07b8db62fd51e2abbcaa102b38652b; GitHub Actions 47507107678: all 36 jobs succeeded, six PHP/Laravel combinations, real ClamAV 12/13 (4 tests / 21 assertions each), SQL concurrency (8 / 170 each), remote coverage 90.50% (3123/3451), 479 tests / 2129 assertions; https://github.com/devpurashalin/laravel-security/actions/runs/47507107678",
-        "2026-12-05 actual patched Linux Laravel PDF/quarantine suite: 35 tests / 266 assertions, genuine Composer platform checks, inherited kernel caps, three upstream security regression guards; final whole-source and remote verification in progress."
+        "2026-12-05 actual patched Linux Laravel PDF/quarantine suite: 35 tests / 266 assertions, genuine Composer platform checks, inherited kernel caps, three upstream security regression guards; final whole-source and remote verification in progress.",
+        "Commit 606df92accf8f41ff56a5a48956a4bd57053ef5b; run 47546871132 all 36 jobs passed, six real PHP/Laravel/native-PDF combinations, mandatory source backports and three upstream security guards, remote coverage 90.60% (3238/3574), 497 tests / 2264 assertions; https://github.com/devpurashalin/laravel-security/actions/runs/47546871132"
       ],
-      "limitations": "Bounded static PDF inspection is implemented and locally exercised. Final current-source/full remote verification is pending. Native PDF inspection requires Linux and an explicitly pinned patched build; unsupported formats are rejected. This is not content disarm or PDF renderer/exploit certification."
+      "limitations": "Verified conservative static PDF/image/ZIP pipeline; explicit unsupported formats are rejected. Native PDF requires Linux and an approved patched executable pin. This is not content disarm or certification of downstream PDF renderers, codecs or the complete product."
     },
     {
       "id": "FILE-0026",

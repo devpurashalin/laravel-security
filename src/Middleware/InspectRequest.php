@@ -26,14 +26,13 @@ use DevpuraShalin\Security\Services\DefaultRequestPolicyResolver;
 use DevpuraShalin\Security\Services\IncidentRecorder;
 use DevpuraShalin\Security\Services\PolicyBoundary;
 use DevpuraShalin\Security\Services\Redactor;
+use DevpuraShalin\Security\Services\ResponseSecurity;
 use DevpuraShalin\Security\Services\State;
 use DevpuraShalin\Security\Support\PathMatcher;
 use DevpuraShalin\Security\Webhooks\InspectWebhook;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
-use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpFoundation\StreamedResponse;
 
 final class InspectRequest
 {
@@ -117,7 +116,7 @@ final class InspectRequest
                 $trace->action = $decision->action;
                 $this->state->hit('metric:'.$decision->action, 86400);
 
-                return $this->headers(new Response('Request rejected by security policy.', $decision->action === 'limit' ? 429 : 403, ['Content-Type' => 'text/plain', 'Retry-After' => (string) $decision->retryAfter]));
+                return $this->headers(new Response('Request rejected by security policy.', $decision->action === 'limit' ? 429 : 403, ['Content-Type' => 'text/plain', 'Retry-After' => (string) $decision->retryAfter]), $request);
             }
         } catch (\Throwable $error) {
             Log::error('Security Shield authenticated inspection failed', ['exception' => $error::class]);
@@ -151,7 +150,7 @@ final class InspectRequest
                 return $fallback;
             }
             if ((config('security.failure') === 'closed' || ($e instanceof ControlUnavailable && $e->control === 'mode')) && ! config('security.emergency_disable') && ! $request->attributes->get('_shield_exempt')) {
-                return new Response('Security service unavailable.', 503, ['Retry-After' => '60']);
+                return $this->headers(new Response('Security service unavailable.', 503, ['Retry-After' => '60']), $request);
             }
         }
         if ($inspection instanceof Response) {
@@ -163,6 +162,7 @@ final class InspectRequest
         if (! $trace instanceof InspectionTrace) {
             return $response;
         }
+        $response = $this->headers($response, $request);
         $c = $trace->context;
         $findings = array_merge($trace->findings, $trace->observations);
         $mode = config('security.emergency_disable') ? 'monitor' : $trace->mode;
@@ -183,11 +183,7 @@ final class InspectRequest
                     $findings[] = new Finding('behaviour.'.$status, $category, 60, .9, 'response');
                 }
             }
-            if (config('security.response.inspect') && ! $response instanceof StreamedResponse && ! $response instanceof BinaryFileResponse && str_contains((string) $response->headers->get('Content-Type'), 'text/') && strlen((string) $response->getContent()) <= config('security.response.max_bytes')) {
-                if (preg_match('/(?:APP_KEY=|-----BEGIN (?:RSA )?PRIVATE KEY-----|SQLSTATE\[)/', (string) $response->getContent())) {
-                    $findings[] = new Finding('response.disclosure', 'information_disclosure', 90, .9, 'response');
-                }
-            }
+            $findings = array_merge($findings, app(ResponseSecurity::class)->findings($request, $response));
             if ($findings !== [] && ! $trace->threatCounted) {
                 $this->state->hit('metric:threats', 86400);
                 $trace->threatCounted = true;
@@ -200,7 +196,7 @@ final class InspectRequest
             Log::error('Security Shield response inspection failed', ['exception' => $e::class]);
         }
 
-        return $this->headers($response);
+        return $response;
     }
 
     private function inspect(Request $request): InspectionTrace|Response|null
@@ -260,7 +256,7 @@ final class InspectRequest
                 $this->firewall->block('ip', $c->ip, max(1, (int) config('security.firewall.duration')), $c->tenant, 'automatic repeated high-risk violations');
             }
 
-            return $this->headers(new Response('Request rejected by security policy.', $decision->action === 'limit' ? 429 : 403, ['Content-Type' => 'text/plain', 'Retry-After' => (string) $decision->retryAfter]));
+            return $this->headers(new Response('Request rejected by security policy.', $decision->action === 'limit' ? 429 : 403, ['Content-Type' => 'text/plain', 'Retry-After' => (string) $decision->retryAfter]), $request);
         }
 
         return $trace;
@@ -354,15 +350,15 @@ final class InspectRequest
             }
             $this->safeRecord($context, $decision);
             if (in_array($decision->action, ['block', 'limit'])) {
-                return $this->headers(new Response('Request rejected by security policy.', 403));
+                return $this->headers(new Response('Request rejected by security policy.', 403), $request);
             }
             if ($error instanceof ControlUnavailable && in_array($mode, ['protect', 'strict'])) {
-                return new Response('Security service unavailable.', 503, ['Retry-After' => '60']);
+                return $this->headers(new Response('Security service unavailable.', 503, ['Retry-After' => '60']), $request);
             }
         } catch (\Throwable $fallbackError) {
             Log::error('Security Shield mandatory inspection unavailable', ['exception' => $fallbackError::class]);
             if (! config('security.emergency_disable') && in_array($request->attributes->get('_shield_effective_mode', config('security.mode')), ['protect', 'strict'], true)) {
-                return new Response('Security service unavailable.', 503, ['Retry-After' => '60']);
+                return $this->headers(new Response('Security service unavailable.', 503, ['Retry-After' => '60']), $request);
             }
         }
 
@@ -378,14 +374,8 @@ final class InspectRequest
         }
     }
 
-    private function headers(Response $response): Response
+    private function headers(Response $response, Request $request): Response
     {
-        foreach (config('security.response.headers', []) as $name => $value) {
-            if (config('security.response.overwrite') || ! $response->headers->has($name)) {
-                $response->headers->set($name, $value);
-            }
-        }
-
-        return $response;
+        return app(ResponseSecurity::class)->apply($request, $response);
     }
 }

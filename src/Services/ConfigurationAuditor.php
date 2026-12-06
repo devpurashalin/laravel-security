@@ -26,6 +26,11 @@ final class ConfigurationAuditor
         foreach (['.env', 'composer.json', '.git/config'] as $file) {
             $check(is_file(public_path($file)), 'public/'.$file, 'Sensitive resource exists inside public root.', 'Remove resource from public root and deny access at ingress.', 'critical');
         }
+        try {
+            ResponsePolicy::load();
+        } catch (\Throwable) {
+            $check(true, 'security.response', 'Response security configuration is invalid.', 'Validate response header, CSP, HSTS and body-inspection settings.');
+        }
         $check(true, 'infrastructure', 'Proxy trust, TLS, CDN rules and web server document root require deployment verification.', 'Use the deployment checklist.', 'medium', 'unverified');
 
         return $findings;

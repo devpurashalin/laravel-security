@@ -6,6 +6,7 @@ namespace DevpuraShalin\Security;
 
 use DevpuraShalin\Security\Commands\SecurityCommand;
 use DevpuraShalin\Security\Contracts\Clock;
+use DevpuraShalin\Security\Contracts\CspNonceResolver;
 use DevpuraShalin\Security\Contracts\DecisionPolicy;
 use DevpuraShalin\Security\Contracts\DnsResolver;
 use DevpuraShalin\Security\Contracts\FirewallStore;
@@ -48,12 +49,15 @@ use DevpuraShalin\Security\RateLimiting\SystemRateClock;
 use DevpuraShalin\Security\Services\AuthenticationListener;
 use DevpuraShalin\Security\Services\ConfiguredIncidentStore;
 use DevpuraShalin\Security\Services\DatabaseRuntimeModeStore;
+use DevpuraShalin\Security\Services\DefaultCspNonceResolver;
 use DevpuraShalin\Security\Services\DefaultRequestPolicyResolver;
 use DevpuraShalin\Security\Services\DefaultTenantResolver;
 use DevpuraShalin\Security\Services\LaravelUserIdentityResolver;
 use DevpuraShalin\Security\Services\NotifyIncident;
 use DevpuraShalin\Security\Services\OperationalReporter;
 use DevpuraShalin\Security\Services\QuarantineSchedule;
+use DevpuraShalin\Security\Services\ResponseLifecycle;
+use DevpuraShalin\Security\Services\ResponseSecurity;
 use DevpuraShalin\Security\Services\SymfonyProcessRunner;
 use DevpuraShalin\Security\Services\SystemClock;
 use DevpuraShalin\Security\Services\SystemDnsResolver;
@@ -64,6 +68,7 @@ use Illuminate\Auth\Middleware\AuthenticateWithBasicAuth;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests;
 use Illuminate\Contracts\Http\Kernel;
+use Illuminate\Foundation\Http\Events\RequestHandled;
 use Illuminate\Routing\Events\RouteMatched;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Http;
@@ -77,6 +82,8 @@ final class SecurityServiceProvider extends ServiceProvider
         $this->app->bind(RuntimeModeStore::class, DatabaseRuntimeModeStore::class);
         $this->app->bind(Clock::class, SystemClock::class);
         $this->app->singleton(OperationalReporter::class);
+        $this->app->bindIf(CspNonceResolver::class, DefaultCspNonceResolver::class);
+        $this->app->singleton(ResponseSecurity::class);
         $this->app->bind(TimedProcessRunner::class, SymfonyProcessRunner::class);
         $this->app->bind(OutgoingDestinationPolicy::class, StrictDestinationPolicy::class);
         $this->app->bind(OutgoingTransport::class, fn () => new LaravelHttpTransport(config('security.outgoing.ca_bundle')));
@@ -134,6 +141,9 @@ final class SecurityServiceProvider extends ServiceProvider
                 $kernel->appendToMiddlewarePriority(EnforceIdentity::class);
             });
         }
+        Event::listen(RequestHandled::class, static function ($event): void {
+            app(ResponseLifecycle::class)->complete($event->request, $event->response);
+        });
         Event::listen(Failed::class, [AuthenticationListener::class, 'handle']);
         Event::listen(IncidentRecorded::class, [NotifyIncident::class, 'handle']);
         if (config('security.dashboard.enabled')) {
