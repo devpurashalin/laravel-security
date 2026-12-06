@@ -4584,11 +4584,25 @@
       "sources": [
         "master §16 / Security Logging and Incident Management / line 538"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and remotely verified",
+      "implementation": [
+        "src/Services/IncidentRecorder.php",
+        "src/Services/IncidentEnvelope.php",
+        "src/Services/ConfiguredIncidentStore.php",
+        "src/Services/IncidentManager.php",
+        "database/migrations/2026_12_05_000006_scope_security_incidents.php",
+        "docs/incident-management.md"
+      ],
+      "tests": [
+        "tests/Security/IncidentStorageBoundaryTest.php",
+        "tests/Feature/DashboardTest.php",
+        "tests/Security/EnforcementBoundaryTest.php"
+      ],
+      "verification": [
+        "Commit b8b9be03aa6a546fabbc26cabe26a5de4401e58a; GitHub Actions 47596990438: all 36 jobs passed. Remote coverage 530 tests / 2605 assertions, 90.77% (3561/3923). MySQL Laravel 13 regression 497 / 2212 plus concurrency 8 / 170.",
+        "Local final suite 543 / 7881, zero skips; coverage 90.70% (3558/3923). MySQL 497 / 2196 plus 8 / 170, both fresh installations and patched native PDF 35 / 266 passed. Strict quality gates passed."
+      ],
+      "limitations": "Application and trusted tenant scope are mandatory. Legacy unassigned rows remain hidden; explicit adoption and crossing-upgrade retry certification are unfinished. Separate native gates, revision prerequisites and allowed transitions protect reviews. Notes are scrubbed; audit actors are pseudonyms. Full incident search, private exports, archival and complete dashboard remain subsequent work; this does not close the entire incident subsystem."
     },
     {
       "id": "INC-0003",
@@ -4596,11 +4610,25 @@
       "sources": [
         "master §16 / Security Logging and Incident Management / line 539"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and remotely verified",
+      "implementation": [
+        "src/Services/IncidentRecorder.php",
+        "src/Services/IncidentEnvelope.php",
+        "src/Services/ConfiguredIncidentStore.php",
+        "src/Services/IncidentManager.php",
+        "database/migrations/2026_12_05_000006_scope_security_incidents.php",
+        "docs/incident-management.md"
+      ],
+      "tests": [
+        "tests/Security/IncidentStorageBoundaryTest.php",
+        "tests/Feature/DashboardTest.php",
+        "tests/Security/EnforcementBoundaryTest.php"
+      ],
+      "verification": [
+        "Commit b8b9be03aa6a546fabbc26cabe26a5de4401e58a; GitHub Actions 47596990438: all 36 jobs passed. Remote coverage 530 tests / 2605 assertions, 90.77% (3561/3923). MySQL Laravel 13 regression 497 / 2212 plus concurrency 8 / 170.",
+        "Local final suite 543 / 7881, zero skips; coverage 90.70% (3558/3923). MySQL 497 / 2196 plus 8 / 170, both fresh installations and patched native PDF 35 / 266 passed. Strict quality gates passed."
+      ],
+      "limitations": "Application and trusted tenant scope are mandatory. Legacy unassigned rows remain hidden; explicit adoption and crossing-upgrade retry certification are unfinished. Separate native gates, revision prerequisites and allowed transitions protect reviews. Notes are scrubbed; audit actors are pseudonyms. Full incident search, private exports, archival and complete dashboard remain subsequent work; this does not close the entire incident subsystem."
     },
     {
       "id": "INC-0004",
@@ -4668,11 +4696,25 @@
       "sources": [
         "master §16 / Security Logging and Incident Management / line 545"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and remotely verified",
+      "implementation": [
+        "src/Services/IncidentRecorder.php",
+        "src/Services/IncidentEnvelope.php",
+        "src/Services/ConfiguredIncidentStore.php",
+        "src/Services/IncidentManager.php",
+        "database/migrations/2026_12_05_000006_scope_security_incidents.php",
+        "docs/incident-management.md"
+      ],
+      "tests": [
+        "tests/Security/IncidentStorageBoundaryTest.php",
+        "tests/Feature/DashboardTest.php",
+        "tests/Security/EnforcementBoundaryTest.php"
+      ],
+      "verification": [
+        "Commit b8b9be03aa6a546fabbc26cabe26a5de4401e58a; GitHub Actions 47596990438: all 36 jobs passed. Remote coverage 530 tests / 2605 assertions, 90.77% (3561/3923). MySQL Laravel 13 regression 497 / 2212 plus concurrency 8 / 170.",
+        "Local final suite 543 / 7881, zero skips; coverage 90.70% (3558/3923). MySQL 497 / 2196 plus 8 / 170, both fresh installations and patched native PDF 35 / 266 passed. Strict quality gates passed."
+      ],
+      "limitations": "Application and trusted tenant scope are mandatory. Legacy unassigned rows remain hidden; explicit adoption and crossing-upgrade retry certification are unfinished. Separate native gates, revision prerequisites and allowed transitions protect reviews. Notes are scrubbed; audit actors are pseudonyms. Full incident search, private exports, archival and complete dashboard remain subsequent work; this does not close the entire incident subsystem."
     },
     {
       "id": "INC-0010",
@@ -4716,11 +4758,25 @@
       "sources": [
         "master §16 / Security Logging and Incident Management / line 553"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and remotely verified",
+      "implementation": [
+        "src/Services/IncidentRecorder.php",
+        "src/Services/IncidentEnvelope.php",
+        "src/Services/ConfiguredIncidentStore.php",
+        "src/Services/IncidentManager.php",
+        "database/migrations/2026_12_05_000006_scope_security_incidents.php",
+        "docs/incident-management.md"
+      ],
+      "tests": [
+        "tests/Security/IncidentStorageBoundaryTest.php",
+        "tests/Feature/DashboardTest.php",
+        "tests/Security/EnforcementBoundaryTest.php"
+      ],
+      "verification": [
+        "Commit b8b9be03aa6a546fabbc26cabe26a5de4401e58a; GitHub Actions 47596990438: all 36 jobs passed. Remote coverage 530 tests / 2605 assertions, 90.77% (3561/3923). MySQL Laravel 13 regression 497 / 2212 plus concurrency 8 / 170.",
+        "Local final suite 543 / 7881, zero skips; coverage 90.70% (3558/3923). MySQL 497 / 2196 plus 8 / 170, both fresh installations and patched native PDF 35 / 266 passed. Strict quality gates passed."
+      ],
+      "limitations": "Application and trusted tenant scope are mandatory. Legacy unassigned rows remain hidden; explicit adoption and crossing-upgrade retry certification are unfinished. Separate native gates, revision prerequisites and allowed transitions protect reviews. Notes are scrubbed; audit actors are pseudonyms. Full incident search, private exports, archival and complete dashboard remain subsequent work; this does not close the entire incident subsystem."
     },
     {
       "id": "INC-0014",
@@ -4729,11 +4785,25 @@
         "master §16 / Security Logging and Incident Management / line 555",
         "final §14 / Complete Security Incident Management / line 534"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and remotely verified",
+      "implementation": [
+        "src/Services/IncidentRecorder.php",
+        "src/Services/IncidentEnvelope.php",
+        "src/Services/ConfiguredIncidentStore.php",
+        "src/Services/IncidentManager.php",
+        "database/migrations/2026_12_05_000006_scope_security_incidents.php",
+        "docs/incident-management.md"
+      ],
+      "tests": [
+        "tests/Security/IncidentStorageBoundaryTest.php",
+        "tests/Feature/DashboardTest.php",
+        "tests/Security/EnforcementBoundaryTest.php"
+      ],
+      "verification": [
+        "Commit b8b9be03aa6a546fabbc26cabe26a5de4401e58a; GitHub Actions 47596990438: all 36 jobs passed. Remote coverage 530 tests / 2605 assertions, 90.77% (3561/3923). MySQL Laravel 13 regression 497 / 2212 plus concurrency 8 / 170.",
+        "Local final suite 543 / 7881, zero skips; coverage 90.70% (3558/3923). MySQL 497 / 2196 plus 8 / 170, both fresh installations and patched native PDF 35 / 266 passed. Strict quality gates passed."
+      ],
+      "limitations": "Application and trusted tenant scope are mandatory. Legacy unassigned rows remain hidden; explicit adoption and crossing-upgrade retry certification are unfinished. Separate native gates, revision prerequisites and allowed transitions protect reviews. Notes are scrubbed; audit actors are pseudonyms. Full incident search, private exports, archival and complete dashboard remain subsequent work; this does not close the entire incident subsystem."
     },
     {
       "id": "INC-0015",
@@ -4742,11 +4812,25 @@
         "master §16 / Security Logging and Incident Management / line 558",
         "final §14 / Complete Security Incident Management / line 533"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and remotely verified",
+      "implementation": [
+        "src/Services/IncidentRecorder.php",
+        "src/Services/IncidentEnvelope.php",
+        "src/Services/ConfiguredIncidentStore.php",
+        "src/Services/IncidentManager.php",
+        "database/migrations/2026_12_05_000006_scope_security_incidents.php",
+        "docs/incident-management.md"
+      ],
+      "tests": [
+        "tests/Security/IncidentStorageBoundaryTest.php",
+        "tests/Feature/DashboardTest.php",
+        "tests/Security/EnforcementBoundaryTest.php"
+      ],
+      "verification": [
+        "Commit b8b9be03aa6a546fabbc26cabe26a5de4401e58a; GitHub Actions 47596990438: all 36 jobs passed. Remote coverage 530 tests / 2605 assertions, 90.77% (3561/3923). MySQL Laravel 13 regression 497 / 2212 plus concurrency 8 / 170.",
+        "Local final suite 543 / 7881, zero skips; coverage 90.70% (3558/3923). MySQL 497 / 2196 plus 8 / 170, both fresh installations and patched native PDF 35 / 266 passed. Strict quality gates passed."
+      ],
+      "limitations": "Application and trusted tenant scope are mandatory. Legacy unassigned rows remain hidden; explicit adoption and crossing-upgrade retry certification are unfinished. Separate native gates, revision prerequisites and allowed transitions protect reviews. Notes are scrubbed; audit actors are pseudonyms. Full incident search, private exports, archival and complete dashboard remain subsequent work; this does not close the entire incident subsystem."
     },
     {
       "id": "INC-0016",
@@ -4754,11 +4838,25 @@
       "sources": [
         "master §16 / Security Logging and Incident Management / line 559"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and remotely verified",
+      "implementation": [
+        "src/Services/IncidentRecorder.php",
+        "src/Services/IncidentEnvelope.php",
+        "src/Services/ConfiguredIncidentStore.php",
+        "src/Services/IncidentManager.php",
+        "database/migrations/2026_12_05_000006_scope_security_incidents.php",
+        "docs/incident-management.md"
+      ],
+      "tests": [
+        "tests/Security/IncidentStorageBoundaryTest.php",
+        "tests/Feature/DashboardTest.php",
+        "tests/Security/EnforcementBoundaryTest.php"
+      ],
+      "verification": [
+        "Commit b8b9be03aa6a546fabbc26cabe26a5de4401e58a; GitHub Actions 47596990438: all 36 jobs passed. Remote coverage 530 tests / 2605 assertions, 90.77% (3561/3923). MySQL Laravel 13 regression 497 / 2212 plus concurrency 8 / 170.",
+        "Local final suite 543 / 7881, zero skips; coverage 90.70% (3558/3923). MySQL 497 / 2196 plus 8 / 170, both fresh installations and patched native PDF 35 / 266 passed. Strict quality gates passed."
+      ],
+      "limitations": "Application and trusted tenant scope are mandatory. Legacy unassigned rows remain hidden; explicit adoption and crossing-upgrade retry certification are unfinished. Separate native gates, revision prerequisites and allowed transitions protect reviews. Notes are scrubbed; audit actors are pseudonyms. Full incident search, private exports, archival and complete dashboard remain subsequent work; this does not close the entire incident subsystem."
     },
     {
       "id": "INC-0017",
@@ -4778,11 +4876,25 @@
       "sources": [
         "master §16 / Security Logging and Incident Management / line 562"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and remotely verified",
+      "implementation": [
+        "src/Services/IncidentRecorder.php",
+        "src/Services/IncidentEnvelope.php",
+        "src/Services/ConfiguredIncidentStore.php",
+        "src/Services/IncidentManager.php",
+        "database/migrations/2026_12_05_000006_scope_security_incidents.php",
+        "docs/incident-management.md"
+      ],
+      "tests": [
+        "tests/Security/IncidentStorageBoundaryTest.php",
+        "tests/Feature/DashboardTest.php",
+        "tests/Security/EnforcementBoundaryTest.php"
+      ],
+      "verification": [
+        "Commit b8b9be03aa6a546fabbc26cabe26a5de4401e58a; GitHub Actions 47596990438: all 36 jobs passed. Remote coverage 530 tests / 2605 assertions, 90.77% (3561/3923). MySQL Laravel 13 regression 497 / 2212 plus concurrency 8 / 170.",
+        "Local final suite 543 / 7881, zero skips; coverage 90.70% (3558/3923). MySQL 497 / 2196 plus 8 / 170, both fresh installations and patched native PDF 35 / 266 passed. Strict quality gates passed."
+      ],
+      "limitations": "Application and trusted tenant scope are mandatory. Legacy unassigned rows remain hidden; explicit adoption and crossing-upgrade retry certification are unfinished. Separate native gates, revision prerequisites and allowed transitions protect reviews. Notes are scrubbed; audit actors are pseudonyms. Full incident search, private exports, archival and complete dashboard remain subsequent work; this does not close the entire incident subsystem."
     },
     {
       "id": "INC-0019",
@@ -4815,11 +4927,25 @@
         "master §16 / Security Logging and Incident Management / line 565",
         "final §14 / Complete Security Incident Management / line 539"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and remotely verified",
+      "implementation": [
+        "src/Services/IncidentRecorder.php",
+        "src/Services/IncidentEnvelope.php",
+        "src/Services/ConfiguredIncidentStore.php",
+        "src/Services/IncidentManager.php",
+        "database/migrations/2026_12_05_000006_scope_security_incidents.php",
+        "docs/incident-management.md"
+      ],
+      "tests": [
+        "tests/Security/IncidentStorageBoundaryTest.php",
+        "tests/Feature/DashboardTest.php",
+        "tests/Security/EnforcementBoundaryTest.php"
+      ],
+      "verification": [
+        "Commit b8b9be03aa6a546fabbc26cabe26a5de4401e58a; GitHub Actions 47596990438: all 36 jobs passed. Remote coverage 530 tests / 2605 assertions, 90.77% (3561/3923). MySQL Laravel 13 regression 497 / 2212 plus concurrency 8 / 170.",
+        "Local final suite 543 / 7881, zero skips; coverage 90.70% (3558/3923). MySQL 497 / 2196 plus 8 / 170, both fresh installations and patched native PDF 35 / 266 passed. Strict quality gates passed."
+      ],
+      "limitations": "Application and trusted tenant scope are mandatory. Legacy unassigned rows remain hidden; explicit adoption and crossing-upgrade retry certification are unfinished. Separate native gates, revision prerequisites and allowed transitions protect reviews. Notes are scrubbed; audit actors are pseudonyms. Full incident search, private exports, archival and complete dashboard remain subsequent work; this does not close the entire incident subsystem."
     },
     {
       "id": "INC-0022",
@@ -4827,11 +4953,25 @@
       "sources": [
         "master §16 / Security Logging and Incident Management / line 566"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and remotely verified",
+      "implementation": [
+        "src/Services/IncidentRecorder.php",
+        "src/Services/IncidentEnvelope.php",
+        "src/Services/ConfiguredIncidentStore.php",
+        "src/Services/IncidentManager.php",
+        "database/migrations/2026_12_05_000006_scope_security_incidents.php",
+        "docs/incident-management.md"
+      ],
+      "tests": [
+        "tests/Security/IncidentStorageBoundaryTest.php",
+        "tests/Feature/DashboardTest.php",
+        "tests/Security/EnforcementBoundaryTest.php"
+      ],
+      "verification": [
+        "Commit b8b9be03aa6a546fabbc26cabe26a5de4401e58a; GitHub Actions 47596990438: all 36 jobs passed. Remote coverage 530 tests / 2605 assertions, 90.77% (3561/3923). MySQL Laravel 13 regression 497 / 2212 plus concurrency 8 / 170.",
+        "Local final suite 543 / 7881, zero skips; coverage 90.70% (3558/3923). MySQL 497 / 2196 plus 8 / 170, both fresh installations and patched native PDF 35 / 266 passed. Strict quality gates passed."
+      ],
+      "limitations": "Application and trusted tenant scope are mandatory. Legacy unassigned rows remain hidden; explicit adoption and crossing-upgrade retry certification are unfinished. Separate native gates, revision prerequisites and allowed transitions protect reviews. Notes are scrubbed; audit actors are pseudonyms. Full incident search, private exports, archival and complete dashboard remain subsequent work; this does not close the entire incident subsystem."
     },
     {
       "id": "INC-0023",
@@ -4840,11 +4980,25 @@
         "master §16 / Security Logging and Incident Management / line 567",
         "final §14 / Complete Security Incident Management / line 538"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and remotely verified",
+      "implementation": [
+        "src/Services/IncidentRecorder.php",
+        "src/Services/IncidentEnvelope.php",
+        "src/Services/ConfiguredIncidentStore.php",
+        "src/Services/IncidentManager.php",
+        "database/migrations/2026_12_05_000006_scope_security_incidents.php",
+        "docs/incident-management.md"
+      ],
+      "tests": [
+        "tests/Security/IncidentStorageBoundaryTest.php",
+        "tests/Feature/DashboardTest.php",
+        "tests/Security/EnforcementBoundaryTest.php"
+      ],
+      "verification": [
+        "Commit b8b9be03aa6a546fabbc26cabe26a5de4401e58a; GitHub Actions 47596990438: all 36 jobs passed. Remote coverage 530 tests / 2605 assertions, 90.77% (3561/3923). MySQL Laravel 13 regression 497 / 2212 plus concurrency 8 / 170.",
+        "Local final suite 543 / 7881, zero skips; coverage 90.70% (3558/3923). MySQL 497 / 2196 plus 8 / 170, both fresh installations and patched native PDF 35 / 266 passed. Strict quality gates passed."
+      ],
+      "limitations": "Application and trusted tenant scope are mandatory. Legacy unassigned rows remain hidden; explicit adoption and crossing-upgrade retry certification are unfinished. Separate native gates, revision prerequisites and allowed transitions protect reviews. Notes are scrubbed; audit actors are pseudonyms. Full incident search, private exports, archival and complete dashboard remain subsequent work; this does not close the entire incident subsystem."
     },
     {
       "id": "INC-0024",
@@ -4853,11 +5007,25 @@
         "master §16 / Security Logging and Incident Management / line 569",
         "final §14 / Complete Security Incident Management / line 542"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and remotely verified",
+      "implementation": [
+        "src/Services/IncidentRecorder.php",
+        "src/Services/IncidentEnvelope.php",
+        "src/Services/ConfiguredIncidentStore.php",
+        "src/Services/IncidentManager.php",
+        "database/migrations/2026_12_05_000006_scope_security_incidents.php",
+        "docs/incident-management.md"
+      ],
+      "tests": [
+        "tests/Security/IncidentStorageBoundaryTest.php",
+        "tests/Feature/DashboardTest.php",
+        "tests/Security/EnforcementBoundaryTest.php"
+      ],
+      "verification": [
+        "Commit b8b9be03aa6a546fabbc26cabe26a5de4401e58a; GitHub Actions 47596990438: all 36 jobs passed. Remote coverage 530 tests / 2605 assertions, 90.77% (3561/3923). MySQL Laravel 13 regression 497 / 2212 plus concurrency 8 / 170.",
+        "Local final suite 543 / 7881, zero skips; coverage 90.70% (3558/3923). MySQL 497 / 2196 plus 8 / 170, both fresh installations and patched native PDF 35 / 266 passed. Strict quality gates passed."
+      ],
+      "limitations": "Application and trusted tenant scope are mandatory. Legacy unassigned rows remain hidden; explicit adoption and crossing-upgrade retry certification are unfinished. Separate native gates, revision prerequisites and allowed transitions protect reviews. Notes are scrubbed; audit actors are pseudonyms. Full incident search, private exports, archival and complete dashboard remain subsequent work; this does not close the entire incident subsystem."
     },
     {
       "id": "INC-0025",
@@ -4867,18 +5035,23 @@
       ],
       "status": "Implemented and remotely verified",
       "implementation": [
-        "src/Middleware/InspectRequest.php",
+        "src/Services/IncidentRecorder.php",
+        "src/Services/IncidentEnvelope.php",
         "src/Services/ConfiguredIncidentStore.php",
-        "database/migrations/2026_12_05_000001_create_security_occurrences.php"
+        "src/Services/IncidentManager.php",
+        "database/migrations/2026_12_05_000006_scope_security_incidents.php",
+        "docs/incident-management.md"
       ],
       "tests": [
+        "tests/Security/IncidentStorageBoundaryTest.php",
+        "tests/Feature/DashboardTest.php",
         "tests/Security/EnforcementBoundaryTest.php"
       ],
       "verification": [
-        "Four regression cases failed on accepted baseline; expanded boundary suite and existing regressions now pass.",
-        "https://github.com/devpurashalin/laravel-security/actions/runs/47416196480"
+        "Commit b8b9be03aa6a546fabbc26cabe26a5de4401e58a; GitHub Actions 47596990438: all 36 jobs passed. Remote coverage 530 tests / 2605 assertions, 90.77% (3561/3923). MySQL Laravel 13 regression 497 / 2212 plus concurrency 8 / 170.",
+        "Local final suite 543 / 7881, zero skips; coverage 90.70% (3558/3923). MySQL 497 / 2196 plus 8 / 170, both fresh installations and patched native PDF 35 / 266 passed. Strict quality gates passed."
       ],
-      "limitations": "Additive occurrence migration and regression suite passed the remote database/framework matrix; broader incident lifecycle is separate."
+      "limitations": "Application and trusted tenant scope are mandatory. Legacy unassigned rows remain hidden; explicit adoption and crossing-upgrade retry certification are unfinished. Separate native gates, revision prerequisites and allowed transitions protect reviews. Notes are scrubbed; audit actors are pseudonyms. Full incident search, private exports, archival and complete dashboard remain subsequent work; this does not close the entire incident subsystem."
     },
     {
       "id": "INC-0026",
@@ -4887,11 +5060,25 @@
         "master §16 / Security Logging and Incident Management / line 571",
         "final §14 / Complete Security Incident Management / line 543"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and remotely verified",
+      "implementation": [
+        "src/Services/IncidentRecorder.php",
+        "src/Services/IncidentEnvelope.php",
+        "src/Services/ConfiguredIncidentStore.php",
+        "src/Services/IncidentManager.php",
+        "database/migrations/2026_12_05_000006_scope_security_incidents.php",
+        "docs/incident-management.md"
+      ],
+      "tests": [
+        "tests/Security/IncidentStorageBoundaryTest.php",
+        "tests/Feature/DashboardTest.php",
+        "tests/Security/EnforcementBoundaryTest.php"
+      ],
+      "verification": [
+        "Commit b8b9be03aa6a546fabbc26cabe26a5de4401e58a; GitHub Actions 47596990438: all 36 jobs passed. Remote coverage 530 tests / 2605 assertions, 90.77% (3561/3923). MySQL Laravel 13 regression 497 / 2212 plus concurrency 8 / 170.",
+        "Local final suite 543 / 7881, zero skips; coverage 90.70% (3558/3923). MySQL 497 / 2196 plus 8 / 170, both fresh installations and patched native PDF 35 / 266 passed. Strict quality gates passed."
+      ],
+      "limitations": "Application and trusted tenant scope are mandatory. Legacy unassigned rows remain hidden; explicit adoption and crossing-upgrade retry certification are unfinished. Separate native gates, revision prerequisites and allowed transitions protect reviews. Notes are scrubbed; audit actors are pseudonyms. Full incident search, private exports, archival and complete dashboard remain subsequent work; this does not close the entire incident subsystem."
     },
     {
       "id": "INC-0027",
@@ -4900,11 +5087,25 @@
         "master §16 / Security Logging and Incident Management / line 572",
         "final §14 / Complete Security Incident Management / line 544"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and remotely verified",
+      "implementation": [
+        "src/Services/IncidentRecorder.php",
+        "src/Services/IncidentEnvelope.php",
+        "src/Services/ConfiguredIncidentStore.php",
+        "src/Services/IncidentManager.php",
+        "database/migrations/2026_12_05_000006_scope_security_incidents.php",
+        "docs/incident-management.md"
+      ],
+      "tests": [
+        "tests/Security/IncidentStorageBoundaryTest.php",
+        "tests/Feature/DashboardTest.php",
+        "tests/Security/EnforcementBoundaryTest.php"
+      ],
+      "verification": [
+        "Commit b8b9be03aa6a546fabbc26cabe26a5de4401e58a; GitHub Actions 47596990438: all 36 jobs passed. Remote coverage 530 tests / 2605 assertions, 90.77% (3561/3923). MySQL Laravel 13 regression 497 / 2212 plus concurrency 8 / 170.",
+        "Local final suite 543 / 7881, zero skips; coverage 90.70% (3558/3923). MySQL 497 / 2196 plus 8 / 170, both fresh installations and patched native PDF 35 / 266 passed. Strict quality gates passed."
+      ],
+      "limitations": "Application and trusted tenant scope are mandatory. Legacy unassigned rows remain hidden; explicit adoption and crossing-upgrade retry certification are unfinished. Separate native gates, revision prerequisites and allowed transitions protect reviews. Notes are scrubbed; audit actors are pseudonyms. Full incident search, private exports, archival and complete dashboard remain subsequent work; this does not close the entire incident subsystem."
     },
     {
       "id": "INC-0028",
@@ -4913,11 +5114,25 @@
         "master §16 / Security Logging and Incident Management / line 573",
         "final §14 / Complete Security Incident Management / line 547"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and remotely verified",
+      "implementation": [
+        "src/Services/IncidentRecorder.php",
+        "src/Services/IncidentEnvelope.php",
+        "src/Services/ConfiguredIncidentStore.php",
+        "src/Services/IncidentManager.php",
+        "database/migrations/2026_12_05_000006_scope_security_incidents.php",
+        "docs/incident-management.md"
+      ],
+      "tests": [
+        "tests/Security/IncidentStorageBoundaryTest.php",
+        "tests/Feature/DashboardTest.php",
+        "tests/Security/EnforcementBoundaryTest.php"
+      ],
+      "verification": [
+        "Commit b8b9be03aa6a546fabbc26cabe26a5de4401e58a; GitHub Actions 47596990438: all 36 jobs passed. Remote coverage 530 tests / 2605 assertions, 90.77% (3561/3923). MySQL Laravel 13 regression 497 / 2212 plus concurrency 8 / 170.",
+        "Local final suite 543 / 7881, zero skips; coverage 90.70% (3558/3923). MySQL 497 / 2196 plus 8 / 170, both fresh installations and patched native PDF 35 / 266 passed. Strict quality gates passed."
+      ],
+      "limitations": "Application and trusted tenant scope are mandatory. Legacy unassigned rows remain hidden; explicit adoption and crossing-upgrade retry certification are unfinished. Separate native gates, revision prerequisites and allowed transitions protect reviews. Notes are scrubbed; audit actors are pseudonyms. Full incident search, private exports, archival and complete dashboard remain subsequent work; this does not close the entire incident subsystem."
     },
     {
       "id": "INC-0029",
@@ -4925,11 +5140,25 @@
       "sources": [
         "master §16 / Security Logging and Incident Management / line 574"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and remotely verified",
+      "implementation": [
+        "src/Services/IncidentRecorder.php",
+        "src/Services/IncidentEnvelope.php",
+        "src/Services/ConfiguredIncidentStore.php",
+        "src/Services/IncidentManager.php",
+        "database/migrations/2026_12_05_000006_scope_security_incidents.php",
+        "docs/incident-management.md"
+      ],
+      "tests": [
+        "tests/Security/IncidentStorageBoundaryTest.php",
+        "tests/Feature/DashboardTest.php",
+        "tests/Security/EnforcementBoundaryTest.php"
+      ],
+      "verification": [
+        "Commit b8b9be03aa6a546fabbc26cabe26a5de4401e58a; GitHub Actions 47596990438: all 36 jobs passed. Remote coverage 530 tests / 2605 assertions, 90.77% (3561/3923). MySQL Laravel 13 regression 497 / 2212 plus concurrency 8 / 170.",
+        "Local final suite 543 / 7881, zero skips; coverage 90.70% (3558/3923). MySQL 497 / 2196 plus 8 / 170, both fresh installations and patched native PDF 35 / 266 passed. Strict quality gates passed."
+      ],
+      "limitations": "Application and trusted tenant scope are mandatory. Legacy unassigned rows remain hidden; explicit adoption and crossing-upgrade retry certification are unfinished. Separate native gates, revision prerequisites and allowed transitions protect reviews. Notes are scrubbed; audit actors are pseudonyms. Full incident search, private exports, archival and complete dashboard remain subsequent work; this does not close the entire incident subsystem."
     },
     {
       "id": "INC-0030",
@@ -4939,18 +5168,23 @@
       ],
       "status": "Implemented and remotely verified",
       "implementation": [
-        "src/Middleware/InspectRequest.php",
+        "src/Services/IncidentRecorder.php",
+        "src/Services/IncidentEnvelope.php",
         "src/Services/ConfiguredIncidentStore.php",
-        "database/migrations/2026_12_05_000001_create_security_occurrences.php"
+        "src/Services/IncidentManager.php",
+        "database/migrations/2026_12_05_000006_scope_security_incidents.php",
+        "docs/incident-management.md"
       ],
       "tests": [
+        "tests/Security/IncidentStorageBoundaryTest.php",
+        "tests/Feature/DashboardTest.php",
         "tests/Security/EnforcementBoundaryTest.php"
       ],
       "verification": [
-        "Four regression cases failed on accepted baseline; expanded boundary suite and existing regressions now pass.",
-        "https://github.com/devpurashalin/laravel-security/actions/runs/47416196480"
+        "Commit b8b9be03aa6a546fabbc26cabe26a5de4401e58a; GitHub Actions 47596990438: all 36 jobs passed. Remote coverage 530 tests / 2605 assertions, 90.77% (3561/3923). MySQL Laravel 13 regression 497 / 2212 plus concurrency 8 / 170.",
+        "Local final suite 543 / 7881, zero skips; coverage 90.70% (3558/3923). MySQL 497 / 2196 plus 8 / 170, both fresh installations and patched native PDF 35 / 266 passed. Strict quality gates passed."
       ],
-      "limitations": "Additive occurrence migration and regression suite passed the remote database/framework matrix; broader incident lifecycle is separate."
+      "limitations": "Application and trusted tenant scope are mandatory. Legacy unassigned rows remain hidden; explicit adoption and crossing-upgrade retry certification are unfinished. Separate native gates, revision prerequisites and allowed transitions protect reviews. Notes are scrubbed; audit actors are pseudonyms. Full incident search, private exports, archival and complete dashboard remain subsequent work; this does not close the entire incident subsystem."
     },
     {
       "id": "INC-0031",
@@ -14592,18 +14826,23 @@
       ],
       "status": "Implemented and remotely verified",
       "implementation": [
-        "src/Middleware/InspectRequest.php",
+        "src/Services/IncidentRecorder.php",
+        "src/Services/IncidentEnvelope.php",
         "src/Services/ConfiguredIncidentStore.php",
-        "database/migrations/2026_12_05_000001_create_security_occurrences.php"
+        "src/Services/IncidentManager.php",
+        "database/migrations/2026_12_05_000006_scope_security_incidents.php",
+        "docs/incident-management.md"
       ],
       "tests": [
+        "tests/Security/IncidentStorageBoundaryTest.php",
+        "tests/Feature/DashboardTest.php",
         "tests/Security/EnforcementBoundaryTest.php"
       ],
       "verification": [
-        "Four regression cases failed on accepted baseline; expanded boundary suite and existing regressions now pass.",
-        "https://github.com/devpurashalin/laravel-security/actions/runs/47416196480"
+        "Commit b8b9be03aa6a546fabbc26cabe26a5de4401e58a; GitHub Actions 47596990438: all 36 jobs passed. Remote coverage 530 tests / 2605 assertions, 90.77% (3561/3923). MySQL Laravel 13 regression 497 / 2212 plus concurrency 8 / 170.",
+        "Local final suite 543 / 7881, zero skips; coverage 90.70% (3558/3923). MySQL 497 / 2196 plus 8 / 170, both fresh installations and patched native PDF 35 / 266 passed. Strict quality gates passed."
       ],
-      "limitations": "Additive occurrence migration and regression suite passed the remote database/framework matrix; broader incident lifecycle is separate."
+      "limitations": "Application and trusted tenant scope are mandatory. Legacy unassigned rows remain hidden; explicit adoption and crossing-upgrade retry certification are unfinished. Separate native gates, revision prerequisites and allowed transitions protect reviews. Notes are scrubbed; audit actors are pseudonyms. Full incident search, private exports, archival and complete dashboard remain subsequent work; this does not close the entire incident subsystem."
     },
     {
       "id": "INC-0046",
@@ -14611,11 +14850,25 @@
       "sources": [
         "final §14 / Complete Security Incident Management / line 540"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and remotely verified",
+      "implementation": [
+        "src/Services/IncidentRecorder.php",
+        "src/Services/IncidentEnvelope.php",
+        "src/Services/ConfiguredIncidentStore.php",
+        "src/Services/IncidentManager.php",
+        "database/migrations/2026_12_05_000006_scope_security_incidents.php",
+        "docs/incident-management.md"
+      ],
+      "tests": [
+        "tests/Security/IncidentStorageBoundaryTest.php",
+        "tests/Feature/DashboardTest.php",
+        "tests/Security/EnforcementBoundaryTest.php"
+      ],
+      "verification": [
+        "Commit b8b9be03aa6a546fabbc26cabe26a5de4401e58a; GitHub Actions 47596990438: all 36 jobs passed. Remote coverage 530 tests / 2605 assertions, 90.77% (3561/3923). MySQL Laravel 13 regression 497 / 2212 plus concurrency 8 / 170.",
+        "Local final suite 543 / 7881, zero skips; coverage 90.70% (3558/3923). MySQL 497 / 2196 plus 8 / 170, both fresh installations and patched native PDF 35 / 266 passed. Strict quality gates passed."
+      ],
+      "limitations": "Application and trusted tenant scope are mandatory. Legacy unassigned rows remain hidden; explicit adoption and crossing-upgrade retry certification are unfinished. Separate native gates, revision prerequisites and allowed transitions protect reviews. Notes are scrubbed; audit actors are pseudonyms. Full incident search, private exports, archival and complete dashboard remain subsequent work; this does not close the entire incident subsystem."
     },
     {
       "id": "INC-0047",
@@ -14623,11 +14876,25 @@
       "sources": [
         "final §14 / Complete Security Incident Management / line 541"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and remotely verified",
+      "implementation": [
+        "src/Services/IncidentRecorder.php",
+        "src/Services/IncidentEnvelope.php",
+        "src/Services/ConfiguredIncidentStore.php",
+        "src/Services/IncidentManager.php",
+        "database/migrations/2026_12_05_000006_scope_security_incidents.php",
+        "docs/incident-management.md"
+      ],
+      "tests": [
+        "tests/Security/IncidentStorageBoundaryTest.php",
+        "tests/Feature/DashboardTest.php",
+        "tests/Security/EnforcementBoundaryTest.php"
+      ],
+      "verification": [
+        "Commit b8b9be03aa6a546fabbc26cabe26a5de4401e58a; GitHub Actions 47596990438: all 36 jobs passed. Remote coverage 530 tests / 2605 assertions, 90.77% (3561/3923). MySQL Laravel 13 regression 497 / 2212 plus concurrency 8 / 170.",
+        "Local final suite 543 / 7881, zero skips; coverage 90.70% (3558/3923). MySQL 497 / 2196 plus 8 / 170, both fresh installations and patched native PDF 35 / 266 passed. Strict quality gates passed."
+      ],
+      "limitations": "Application and trusted tenant scope are mandatory. Legacy unassigned rows remain hidden; explicit adoption and crossing-upgrade retry certification are unfinished. Separate native gates, revision prerequisites and allowed transitions protect reviews. Notes are scrubbed; audit actors are pseudonyms. Full incident search, private exports, archival and complete dashboard remain subsequent work; this does not close the entire incident subsystem."
     },
     {
       "id": "INC-0048",
@@ -14637,18 +14904,23 @@
       ],
       "status": "Implemented and remotely verified",
       "implementation": [
-        "src/Middleware/InspectRequest.php",
+        "src/Services/IncidentRecorder.php",
+        "src/Services/IncidentEnvelope.php",
         "src/Services/ConfiguredIncidentStore.php",
-        "database/migrations/2026_12_05_000001_create_security_occurrences.php"
+        "src/Services/IncidentManager.php",
+        "database/migrations/2026_12_05_000006_scope_security_incidents.php",
+        "docs/incident-management.md"
       ],
       "tests": [
+        "tests/Security/IncidentStorageBoundaryTest.php",
+        "tests/Feature/DashboardTest.php",
         "tests/Security/EnforcementBoundaryTest.php"
       ],
       "verification": [
-        "Four regression cases failed on accepted baseline; expanded boundary suite and existing regressions now pass.",
-        "https://github.com/devpurashalin/laravel-security/actions/runs/47416196480"
+        "Commit b8b9be03aa6a546fabbc26cabe26a5de4401e58a; GitHub Actions 47596990438: all 36 jobs passed. Remote coverage 530 tests / 2605 assertions, 90.77% (3561/3923). MySQL Laravel 13 regression 497 / 2212 plus concurrency 8 / 170.",
+        "Local final suite 543 / 7881, zero skips; coverage 90.70% (3558/3923). MySQL 497 / 2196 plus 8 / 170, both fresh installations and patched native PDF 35 / 266 passed. Strict quality gates passed."
       ],
-      "limitations": "Additive occurrence migration and regression suite passed the remote database/framework matrix; broader incident lifecycle is separate."
+      "limitations": "Application and trusted tenant scope are mandatory. Legacy unassigned rows remain hidden; explicit adoption and crossing-upgrade retry certification are unfinished. Separate native gates, revision prerequisites and allowed transitions protect reviews. Notes are scrubbed; audit actors are pseudonyms. Full incident search, private exports, archival and complete dashboard remain subsequent work; this does not close the entire incident subsystem."
     },
     {
       "id": "INC-0049",
@@ -14656,11 +14928,25 @@
       "sources": [
         "final §14 / Complete Security Incident Management / line 546"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and remotely verified",
+      "implementation": [
+        "src/Services/IncidentRecorder.php",
+        "src/Services/IncidentEnvelope.php",
+        "src/Services/ConfiguredIncidentStore.php",
+        "src/Services/IncidentManager.php",
+        "database/migrations/2026_12_05_000006_scope_security_incidents.php",
+        "docs/incident-management.md"
+      ],
+      "tests": [
+        "tests/Security/IncidentStorageBoundaryTest.php",
+        "tests/Feature/DashboardTest.php",
+        "tests/Security/EnforcementBoundaryTest.php"
+      ],
+      "verification": [
+        "Commit b8b9be03aa6a546fabbc26cabe26a5de4401e58a; GitHub Actions 47596990438: all 36 jobs passed. Remote coverage 530 tests / 2605 assertions, 90.77% (3561/3923). MySQL Laravel 13 regression 497 / 2212 plus concurrency 8 / 170.",
+        "Local final suite 543 / 7881, zero skips; coverage 90.70% (3558/3923). MySQL 497 / 2196 plus 8 / 170, both fresh installations and patched native PDF 35 / 266 passed. Strict quality gates passed."
+      ],
+      "limitations": "Application and trusted tenant scope are mandatory. Legacy unassigned rows remain hidden; explicit adoption and crossing-upgrade retry certification are unfinished. Separate native gates, revision prerequisites and allowed transitions protect reviews. Notes are scrubbed; audit actors are pseudonyms. Full incident search, private exports, archival and complete dashboard remain subsequent work; this does not close the entire incident subsystem."
     },
     {
       "id": "INC-0050",
@@ -14668,11 +14954,25 @@
       "sources": [
         "final §14 / Complete Security Incident Management / line 548"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and remotely verified",
+      "implementation": [
+        "src/Services/IncidentRecorder.php",
+        "src/Services/IncidentEnvelope.php",
+        "src/Services/ConfiguredIncidentStore.php",
+        "src/Services/IncidentManager.php",
+        "database/migrations/2026_12_05_000006_scope_security_incidents.php",
+        "docs/incident-management.md"
+      ],
+      "tests": [
+        "tests/Security/IncidentStorageBoundaryTest.php",
+        "tests/Feature/DashboardTest.php",
+        "tests/Security/EnforcementBoundaryTest.php"
+      ],
+      "verification": [
+        "Commit b8b9be03aa6a546fabbc26cabe26a5de4401e58a; GitHub Actions 47596990438: all 36 jobs passed. Remote coverage 530 tests / 2605 assertions, 90.77% (3561/3923). MySQL Laravel 13 regression 497 / 2212 plus concurrency 8 / 170.",
+        "Local final suite 543 / 7881, zero skips; coverage 90.70% (3558/3923). MySQL 497 / 2196 plus 8 / 170, both fresh installations and patched native PDF 35 / 266 passed. Strict quality gates passed."
+      ],
+      "limitations": "Application and trusted tenant scope are mandatory. Legacy unassigned rows remain hidden; explicit adoption and crossing-upgrade retry certification are unfinished. Separate native gates, revision prerequisites and allowed transitions protect reviews. Notes are scrubbed; audit actors are pseudonyms. Full incident search, private exports, archival and complete dashboard remain subsequent work; this does not close the entire incident subsystem."
     },
     {
       "id": "INC-0051",
@@ -14680,11 +14980,25 @@
       "sources": [
         "final §14 / Complete Security Incident Management / line 549"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and remotely verified",
+      "implementation": [
+        "src/Services/IncidentRecorder.php",
+        "src/Services/IncidentEnvelope.php",
+        "src/Services/ConfiguredIncidentStore.php",
+        "src/Services/IncidentManager.php",
+        "database/migrations/2026_12_05_000006_scope_security_incidents.php",
+        "docs/incident-management.md"
+      ],
+      "tests": [
+        "tests/Security/IncidentStorageBoundaryTest.php",
+        "tests/Feature/DashboardTest.php",
+        "tests/Security/EnforcementBoundaryTest.php"
+      ],
+      "verification": [
+        "Commit b8b9be03aa6a546fabbc26cabe26a5de4401e58a; GitHub Actions 47596990438: all 36 jobs passed. Remote coverage 530 tests / 2605 assertions, 90.77% (3561/3923). MySQL Laravel 13 regression 497 / 2212 plus concurrency 8 / 170.",
+        "Local final suite 543 / 7881, zero skips; coverage 90.70% (3558/3923). MySQL 497 / 2196 plus 8 / 170, both fresh installations and patched native PDF 35 / 266 passed. Strict quality gates passed."
+      ],
+      "limitations": "Application and trusted tenant scope are mandatory. Legacy unassigned rows remain hidden; explicit adoption and crossing-upgrade retry certification are unfinished. Separate native gates, revision prerequisites and allowed transitions protect reviews. Notes are scrubbed; audit actors are pseudonyms. Full incident search, private exports, archival and complete dashboard remain subsequent work; this does not close the entire incident subsystem."
     },
     {
       "id": "INC-0052",
@@ -14692,11 +15006,25 @@
       "sources": [
         "final §14 / Complete Security Incident Management / line 550"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and remotely verified",
+      "implementation": [
+        "src/Services/IncidentRecorder.php",
+        "src/Services/IncidentEnvelope.php",
+        "src/Services/ConfiguredIncidentStore.php",
+        "src/Services/IncidentManager.php",
+        "database/migrations/2026_12_05_000006_scope_security_incidents.php",
+        "docs/incident-management.md"
+      ],
+      "tests": [
+        "tests/Security/IncidentStorageBoundaryTest.php",
+        "tests/Feature/DashboardTest.php",
+        "tests/Security/EnforcementBoundaryTest.php"
+      ],
+      "verification": [
+        "Commit b8b9be03aa6a546fabbc26cabe26a5de4401e58a; GitHub Actions 47596990438: all 36 jobs passed. Remote coverage 530 tests / 2605 assertions, 90.77% (3561/3923). MySQL Laravel 13 regression 497 / 2212 plus concurrency 8 / 170.",
+        "Local final suite 543 / 7881, zero skips; coverage 90.70% (3558/3923). MySQL 497 / 2196 plus 8 / 170, both fresh installations and patched native PDF 35 / 266 passed. Strict quality gates passed."
+      ],
+      "limitations": "Application and trusted tenant scope are mandatory. Legacy unassigned rows remain hidden; explicit adoption and crossing-upgrade retry certification are unfinished. Separate native gates, revision prerequisites and allowed transitions protect reviews. Notes are scrubbed; audit actors are pseudonyms. Full incident search, private exports, archival and complete dashboard remain subsequent work; this does not close the entire incident subsystem."
     },
     {
       "id": "INC-0053",
@@ -14704,11 +15032,25 @@
       "sources": [
         "final §14 / Incident statuses / line 554"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and remotely verified",
+      "implementation": [
+        "src/Services/IncidentRecorder.php",
+        "src/Services/IncidentEnvelope.php",
+        "src/Services/ConfiguredIncidentStore.php",
+        "src/Services/IncidentManager.php",
+        "database/migrations/2026_12_05_000006_scope_security_incidents.php",
+        "docs/incident-management.md"
+      ],
+      "tests": [
+        "tests/Security/IncidentStorageBoundaryTest.php",
+        "tests/Feature/DashboardTest.php",
+        "tests/Security/EnforcementBoundaryTest.php"
+      ],
+      "verification": [
+        "Commit b8b9be03aa6a546fabbc26cabe26a5de4401e58a; GitHub Actions 47596990438: all 36 jobs passed. Remote coverage 530 tests / 2605 assertions, 90.77% (3561/3923). MySQL Laravel 13 regression 497 / 2212 plus concurrency 8 / 170.",
+        "Local final suite 543 / 7881, zero skips; coverage 90.70% (3558/3923). MySQL 497 / 2196 plus 8 / 170, both fresh installations and patched native PDF 35 / 266 passed. Strict quality gates passed."
+      ],
+      "limitations": "Application and trusted tenant scope are mandatory. Legacy unassigned rows remain hidden; explicit adoption and crossing-upgrade retry certification are unfinished. Separate native gates, revision prerequisites and allowed transitions protect reviews. Notes are scrubbed; audit actors are pseudonyms. Full incident search, private exports, archival and complete dashboard remain subsequent work; this does not close the entire incident subsystem."
     },
     {
       "id": "INC-0054",
@@ -14716,11 +15058,25 @@
       "sources": [
         "final §14 / Incident statuses / line 555"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and remotely verified",
+      "implementation": [
+        "src/Services/IncidentRecorder.php",
+        "src/Services/IncidentEnvelope.php",
+        "src/Services/ConfiguredIncidentStore.php",
+        "src/Services/IncidentManager.php",
+        "database/migrations/2026_12_05_000006_scope_security_incidents.php",
+        "docs/incident-management.md"
+      ],
+      "tests": [
+        "tests/Security/IncidentStorageBoundaryTest.php",
+        "tests/Feature/DashboardTest.php",
+        "tests/Security/EnforcementBoundaryTest.php"
+      ],
+      "verification": [
+        "Commit b8b9be03aa6a546fabbc26cabe26a5de4401e58a; GitHub Actions 47596990438: all 36 jobs passed. Remote coverage 530 tests / 2605 assertions, 90.77% (3561/3923). MySQL Laravel 13 regression 497 / 2212 plus concurrency 8 / 170.",
+        "Local final suite 543 / 7881, zero skips; coverage 90.70% (3558/3923). MySQL 497 / 2196 plus 8 / 170, both fresh installations and patched native PDF 35 / 266 passed. Strict quality gates passed."
+      ],
+      "limitations": "Application and trusted tenant scope are mandatory. Legacy unassigned rows remain hidden; explicit adoption and crossing-upgrade retry certification are unfinished. Separate native gates, revision prerequisites and allowed transitions protect reviews. Notes are scrubbed; audit actors are pseudonyms. Full incident search, private exports, archival and complete dashboard remain subsequent work; this does not close the entire incident subsystem."
     },
     {
       "id": "INC-0055",
@@ -14729,11 +15085,25 @@
         "final §14 / Incident statuses / line 556",
         "final §20 / Configuration and Environment Security Audit / line 860"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and remotely verified",
+      "implementation": [
+        "src/Services/IncidentRecorder.php",
+        "src/Services/IncidentEnvelope.php",
+        "src/Services/ConfiguredIncidentStore.php",
+        "src/Services/IncidentManager.php",
+        "database/migrations/2026_12_05_000006_scope_security_incidents.php",
+        "docs/incident-management.md"
+      ],
+      "tests": [
+        "tests/Security/IncidentStorageBoundaryTest.php",
+        "tests/Feature/DashboardTest.php",
+        "tests/Security/EnforcementBoundaryTest.php"
+      ],
+      "verification": [
+        "Commit b8b9be03aa6a546fabbc26cabe26a5de4401e58a; GitHub Actions 47596990438: all 36 jobs passed. Remote coverage 530 tests / 2605 assertions, 90.77% (3561/3923). MySQL Laravel 13 regression 497 / 2212 plus concurrency 8 / 170.",
+        "Local final suite 543 / 7881, zero skips; coverage 90.70% (3558/3923). MySQL 497 / 2196 plus 8 / 170, both fresh installations and patched native PDF 35 / 266 passed. Strict quality gates passed."
+      ],
+      "limitations": "Application and trusted tenant scope are mandatory. Legacy unassigned rows remain hidden; explicit adoption and crossing-upgrade retry certification are unfinished. Separate native gates, revision prerequisites and allowed transitions protect reviews. Notes are scrubbed; audit actors are pseudonyms. Full incident search, private exports, archival and complete dashboard remain subsequent work; this does not close the entire incident subsystem."
     },
     {
       "id": "INC-0056",
@@ -14753,11 +15123,25 @@
       "sources": [
         "final §14 / Incident statuses / line 558"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and remotely verified",
+      "implementation": [
+        "src/Services/IncidentRecorder.php",
+        "src/Services/IncidentEnvelope.php",
+        "src/Services/ConfiguredIncidentStore.php",
+        "src/Services/IncidentManager.php",
+        "database/migrations/2026_12_05_000006_scope_security_incidents.php",
+        "docs/incident-management.md"
+      ],
+      "tests": [
+        "tests/Security/IncidentStorageBoundaryTest.php",
+        "tests/Feature/DashboardTest.php",
+        "tests/Security/EnforcementBoundaryTest.php"
+      ],
+      "verification": [
+        "Commit b8b9be03aa6a546fabbc26cabe26a5de4401e58a; GitHub Actions 47596990438: all 36 jobs passed. Remote coverage 530 tests / 2605 assertions, 90.77% (3561/3923). MySQL Laravel 13 regression 497 / 2212 plus concurrency 8 / 170.",
+        "Local final suite 543 / 7881, zero skips; coverage 90.70% (3558/3923). MySQL 497 / 2196 plus 8 / 170, both fresh installations and patched native PDF 35 / 266 passed. Strict quality gates passed."
+      ],
+      "limitations": "Application and trusted tenant scope are mandatory. Legacy unassigned rows remain hidden; explicit adoption and crossing-upgrade retry certification are unfinished. Separate native gates, revision prerequisites and allowed transitions protect reviews. Notes are scrubbed; audit actors are pseudonyms. Full incident search, private exports, archival and complete dashboard remain subsequent work; this does not close the entire incident subsystem."
     },
     {
       "id": "INC-0058",
@@ -14765,11 +15149,25 @@
       "sources": [
         "final §14 / Incident statuses / line 559"
       ],
-      "status": "Not implemented",
-      "implementation": [],
-      "tests": [],
-      "verification": [],
-      "limitations": "Accepted baseline does not establish closure of this requirement."
+      "status": "Implemented and remotely verified",
+      "implementation": [
+        "src/Services/IncidentRecorder.php",
+        "src/Services/IncidentEnvelope.php",
+        "src/Services/ConfiguredIncidentStore.php",
+        "src/Services/IncidentManager.php",
+        "database/migrations/2026_12_05_000006_scope_security_incidents.php",
+        "docs/incident-management.md"
+      ],
+      "tests": [
+        "tests/Security/IncidentStorageBoundaryTest.php",
+        "tests/Feature/DashboardTest.php",
+        "tests/Security/EnforcementBoundaryTest.php"
+      ],
+      "verification": [
+        "Commit b8b9be03aa6a546fabbc26cabe26a5de4401e58a; GitHub Actions 47596990438: all 36 jobs passed. Remote coverage 530 tests / 2605 assertions, 90.77% (3561/3923). MySQL Laravel 13 regression 497 / 2212 plus concurrency 8 / 170.",
+        "Local final suite 543 / 7881, zero skips; coverage 90.70% (3558/3923). MySQL 497 / 2196 plus 8 / 170, both fresh installations and patched native PDF 35 / 266 passed. Strict quality gates passed."
+      ],
+      "limitations": "Application and trusted tenant scope are mandatory. Legacy unassigned rows remain hidden; explicit adoption and crossing-upgrade retry certification are unfinished. Separate native gates, revision prerequisites and allowed transitions protect reviews. Notes are scrubbed; audit actors are pseudonyms. Full incident search, private exports, archival and complete dashboard remain subsequent work; this does not close the entire incident subsystem."
     },
     {
       "id": "INC-0059",

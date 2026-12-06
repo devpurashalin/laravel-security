@@ -17,7 +17,9 @@ final class ConfiguredIncidentStore implements IncidentStore
         $incident = app(IncidentEnvelope::class)->prepare($incident);
         if (config('security.incidents.driver') === 'database') {
             $bucket = substr($incident['occurred_at'], 0, 13);
-            $key = hash('sha256', json_encode([$incident['application_scope'], $incident['tenant'], $incident['identity'], $incident['path_hash'], $incident['action'], $incident['score'], array_column($incident['rules'], 'rule'), $bucket], JSON_THROW_ON_ERROR));
+            $tuples = array_map(static fn ($rule) => [$rule['rule'], $rule['category'], $rule['component']], $incident['rules']);
+            sort($tuples);
+            $key = hash('sha256', json_encode([$incident['application_scope'], $incident['tenant'], $incident['identity'], $incident['path_hash'], $incident['action'], $incident['score'], $tuples, $bucket], JSON_THROW_ON_ERROR));
             try {
                 DB::transaction(function () use ($incident, $key) {
                     $now = now();
@@ -28,6 +30,7 @@ final class ConfiguredIncidentStore implements IncidentStore
                         throw new DuplicateOccurrence;
                     }
                     DB::table('security_incidents')->where('id', $key)->update(['occurrences' => DB::raw('occurrences + 1'), 'last_seen' => $now]);
+                    app(IncidentFindingIndex::class)->write(DB::connection(), $key, $incident['rules']);
 
                 });
             } catch (DuplicateOccurrence) {

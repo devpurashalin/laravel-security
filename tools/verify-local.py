@@ -20,6 +20,8 @@ def main():
     parser.add_argument('--context', required=True)
     parser.add_argument('--clamav-endpoint', required=True)
     parser.add_argument('--clamav-container', required=True)
+    parser.add_argument('--export-concurrency-only', action='store_true',
+                        help='Diagnostic: run required export worker races on both SQL engines; full verification remains the default.')
     args = parser.parse_args()
     root = Path(__file__).resolve().parent.parent
     artifacts = root / 'artifacts'
@@ -100,7 +102,10 @@ def main():
                     metadata['databases'][driver] = {'version': version, 'image': image,
                         'image_id': capture(docker + ['inspect', '--format', '{{.Image}}', identifier])}
                     (artifacts / 'local-fixtures.json').write_text(json.dumps(metadata, indent=2) + '\n')
-                    if driver == 'pgsql':
+                    if args.export_concurrency_only:
+                        check(driver + '-export-concurrency', ['vendor/bin/phpunit', '--group',
+                              'incident-export-concurrency', '--fail-on-skipped'], dict(database_env, XDEBUG_MODE='off'))
+                    elif driver == 'pgsql':
                         check('full-coverage', ['vendor/bin/phpunit', '--coverage-clover=coverage/clover.xml',
                                                '--fail-on-skipped', '--log-junit', 'artifacts/local-full-junit.xml'], database_env)
                         check('coverage-gate', ['php', 'tests/coverage.php', 'coverage/clover.xml', '90'], database_env)
@@ -110,12 +115,13 @@ def main():
                                                   '--log-junit', 'artifacts/local-mysql-junit.xml'], database_env)
                         check('mysql-concurrency', ['vendor/bin/phpunit', '--group', 'firewall-concurrency',
                                                    '--group', 'idempotency-concurrency', '--group', 'runtime-concurrency',
-                                                   '--group', 'quarantine-concurrency', '--fail-on-skipped'], database_env)
+                                                   '--group', 'quarantine-concurrency', '--group', 'incident-export-concurrency', '--fail-on-skipped'], database_env)
                 finally:
                     capture(docker + ['rm', '-f', identifier])
                     containers.remove(identifier)
-            check('benchmark', ['vendor/bin/phpunit', '--group', 'performance', '--fail-on-skipped'],
-                  dict(env, XDEBUG_MODE='off'))
+            if not args.export_concurrency_only:
+                check('benchmark', ['vendor/bin/phpunit', '--group', 'performance', '--fail-on-skipped'],
+                      dict(env, XDEBUG_MODE='off'))
         finally:
             for identifier in containers:
                 subprocess.run(docker + ['rm', '-f', identifier], stdout=subprocess.DEVNULL, check=False)

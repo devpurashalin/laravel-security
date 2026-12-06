@@ -8,7 +8,7 @@ The accepted pre-release and its independent CI architecture are preserved. New 
 
 ## 2. Initial and final Git revisions
 
-Accepted baseline: `2dd82a7fefa35047536f54c083b9e2553bc2b4de`. Latest remotely verified implementation/CI: `e9d904bb75f31f4ebaa151af4fdd0ce00ebb9ca6`. A final implementation SHA will be recorded after remaining implementation and verification. Published history has not been rewritten.
+Accepted baseline: `2dd82a7fefa35047536f54c083b9e2553bc2b4de`. Latest remotely verified implementation/CI: `b8b9be03aa6a546fabbc26cabe26a5de4401e58a`. A final implementation SHA will be recorded after remaining implementation and verification. Published history has not been rewritten.
 
 ## 3. Architecture
 
@@ -20,11 +20,11 @@ The canonical 1,532 rows retain both source briefs and unique source references.
 
 | Classification | Count |
 |---|---:|
-| Implemented and remotely verified | 195 |
+| Implemented and remotely verified | 222 |
 | Implemented and locally verified | 0 |
 | Implemented but externally unverified | 0 |
 | Partially implemented | 26 |
-| Not implemented | 1306 |
+| Not implemented | 1279 |
 | Requires infrastructure configuration | 0 |
 | Requires third-party credentials | 2 |
 | Requires independent security certification | 3 |
@@ -69,11 +69,11 @@ Response-source local full suite passed 535 tests / 7,829 assertions with zero s
 
 ## 12. Coverage
 
-Response-source local coverage is 90.69% (3486/3844); remote coverage is 90.79% (3490/3844) at e9d904b. Both exceed the unchanged 90% gate. The requested 95% target is not met. Incident-source coverage is pending; prior percentages are not attributed to new source.
+Response-source local coverage is 90.69% (3486/3844); remote coverage is 90.79% (3490/3844) at e9d904b. Both exceed the unchanged 90% gate. The requested 95% target is not met. The committed incident source passed locally at 90.70% (3558/3923), remotely at 90.77% (3561/3923). Subsequent search/private-export source is under verification.
 
 ## 13. Static analysis
 
-Local response and current incident source pass Larastan with zero errors and no added suppression/baseline. Both remote Laravel 12/13 analysis jobs passed at e9d904b. Incident-source remote analysis is pending.
+Local response and current incident source pass Larastan with zero errors and no added suppression/baseline. Both remote Laravel 12/13 analysis jobs passed at e9d904b. Both remote incident-source analysis jobs passed at b8b9be0; subsequent export source has zero local errors and remains under verification.
 
 ## 14. Dependency audit
 
@@ -110,6 +110,8 @@ Verified fixtures cover selected cache/database failures, cache eviction, perman
 Live notification providers have not been qualified. Durable routing/batching/outbox/failover completion and controlled protocol tests remain implementation tasks; live credential verification is separate. No messages were sent to real recipients for this task.
 
 ## 22. GitHub Actions evidence
+
+Incident isolation/review [run 47596990438](https://github.com/devpurashalin/laravel-security/actions/runs/47596990438) passed all 36 jobs at `b8b9be0`. Remote coverage 530 tests / 2605 assertions, 90.77% (3561/3923). MySQL Laravel 13 passed 497 / 2212 plus concurrency 8 / 170. Local full suite passed 543 / 7881, 90.70%; MySQL 497 / 2196 plus 8 / 170. Both fresh installs, patched PDF 35 / 266, strict quality and benchmark passed. Search/private exports are subsequent work.
 
 Response/privacy [run 47595767332](https://github.com/devpurashalin/laravel-security/actions/runs/47595767332) passed all 36 jobs at `e9d904b`. Remote coverage: 522 tests / 2553 assertions, 90.79% (3490/3844). All six compatibility jobs, database/Redis/ClamAV tests, installations, audits, Pint, Larastan and benchmark passed. Local full response-source suite: 535 / 7829, zero skips, 90.69% (3486/3844). Subsequent incident changes are not covered by this result.
 

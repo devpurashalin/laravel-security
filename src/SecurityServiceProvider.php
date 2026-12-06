@@ -11,6 +11,7 @@ use DevpuraShalin\Security\Contracts\DecisionPolicy;
 use DevpuraShalin\Security\Contracts\DnsResolver;
 use DevpuraShalin\Security\Contracts\FirewallStore;
 use DevpuraShalin\Security\Contracts\IdempotencyStore;
+use DevpuraShalin\Security\Contracts\IncidentExportStore;
 use DevpuraShalin\Security\Contracts\IncidentStore;
 use DevpuraShalin\Security\Contracts\OutgoingDestinationPolicy;
 use DevpuraShalin\Security\Contracts\OutgoingTransport;
@@ -48,10 +49,12 @@ use DevpuraShalin\Security\RateLimiting\DefaultRateIdentityResolver;
 use DevpuraShalin\Security\RateLimiting\SystemRateClock;
 use DevpuraShalin\Security\Services\AuthenticationListener;
 use DevpuraShalin\Security\Services\ConfiguredIncidentStore;
+use DevpuraShalin\Security\Services\DatabaseIncidentExportStore;
 use DevpuraShalin\Security\Services\DatabaseRuntimeModeStore;
 use DevpuraShalin\Security\Services\DefaultCspNonceResolver;
 use DevpuraShalin\Security\Services\DefaultRequestPolicyResolver;
 use DevpuraShalin\Security\Services\DefaultTenantResolver;
+use DevpuraShalin\Security\Services\IncidentSchedule;
 use DevpuraShalin\Security\Services\LaravelUserIdentityResolver;
 use DevpuraShalin\Security\Services\NotifyIncident;
 use DevpuraShalin\Security\Services\OperationalReporter;
@@ -101,6 +104,7 @@ final class SecurityServiceProvider extends ServiceProvider
         $this->app->bind(ProcessRunner::class, SymfonyProcessRunner::class);
         $this->app->bind(TenantResolver::class, DefaultTenantResolver::class);
         $this->app->bind(IncidentStore::class, ConfiguredIncidentStore::class);
+        $this->app->bindIf(IncidentExportStore::class, DatabaseIncidentExportStore::class);
         $this->app->bind(DecisionPolicy::class, Scorer::class);
         $this->app->singleton(Registry::class, function ($app) {
             $registry = new Registry;
@@ -118,6 +122,7 @@ final class SecurityServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->callAfterResolving(Schedule::class, fn (Schedule $schedule) => $this->app->make(QuarantineSchedule::class)->register($schedule));
+        $this->callAfterResolving(Schedule::class, fn (Schedule $schedule) => $this->app->make(IncidentSchedule::class)->register($schedule));
         if (config('security.outgoing.enabled') && config('security.outgoing.laravel_macro')) {
             if (Http::hasMacro('securityShield')) {
                 throw new \LogicException('The protected HTTP macro name is already registered.');

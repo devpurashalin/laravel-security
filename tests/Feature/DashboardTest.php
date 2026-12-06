@@ -137,4 +137,13 @@ final class DashboardTest extends TestCase
         self::assertSame(0, (int) DB::table('security_incidents')->value('revision'));
         self::assertSame(0, DB::table('security_incident_history')->count());
     }
+
+    public function test_invalid_review_does_not_flash_raw_secret_annotations_into_the_session(): void
+    {
+        $this->login(true);
+        $this->incident('a');
+        $this->post('/security-shield/incidents/a', ['revision' => 'invalid', 'status' => 'resolved', 'resolution' => 'password="controlled-private-note"'])->assertStatus(422)->assertSessionMissing('_old_input');
+        self::assertSame('open', DB::table('security_incidents')->value('status'));
+        self::assertSame(0, DB::table('security_incident_history')->count());
+    }
 }

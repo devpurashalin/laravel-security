@@ -48,6 +48,20 @@ final class IncidentEnvelope
             if (! is_array($rule) || ! is_string($rule['rule'] ?? null) || ! preg_match('/^[A-Za-z0-9_.:-]{1,128}$/D', $rule['rule'])) {
                 throw new \InvalidArgumentException('Invalid incident finding.');
             }
+            $score = $rule['score'] ?? $input['score'];
+            $confidence = $rule['confidence'] ?? 1.0;
+            if (! is_int($score) || $score < 0 || $score > 100 || (! is_int($confidence) && ! is_float($confidence)) || ! is_finite((float) $confidence) || $confidence < 0 || $confidence > 1) {
+                throw new \InvalidArgumentException('Invalid incident finding decision.');
+            }
+            $rule['score'] = $score;
+            $rule['confidence'] = (float) $confidence;
+            $rule['severity'] = $score >= 75 ? 'critical' : ($score >= 50 ? 'high' : ($score >= 25 ? 'medium' : 'low'));
+            foreach (['category' => 'unspecified', 'component' => 'request'] as $field => $default) {
+                $rule[$field] ??= $default;
+                if (! is_string($rule[$field]) || ! preg_match('/^[A-Za-z0-9_.:-]{1,64}$/D', $rule[$field])) {
+                    throw new \InvalidArgumentException('Invalid incident finding metadata.');
+                }
+            }
             // Finding evidence is intentionally excluded, including old queued payloads.
             $safeRules[] = array_intersect_key($rule, array_flip(['rule', 'category', 'severity', 'score', 'confidence', 'component', 'recommended_action', 'timestamp', 'version']));
         }

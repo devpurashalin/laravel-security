@@ -9,6 +9,7 @@ use Illuminate\Database\Query\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Validator;
 
 final class IncidentManager
 {
@@ -32,7 +33,7 @@ final class IncidentManager
     {
         $query = $this->query($request, 'manage')->where('id', $id);
         abort_unless((clone $query)->exists(), 404);
-        $data = $request->validate(['revision' => 'required|integer|min:0', 'status' => 'required|in:reviewed,'.implode(',', self::STATUSES), 'resolution' => 'required|string|max:2000', 'assignee' => 'sometimes|nullable|string|max:128']);
+        $data = $this->reviewData($request->only(['revision', 'status', 'resolution', 'assignee']));
         $status = $data['status'] === 'reviewed' ? 'under_review' : $data['status'];
         $actor = $request->user()?->getAuthIdentifier();
         abort_unless(is_string($actor) || is_int($actor), 403);
@@ -68,5 +69,20 @@ final class IncidentManager
             DB::table('security_incident_history')->insert(['incident_id' => $id, 'application_scope' => $before->application_scope, 'revision' => $revision, 'actor' => $actor, 'status' => $status, 'details' => json_encode($redactor->clean($details), JSON_THROW_ON_ERROR), 'created_at' => now()]);
             DB::table('security_audit_logs')->insert(['actor' => $actor, 'action' => 'incident.update', 'details' => json_encode(['scope' => $before->application_scope, 'id' => $id, 'revision' => $revision, 'before' => $old, 'after' => $status], JSON_THROW_ON_ERROR), 'created_at' => now()]);
         });
+    }
+
+    private function reviewData(#[\SensitiveParameter] array $input): array
+    {
+        $resolution = $input['resolution'] ?? null;
+        abort_unless(is_string($resolution) && strlen($resolution) <= 8000 && mb_strlen($resolution) <= 2000, 422, 'Invalid incident review.');
+        foreach (['revision', 'status', 'assignee'] as $field) {
+            abort_if(isset($input[$field]) && ! is_string($input[$field]) && ! ($field === 'revision' && is_int($input[$field])), 422, 'Invalid incident review.');
+        }
+        $safe = app(Redactor::class)->clean(array_intersect_key($input, array_flip(['revision', 'status', 'assignee'])));
+        $safe['resolution'] = app(Redactor::class)->text($resolution, 8192);
+        $validator = Validator::make($safe, ['revision' => 'required|integer|min:0', 'status' => 'required|in:reviewed,'.implode(',', self::STATUSES), 'resolution' => 'required|string|max:8192', 'assignee' => ['sometimes', 'nullable', 'string', 'max:128', 'regex:/^[A-Za-z0-9_.:@-]+$/D']]);
+        abort_if($validator->fails(), 422, 'Invalid incident review.');
+
+        return $validator->validated();
     }
 }

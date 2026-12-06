@@ -5,11 +5,13 @@ declare(strict_types=1);
 namespace DevpuraShalin\Security\Commands;
 
 use DevpuraShalin\Security\Contracts\IdempotencyStore;
+use DevpuraShalin\Security\Contracts\IncidentExportStore;
 use DevpuraShalin\Security\Contracts\QuarantineStore;
 use DevpuraShalin\Security\Contracts\RuntimeModeStore;
 use DevpuraShalin\Security\Firewall\Firewall;
 use DevpuraShalin\Security\Services\ConfigurationAuditor;
 use DevpuraShalin\Security\Services\DependencyAuditor;
+use DevpuraShalin\Security\Services\IncidentFindingIndex;
 use DevpuraShalin\Security\Services\IncidentScope;
 use DevpuraShalin\Security\Services\IntegrityScanner;
 use DevpuraShalin\Security\Services\State;
@@ -18,7 +20,7 @@ use Illuminate\Support\Facades\DB;
 
 final class SecurityCommand extends Command
 {
-    private const OPERATIONS = ['install', 'status', 'enable', 'disable', 'mode', 'mode-history', 'mode-reset', 'audit', 'health', 'block', 'blocked', 'unblock', 'trust', 'untrust', 'incidents', 'report', 'prune', 'rules', 'cache-clear', 'integrity-baseline', 'integrity-scan', 'dependencies-audit', 'diagnose', 'idempotency-prune', 'idempotency-resolve', 'quarantine-list', 'quarantine-inspect', 'quarantine-reject', 'quarantine-rescan', 'quarantine-prune'];
+    private const OPERATIONS = ['install', 'status', 'enable', 'disable', 'mode', 'mode-history', 'mode-reset', 'audit', 'health', 'block', 'blocked', 'unblock', 'trust', 'untrust', 'incidents', 'report', 'prune', 'rules', 'cache-clear', 'integrity-baseline', 'integrity-scan', 'dependencies-audit', 'diagnose', 'idempotency-prune', 'idempotency-resolve', 'quarantine-list', 'quarantine-inspect', 'quarantine-reject', 'quarantine-rescan', 'quarantine-prune', 'incident-exports-prune', 'incident-export-build', 'incidents-reindex'];
 
     public function __construct(private string $operation)
     {
@@ -66,6 +68,39 @@ final class SecurityCommand extends Command
         }
         $firewall = app(Firewall::class);
         switch ($this->operation) {
+            case 'incidents-reindex':
+                if (! $this->approved()) {
+                    return 1;
+                }
+                $limit = filter_var($this->option('limit'), FILTER_VALIDATE_INT);
+                if ($limit === false || $limit < 1 || $limit > 1000) {
+                    throw new \InvalidArgumentException('Invalid index rebuild limit.');
+                }
+                $this->outputData(['indexed' => app(IncidentFindingIndex::class)->rebuild($limit, 'console')]);
+
+                return 0;
+            case 'incident-exports-prune':
+                if (! $this->approved()) {
+                    return 1;
+                }
+                $limit = filter_var($this->option('limit'), FILTER_VALIDATE_INT);
+                if ($limit === false || $limit < 1 || $limit > 100) {
+                    throw new \InvalidArgumentException('Invalid export prune limit.');
+                }
+                $this->outputData(['deleted' => app(IncidentExportStore::class)->prune($limit)]);
+
+                return 0;
+            case 'incident-export-build':
+                if (! $this->approved()) {
+                    return 1;
+                }
+                if (! is_string($value)) {
+                    throw new \InvalidArgumentException('Missing export identifier.');
+                }
+                app(IncidentExportStore::class)->process($value);
+                $this->outputData(['processed' => true]);
+
+                return 0;
             case 'install':
                 $this->call('vendor:publish', ['--tag' => 'security-config']);
                 $this->call('vendor:publish', ['--tag' => 'security-migrations']);
