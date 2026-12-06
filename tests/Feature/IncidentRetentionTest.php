@@ -588,7 +588,7 @@ final class IncidentRetentionTest extends TestCase
                 $writer->write($db, [$id], null, bin2hex(random_bytes(16)), $stream, hrtime(true) / 1e9 + 30);
                 self::fail('Inconsistent decision accepted.');
             } catch (\RuntimeException $error) {
-                self::assertSame('Archive aggregate decision invalid.',$error->getMessage());
+                self::assertSame('Archive aggregate decision invalid.', $error->getMessage());
             }
         } finally {
             fclose($stream);
